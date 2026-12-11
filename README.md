@@ -7,7 +7,7 @@ Games
 Word scramble
 Memory match (verbs and their past forms)
 Speaking picker with a 60-second timer
-Activities: 18 classroom activities from A1 to C2, filtered by level
+Activities: 30 classroom activities from A1 to C2, filtered by level
 Handouts: present simple, past simple and prepositions, with answer keys
 How to run
 
