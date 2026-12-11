@@ -9,6 +9,7 @@ Memory match (verbs and their past forms)
 Speaking picker with a 60-second timer
 Activities: 30 classroom activities from A1 to C2, filtered by level
 Handouts: present simple, past simple and prepositions, with answer keys
+The Daily Parchment (daily-parchment.html): a B2 to C1 seminar page
 How to run
 
 Open index.html in a web browser. There is nothing to install. The fonts load from Google Fonts; without internet the page uses a system font.

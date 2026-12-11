@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Parchment | Academic & Literary Portal (B2–C1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for magical headings, Lora for parchment body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Dynamic Lumos/Nox & Hogwarts House Themes */
+        :root {
+            /* Default Lumos (Parchment Light Mode) */
+            --bg-primary: #F4EBD0;
+            --bg-secondary: #EAE0C2;
+            --bg-card: #FAF5E6;
+            --text-primary: #2B2118;
+            --text-secondary: #5C4B3B;
+            --border-subtle: rgba(139, 108, 66, 0.28);
+            --shadow-color: rgba(43, 33, 24, 0.14);
+            --hero-overlay: linear-gradient(180deg, rgba(244, 235, 208, 0.25) 0%, rgba(244, 235, 208, 0.95) 100%);
+            --star-opacity: 0;
+            
+            /* Default Neutral Enchanted Gold Theme */
+            --house-primary: #9E7B2F;
+            --house-secondary: #D3A625;
+            --house-accent-text: #FFFFFF;
+            --house-glow: rgba(211, 166, 37, 0.35);
+            --wax-color: #8B1E1E;
+        }
+
+        /* Nox (Starry Night Dark Mode) */
+        html[data-mode="nox"] {
+            --bg-primary: #0B1021;
+            --bg-secondary: #121A33;
+            --bg-card: #16203E;
+            --text-primary: #F3EAD3;
+            --text-secondary: #B8B09C;
+            --border-subtle: rgba(211, 166, 37, 0.22);
+            --shadow-color: rgba(0, 0, 0, 0.55);
+            --hero-overlay: linear-gradient(180deg, rgba(11, 16, 33, 0.3) 0%, rgba(11, 16, 33, 0.98) 100%);
+            --star-opacity: 1;
+        }
+
+        /* House Themes */
+        html[data-house="gryffindor"] {
+            --house-primary: #740001;
+            --house-secondary: #D3A625;
+            --house-glow: rgba(116, 0, 1, 0.45);
+            --wax-color: #740001;
+        }
+        html[data-mode="nox"][data-house="gryffindor"] {
+            --house-primary: #AE0001;
+            --house-secondary: #EEBA30;
+        }
+
+        html[data-house="slytherin"] {
+            --house-primary: #1A472A;
+            --house-secondary: #8E9B97;
+            --house-glow: rgba(26, 71, 42, 0.45);
+            --wax-color: #1A472A;
+        }
+        html[data-mode="nox"][data-house="slytherin"] {
+            --house-primary: #2A623D;
+            --house-secondary: #AAAAAA;
+        }
+
+        html[data-house="ravenclaw"] {
+            --house-primary: #0E1A40;
+            --house-secondary: #946B2D;
+            --house-glow: rgba(14, 26, 64, 0.45);
+            --wax-color: #0E1A40;
+        }
+        html[data-mode="nox"][data-house="ravenclaw"] {
+            --house-primary: #222F5B;
+            --house-secondary: #C89B54;
+        }
+
+        html[data-house="hufflepuff"] {
+            --house-primary: #B58900;
+            --house-secondary: #372E29;
+            --house-glow: rgba(236, 185, 57, 0.45);
+            --wax-color: #8F6B00;
+        }
+        html[data-mode="nox"][data-house="hufflepuff"] {
+            --house-primary: #ECB939;
+            --house-secondary: #F3EAD3;
+            --house-accent-text: #1D1815;
+        }
+
+        /* Base Styles & Transitions */
+        body {
+            font-family: 'Lora', Georgia, serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-magical {
+            font-family: 'Cinzel', serif;
+        }
+
+        .themed-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 25px -5px var(--shadow-color);
+            transition: background-color 0.5s ease, border-color 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .themed-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--house-primary);
+            box-shadow: 0 14px 30px -5px var(--house-glow);
+        }
+
+        .themed-bg-secondary {
+            background-color: var(--bg-secondary);
+            border-color: var(--border-subtle);
+            transition: background-color 0.6s ease, border-color 0.6s ease;
+        }
+
+        .house-btn-primary {
+            background-color: var(--house-primary);
+            color: var(--house-accent-text);
+            border: 1px solid var(--house-secondary);
+            box-shadow: 0 4px 14px var(--house-glow);
+            transition: all 0.3s ease;
+        }
+
+        .house-btn-primary:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .house-border-accent {
+            border-color: var(--house-primary);
+        }
+
+        .house-text-accent {
+            color: var(--house-primary);
+        }
+
+        /* Parchment Texture Subtle Noise Overlay */
+        .parchment-texture {
+            background-image: radial-gradient(rgba(139, 108, 66, 0.06) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Twinkling Stars in Nox Mode */
+        .stars-layer {
+            opacity: var(--star-opacity);
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #FFF9E6;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 3s) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Candles & Embers */
+        .floating-candle {
+            position: absolute;
+            animation: floatCandle var(--float-dur, 6s) ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes floatCandle {
+            0% { transform: translateY(0px) rotate(-1deg); }
+            100% { transform: translateY(-18px) rotate(1deg); }
+        }
+
+        .candle-flame {
+            animation: flicker 0.18s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) skewX(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.08) skewX(2deg); opacity: 1; }
+        }
+
+        /* Wax Seal Styling */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--wax-color) 85%, white), var(--wax-color));
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -3px 6px rgba(0,0,0,0.45), 0 4px 8px rgba(0,0,0,0.3);
+            transition: background 0.5s ease, transform 0.25s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.08) rotate(4deg);
+        }
+
+        /* Marauder's Map Footsteps Animation */
+        @keyframes footstepFade {
+            0% { opacity: 0; transform: scale(0.8); }
+            20% { opacity: 0.85; transform: scale(1); }
+            80% { opacity: 0.85; }
+            100% { opacity: 0; }
+        }
+
+        .footstep {
+            animation: footstepFade 4s infinite;
+        }
+    </style>
+</head>
+<body class="parchment-texture min-h-screen flex flex-col relative selection:bg-amber-700 selection:text-white">
+
+    <!-- Starfield Background (Visible in Nox Mode) -->
+    <div id="starfield" class="stars-layer fixed inset-0 z-0 overflow-hidden"></div>
+
+    <!-- Top Hogwarts House Banner Strip -->
+    <div id="houseBanner" class="relative z-20 text-center py-1.5 px-4 text-xs sm:text-sm font-magical tracking-widest uppercase transition-colors duration-500" style="background-color: var(--house-primary); color: var(--house-accent-text);">
+        <a href="index.html" class="underline font-bold mr-3">← English Corner</a>
+        <span id="houseBannerText">Welcome to Hogwarts • Select Your House Crest Below</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-30 themed-bg-secondary border-b backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                
+                <!-- Brand Logo & Dynamic Crest -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div id="navCrest" class="w-11 h-11 rounded-full flex items-center justify-center border-2 shadow-md transition-all duration-500" style="background-color: var(--house-primary); border-color: var(--house-secondary); color: var(--house-accent-text);">
+                        <!-- Dynamic SVG Crest Icon -->
+                        <svg id="crestSvg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 15l-3.5-2.1 1-4.1L6.5 8l4.2-.4L12 3.8l1.3 3.8 4.2.4-3 2.8 1 4.1L12 17z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-magical font-black text-lg sm:text-xl tracking-wider block leading-none">The Daily Parchment</span>
+                        <span class="text-xs italic opacity-75">Academic & Literary Portal • CEFR B2–C1</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-5 text-xs lg:text-sm font-magical font-bold tracking-wide">
+                    <a href="#great-hall" class="hover:opacity-75 transition">Great Hall</a>
+                    <a href="#etymology-lab" class="hover:opacity-75 transition">Etymology Lab</a>
+                    <a href="#register-workshop" class="hover:opacity-75 transition">Register Workshop</a>
+                    <a href="#wizengamot-court" class="hover:opacity-75 transition">Wizengamot</a>
+                    <a href="#house-cup" class="hover:opacity-75 transition">House Cup</a>
+                </nav>
+
+                <!-- Right Interactive Controls: Owl Post Bell & Lumos/Nox Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    
+                    <!-- Owl Post Notification Trigger -->
+                    <div class="relative">
+                        <button id="owlPostBtn" aria-label="Owl Post Notifications" class="p-2.5 rounded-full border transition hover:scale-105 relative" style="border-color: var(--border-subtle); background-color: var(--bg-card);">
+                            <!-- Owl SVG Icon -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 3c-4.5 0-7 3-7 7.5 0 3.5 2 6.5 4 8.5l3 2 3-2c2-2 4-5 4-8.5C19 6 16.5 3 12 3z"/>
+                                <circle cx="9.5" cy="10" r="1.5" fill="currentColor"/>
+                                <circle cx="14.5" cy="10" r="1.5" fill="currentColor"/>
+                                <path d="M11 12.5l1 1.5 1-1.5"/>
+                                <path d="M6 5l2 2M18 5l-2 2"/>
+                            </svg>
+                            <span id="owlBadge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white" style="background-color: var(--wax-color);">2</span>
+                        </button>
+
+                        <!-- Owl Post Dropdown Drawer -->
+                        <div id="owlDropdown" class="hidden absolute right-0 mt-3 w-72 sm:w-80 rounded-xl themed-card p-4 z-50">
+                            <div class="flex items-center justify-between border-b pb-2 mb-3" style="border-color: var(--border-subtle);">
+                                <h4 class="font-magical font-bold text-sm flex items-center gap-1.5">
+                                    <span>🦉</span> Incoming Owl Post
+                                </h4>
+                                <button id="markReadBtn" class="text-xs underline opacity-75 hover:opacity-100">Clear Seals</button>
+                            </div>
+                            <div id="owlMessagesList" class="space-y-3 text-xs">
+                                <div class="p-2.5 rounded-lg themed-bg-secondary border" style="border-color: var(--border-subtle);">
+                                    <div class="font-bold font-magical mb-0.5">Dept. of Magical Linguistics</div>
+                                    <p class="opacity-85">Seminar attendance is mandatory. Complete the Etymology & Register modules to earn seminar House Points.</p>
+                                </div>
+                                <div class="p-2.5 rounded-lg themed-bg-secondary border" style="border-color: var(--border-subtle);">
+                                    <div class="font-bold font-magical mb-0.5">Restricted Corpus Notice</div>
+                                    <p class="opacity-85">Whisper <em class="font-semibold">"I solemnly swear that I am up to no good"</em> in the corpus search bar to access unedited British idioms & colloquialisms.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lumos / Nox Theme Switcher -->
+                    <button id="lumosToggle" class="flex items-center gap-2 px-3.5 py-2 rounded-full border font-magical text-xs font-bold tracking-wider shadow-sm transition-all duration-300 hover:scale-105" style="background-color: var(--bg-card); border-color: var(--house-primary);">
+                        <span id="wandIcon" class="text-base transition-transform duration-500">🪄</span>
+                        <span id="lumosLabel">NOX</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hogwarts House Theme Selector Bar -->
+            <div class="py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: var(--border-subtle);">
+                <span class="font-magical font-semibold opacity-80 uppercase tracking-wider">Allegiance:</span>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="houseSelectorGroup">
+                    <button data-house-choice="neutral" class="house-choice-btn active px-3 py-1 rounded-full font-magical font-bold border transition" style="border-color: var(--border-subtle);">
+                        ✨ Hogwarts
+                    </button>
+                    <button data-house-choice="gryffindor" class="house-choice-btn px-3 py-1 rounded-full font-magical font-bold border transition hover:bg-red-900 hover:text-amber-300" style="border-color: var(--border-subtle);">
+                        🦁 Gryffindor
+                    </button>
+                    <button data-house-choice="slytherin" class="house-choice-btn px-3 py-1 rounded-full font-magical font-bold border transition hover:bg-emerald-900 hover:text-gray-200" style="border-color: var(--border-subtle);">
+                        🐍 Slytherin
+                    </button>
+                    <button data-house-choice="ravenclaw" class="house-choice-btn px-3 py-1 rounded-full font-magical font-bold border transition hover:bg-blue-950 hover:text-amber-200" style="border-color: var(--border-subtle);">
+                        🦅 Ravenclaw
+                    </button>
+                    <button data-house-choice="hufflepuff" class="house-choice-btn px-3 py-1 rounded-full font-magical font-bold border transition hover:bg-amber-500 hover:text-stone-900" style="border-color: var(--border-subtle);">
+                        🦡 Hufflepuff
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative z-10">
+
+        <!-- 1. HERO SECTION: The Great Hall -->
+        <section id="great-hall" class="relative overflow-hidden py-16 sm:py-24 px-4 border-b" style="border-color: var(--border-subtle);">
+            <!-- Floating Candles Container -->
+            <div id="candlesContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+            <!-- Castle Silhouette SVG Backdrop -->
+            <div class="absolute bottom-0 left-0 right-0 opacity-15 pointer-events-none flex justify-center">
+                <svg class="w-full max-w-5xl h-48 sm:h-64" viewBox="0 0 800 200" fill="currentColor">
+                    <path d="M0,200 L0,170 L60,170 L60,140 L75,110 L90,140 L90,170 L140,170 L140,120 L150,80 L160,120 L160,160 L210,160 L210,95 L225,45 L240,95 L240,150 L290,150 L290,110 L310,60 L330,110 L330,140 L370,140 L370,70 L395,15 L420,70 L420,140 L465,140 L465,90 L485,50 L505,90 L505,155 L560,155 L560,105 L575,65 L590,105 L590,165 L650,165 L650,125 L665,90 L680,125 L680,170 L740,170 L740,145 L755,120 L770,145 L770,170 L800,170 L800,200 Z"/>
+                </svg>
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-magical font-bold uppercase tracking-widest mb-6 border" style="background-color: var(--bg-card); border-color: var(--house-primary); color: var(--house-primary);">
+                    <span>University Seminar • CEFR B2–C1</span>
+                    <span>•</span>
+                    <span id="heroHouseTag">All Academic Houses</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
+                    Step Beyond the Brick Wall of Everyday English.
+                </h1>
+
+                <p class="text-base sm:text-xl max-w-2xl mx-auto mb-9 leading-relaxed opacity-90">
+                    Refine your rhetorical precision in the Wizengamot, dissect classical Latin etymology in the Restricted Section, and transform tabloid sensationalism into C1 academic prose.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#etymology-lab" class="house-btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-magical font-bold text-sm tracking-wider uppercase shadow-lg">
+                        Enter the Seminar Labs
+                    </a>
+                    <button id="openSortingModalBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-magical font-bold text-sm tracking-wider uppercase border transition hover:scale-105" style="background-color: var(--bg-card); border-color: var(--house-primary);">
+                        🎩 Rhetorical Sorting Assessment
+                    </button>
+                </div>
+
+                <!-- Assigned Wand & Academic Profile Pill (Populated after Sorting) -->
+                <div id="academicWandBanner" class="hidden mt-6 inline-block px-5 py-2.5 rounded-xl border text-xs sm:text-sm" style="background-color: var(--bg-card); border-color: var(--house-primary);">
+                    <span class="font-magical font-bold">🪄 Academic Wand Profile:</span> <span id="academicWandText"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MARAUDER'S CORPUS SEARCH BAR (Easter Egg Trigger) -->
+        <section id="restricted-section" class="max-w-4xl mx-auto px-4 -mt-7 relative z-20">
+            <div class="themed-card rounded-2xl p-4 sm:p-5">
+                <form id="marauderSearchForm" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60">🔍</span>
+                        <input 
+                            type="text" 
+                            id="marauderInput" 
+                            placeholder="Query C1 vocabulary, incantation roots, or speak the Marauder's oath..." 
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 transition"
+                            style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                        >
+                    </div>
+                    <button type="submit" class="house-btn-primary px-6 py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider whitespace-nowrap">
+                        Cast Revelio
+                    </button>
+                </form>
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs opacity-75">
+                    <span>Lexicon queries: <em>"hegemony"</em>, <em>"veritaserum"</em>, <em>"equivocate"</em></span>
+                    <button type="button" id="fillSecretOathBtn" class="underline hover:opacity-100 font-semibold" style="color: var(--house-primary);">
+                        ✨ Whisper Secret Oath (Unlock British Idiom Corpus)
+                    </button>
+                </div>
+                <!-- Search Feedback Message Box -->
+                <div id="searchFeedback" class="hidden mt-3 p-3 rounded-xl text-sm border" style="background-color: var(--bg-secondary); border-color: var(--house-primary);"></div>
+            </div>
+        </section>
+
+        <!-- 3. MODULE 1: CLASSICAL ETYMOLOGY & MORPHOLOGY LAB -->
+        <section id="etymology-lab" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Module I • Lexical Morphology</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold mt-1">The Restricted Section: Etymology Lab</h2>
+                    <p class="text-sm sm:text-base opacity-80 mt-1 max-w-2xl">Deduce advanced C1 academic English derivatives from classical Latin spell roots. Each verified match earns <strong>+15 House Points</strong>.</p>
+                </div>
+                <div class="text-xs font-magical font-bold px-3.5 py-2 rounded-xl border self-start md:self-auto" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+                    Lab Progress: <span id="etymologyScoreCount">0</span> / 4 Mastered
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="etymologyGrid">
+                <!-- Etymology cards rendered cleanly via JS -->
+            </div>
+        </section>
+
+        <!-- 4. MODULE 2: THE DAILY PROPHET REGISTER TRANSFORMATION WORKSHOP -->
+        <section id="register-workshop" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8">
+                <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Module II • Stylistics & Tone Shifting</span>
+                <h2 class="text-2xl sm:text-4xl font-bold mt-1">Register Transformation Workshop</h2>
+                <p class="text-sm sm:text-base opacity-80 mt-1 max-w-3xl">Rewrite sensationalist <em>Daily Prophet</em> tabloid journalism—laden with hyperbole and bias—into objective, C1-level broadsheet or academic prose.</p>
+            </div>
+
+            <div class="themed-card rounded-2xl p-6 sm:p-8 space-y-6">
+                <!-- Source Tabloid Excerpt -->
+                <div class="p-5 rounded-xl border-l-4 themed-bg-secondary" style="border-left-color: var(--wax-color);">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-magical font-bold uppercase tracking-wider opacity-75">Source Text: Tabloid / Sensationalist Register</span>
+                        <span class="text-xs italic opacity-70">The Daily Prophet, Oct 1995</span>
+                    </div>
+                    <p class="text-sm sm:text-base italic leading-relaxed">
+                        "Chaos erupted in the corridors yesterday as the Ministry's brilliant new High Inquisitor finally cracked down on unruly students spreading total rubbish about You-Know-Who. Anyone caught whispering wild conspiracy theories will be sacked from clubs immediately under Educational Decree Number Twenty-Four!"
+                    </p>
+                    <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-red-900/15 border border-red-800/30 font-semibold">Loaded lexis: "total rubbish", "wild conspiracy theories"</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-900/15 border border-amber-800/30 font-semibold">Colloquial verbs: "cracked down", "sacked"</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Lexical Upgrade Selector -->
+                <div>
+                    <h3 class="font-magical font-bold text-base mb-2">Step 1: Select C1 Broadsheet & Academic Collocations to Incorporate</h3>
+                    <p class="text-xs opacity-75 mb-3">Click the target C1 phrases below to insert them into your formal draft:</p>
+                    <div class="flex flex-wrap gap-2" id="c1PhraseBank">
+                        <button type="button" class="c1-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-phrase="promulgated Educational Decree No. 24">
+                            + promulgated Educational Decree No. 24
+                        </button>
+                        <button type="button" class="c1-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-phrase="curtail unsubstantiated allegations">
+                            + curtail unsubstantiated allegations
+                        </button>
+                        <button type="button" class="c1-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-phrase="subsequently disbanded">
+                            + subsequently disbanded
+                        </button>
+                        <button type="button" class="c1-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-phrase="purportedly aimed at maintaining institutional order">
+                            + purportedly aimed at maintaining institutional order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Student Drafting Area -->
+                <div>
+                    <label for="registerDraftInput" class="block font-magical font-bold text-base mb-2">Step 2: Compose Your Objective C1 Broadsheet Summary</label>
+                    <textarea 
+                        id="registerDraftInput" 
+                        rows="4" 
+                        placeholder="Draft an impartial, formal report replacing emotional bias with hedging (e.g., 'purportedly', 'allegedly') and nominalization..."
+                        class="w-full p-4 rounded-xl border text-sm leading-relaxed focus:outline-none focus:ring-2 transition"
+                        style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                    ></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" id="evaluateRegisterBtn" class="house-btn-primary px-6 py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider">
+                        Submit Draft & Compare Model C1 Text (+20 pts)
+                    </button>
+                    <button type="button" id="clearDraftBtn" class="px-4 py-2.5 rounded-xl text-xs font-magical font-bold border opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">
+                        Clear Parchment
+                    </button>
+                </div>
+
+                <!-- Model C1 Broadsheet Comparison Box -->
+                <div id="registerModelBox" class="hidden p-5 rounded-xl border space-y-3" style="background-color: var(--bg-secondary); border-color: var(--house-primary);">
+                    <div class="flex items-center justify-between">
+                        <span class="font-magical font-bold text-sm" style="color: var(--house-primary);">✓ Model C1 Broadsheet Standard (BBC / The Times Style)</span>
+                        <span id="registerFeedbackBadge" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background-color: var(--house-primary); color: var(--house-accent-text);"></span>
+                    </div>
+                    <p class="text-sm sm:text-base leading-relaxed">
+                        "Following heightened tensions at Hogwarts, the newly appointed High Inquisitor <strong>promulgated Educational Decree No. 24</strong>, a measure <strong>purportedly aimed at maintaining institutional order</strong>. Under the directive, all student societies have been <strong>subsequently disbanded</strong> pending administrative review, in an effort to <strong>curtail unsubstantiated allegations</strong> regarding the return of Lord Voldemort."
+                    </p>
+                    <p class="text-xs opacity-80">
+                        <strong>Stylistic Notes:</strong> Notice the shift from active colloquialisms (<em>"cracked down"</em>) to passive formal structures (<em>"have been subsequently disbanded"</em>), neutral reporting verbs, and epistemic hedging (<em>"purportedly"</em>).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MODULE 3: THE WIZENGAMOT COURT (C1 DEBATE & DISCOURSE MARKER CHALLENGE) -->
+        <section id="wizengamot-court" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8">
+                <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Module III • Academic Argumentation & Cohesion</span>
+                <h2 class="text-2xl sm:text-4xl font-bold mt-1">The Wizengamot Court: Discourse Marker Challenge</h2>
+                <p class="text-sm sm:text-base opacity-80 mt-1 max-w-3xl">Construct a nuanced C1 thesis statement addressing this week's seminar motion by integrating at least <strong>two formal discourse markers</strong>.</p>
+            </div>
+
+            <div class="themed-card rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="p-4 rounded-xl border text-center" style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+                    <span class="text-xs font-magical uppercase tracking-widest opacity-75 block mb-1">Seminar Motion #42</span>
+                    <h3 class="text-lg sm:text-2xl font-bold">"Should the International Statute of Secrecy be repealed in an era of ubiquitous Muggle surveillance?"</h3>
+                </div>
+
+                <div>
+                    <span class="block text-xs font-magical font-bold uppercase tracking-wider mb-2.5 opacity-80">Required C1 Cohesive Devices (Click to insert):</span>
+                    <div class="flex flex-wrap gap-2" id="discourseMarkersList">
+                        <button type="button" class="dm-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-marker="Notwithstanding">
+                            Notwithstanding (Concession)
+                        </button>
+                        <button type="button" class="dm-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-marker="albeit">
+                            Albeit (Qualification)
+                        </button>
+                        <button type="button" class="dm-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-marker="insofar as">
+                            Insofar as (Condition/Extent)
+                        </button>
+                        <button type="button" class="dm-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-marker="Conversely">
+                            Conversely (Contrast)
+                        </button>
+                        <button type="button" class="dm-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition hover:scale-105" style="background-color: var(--bg-primary); border-color: var(--house-primary);" data-marker="hitherto">
+                            Hitherto (Temporal/Formal)
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <textarea 
+                        id="wizengamotThesisInput" 
+                        rows="3" 
+                        placeholder="E.g., Notwithstanding the historical protections afforded by the 1692 Statute, modern satellite surveillance renders absolute concealment untenable, albeit..."
+                        class="w-full p-4 rounded-xl border text-sm leading-relaxed focus:outline-none focus:ring-2 transition"
+                        style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                    ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" id="submitThesisBtn" class="house-btn-primary px-6 py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider">
+                        Table Motion Before the Wizengamot (+20 pts)
+                    </button>
+                    <span id="dmCounterText" class="text-xs font-semibold opacity-80">Discourse markers detected: 0 / 2 minimum</span>
+                </div>
+
+                <div id="wizengamotFeedback" class="hidden p-4 rounded-xl border text-sm" style="background-color: var(--bg-secondary); border-color: var(--house-primary);"></div>
+            </div>
+        </section>
+
+        <!-- 6. LIVE HOUSE CUP STANDINGS (Preserved & Linked to Activities) -->
+        <section id="house-cup" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Seminar Leaderboard</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-1">The House Cup Hourglasses</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="awardPointsBtn" class="house-btn-primary px-5 py-2.5 rounded-xl font-magical font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                        <span>⏳</span>
+                        <span id="awardPointsLabel">Award +10 Seminar Participation Points</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toast Message for Points Awarded -->
+            <div id="pointsToast" class="hidden mb-6 p-3.5 rounded-xl border text-sm font-semibold text-center transition-all" style="background-color: var(--bg-card); border-color: var(--house-primary);"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="houseCupGrid">
+                <!-- Gryffindor Card -->
+                <div class="themed-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-magical font-bold text-lg text-red-800 dark:text-red-400">Gryffindor</span>
+                            <span class="text-2xl">🦁</span>
+                        </div>
+                        <div class="text-3xl font-magical font-black mb-3" id="points-gryffindor">480 <span class="text-xs font-normal opacity-70">pts</span></div>
+                    </div>
+                    <div class="w-full h-3 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div id="bar-gryffindor" class="h-full rounded-full transition-all duration-700" style="width: 82%; background-color: #9E1B1E;"></div>
+                    </div>
+                </div>
+
+                <!-- Slytherin Card -->
+                <div class="themed-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-magical font-bold text-lg text-emerald-800 dark:text-emerald-400">Slytherin</span>
+                            <span class="text-2xl">🐍</span>
+                        </div>
+                        <div class="text-3xl font-magical font-black mb-3" id="points-slytherin">495 <span class="text-xs font-normal opacity-70">pts</span></div>
+                    </div>
+                    <div class="w-full h-3 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div id="bar-slytherin" class="h-full rounded-full transition-all duration-700" style="width: 86%; background-color: #1A472A;"></div>
+                    </div>
+                </div>
+
+                <!-- Ravenclaw Card -->
+                <div class="themed-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-magical font-bold text-lg text-blue-900 dark:text-blue-300">Ravenclaw</span>
+                            <span class="text-2xl">🦅</span>
+                        </div>
+                        <div class="text-3xl font-magical font-black mb-3" id="points-ravenclaw">460 <span class="text-xs font-normal opacity-70">pts</span></div>
+                    </div>
+                    <div class="w-full h-3 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div id="bar-ravenclaw" class="h-full rounded-full transition-all duration-700" style="width: 78%; background-color: #222F5B;"></div>
+                    </div>
+                </div>
+
+                <!-- Hufflepuff Card -->
+                <div class="themed-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-magical font-bold text-lg text-amber-700 dark:text-amber-400">Hufflepuff</span>
+                            <span class="text-2xl">🦡</span>
+                        </div>
+                        <div class="text-3xl font-magical font-black mb-3" id="points-hufflepuff">450 <span class="text-xs font-normal opacity-70">pts</span></div>
+                    </div>
+                    <div class="w-full h-3 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div id="bar-hufflepuff" class="h-full rounded-full transition-all duration-700" style="width: 75%; background-color: #D3A625;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FEATURED OWL POST (Peer-Reviewed Seminar Readings with Wax Seals) -->
+        <section id="owl-post-feed" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Seminar Reading List</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1 mb-3">Peer-Reviewed Owl Post</h2>
+                <p class="text-sm sm:text-base opacity-80">Critical essays examining rhetoric, propaganda, and sociolinguistics across the wizarding world.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <!-- Article Card 1 -->
+                <article class="themed-card rounded-2xl p-6 flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-magical font-bold uppercase tracking-wider px-3 py-1 rounded-full themed-bg-secondary">Discourse Analysis</span>
+                            <div class="wax-seal w-10 h-10 rounded-full flex items-center justify-center text-amber-100 font-magical font-black text-sm select-none" title="Peer-Reviewed Seal">
+                                C1
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 leading-snug">Bureaucratic Euphemism in Educational Decrees</h3>
+                        <p class="text-sm leading-relaxed opacity-85 mb-5">
+                            Analyzing how Dolores Umbridge weaponizes passive syntax, nominalization, and polite modal verbs to mask authoritarian censorship.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t flex items-center justify-between text-xs" style="border-color: var(--border-subtle);">
+                        <span class="italic opacity-75">Seminar Paper • 450 words</span>
+                        <button class="read-scroll-btn font-magical font-bold uppercase tracking-wider hover:underline" style="color: var(--house-primary);" data-title="Bureaucratic Euphemism in Educational Decrees" data-body="Authoritarian rhetoric rarely announces itself through overt aggression; rather, it relies on euphemistic nominalization and agentless passives. In Educational Decree No. 22, phrases such as 'in the event that the current Headmaster is unable to provide a candidate' systematically obscure agency while projecting an aura of constitutional inevitability. For C1 writers, recognizing these syntactic choices is essential to both critical reading and persuasive composition.">
+                            Unroll Scroll →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article Card 2 -->
+                <article class="themed-card rounded-2xl p-6 flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-magical font-bold uppercase tracking-wider px-3 py-1 rounded-full themed-bg-secondary">Sociolinguistics</span>
+                            <div class="wax-seal w-10 h-10 rounded-full flex items-center justify-center text-amber-100 font-magical font-black text-sm select-none" title="Peer-Reviewed Seal">
+                                C1
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 leading-snug">Idiolect & Register: Hagrid vs. Dumbledore</h3>
+                        <p class="text-sm leading-relaxed opacity-85 mb-5">
+                            A comparative study of West Country phonological markers, non-standard syntax, and elevated Received Pronunciation in characterization.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t flex items-center justify-between text-xs" style="border-color: var(--border-subtle);">
+                        <span class="italic opacity-75">Seminar Paper • 380 words</span>
+                        <button class="read-scroll-btn font-magical font-bold uppercase tracking-wider hover:underline" style="color: var(--house-primary);" data-title="Idiolect & Register: Hagrid vs. Dumbledore" data-body="Sociolectal variation serves as a primary vehicle for characterization in British literature. Rubeus Hagrid's West Country dialect—marked by g-dropping, non-standard past participles, and contracted auxiliaries—conveys warmth and unpretentious candor. Conversely, Albus Dumbledore's periodic sentences, Latinate vocabulary, and measured pauses establish institutional gravitas, though his deliberate shifts into colloquial understatement destabilize expectations of authority.">
+                            Unroll Scroll →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article Card 3 -->
+                <article class="themed-card rounded-2xl p-6 flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-magical font-bold uppercase tracking-wider px-3 py-1 rounded-full themed-bg-secondary">Media Literacy</span>
+                            <div class="wax-seal w-10 h-10 rounded-full flex items-center justify-center text-amber-100 font-magical font-black text-sm select-none" title="Peer-Reviewed Seal">
+                                B2+
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 leading-snug">Rita Skeeter & Yellow Journalism Tropes</h3>
+                        <p class="text-sm leading-relaxed opacity-85 mb-5">
+                            Deconstructing rhetorical questions, presupposition triggers, and quote manipulation in sensationalist British tabloid reporting.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t flex items-center justify-between text-xs" style="border-color: var(--border-subtle);">
+                        <span class="italic opacity-75">Seminar Paper • 410 words</span>
+                        <button class="read-scroll-btn font-magical font-bold uppercase tracking-wider hover:underline" style="color: var(--house-primary);" data-title="Rita Skeeter & Yellow Journalism Tropes" data-body="Sensationalist journalism thrives on presupposition—embedding unverified claims inside seemingly innocent questions. When Skeeter asks whether a protagonist is 'courting notoriety,' the syntax presupposes the premise while insulating the author from direct libel. Mastering the identification of loaded modifiers and false dichotomies equips B2–C1 students to evaluate contemporary media critically.">
+                            Unroll Scroll →
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 themed-bg-secondary border-t py-8 px-4 text-center text-xs" style="border-color: var(--border-subtle);">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-magical font-bold text-sm tracking-wider">The Daily Parchment • Department of Magical Linguistics & Rhetoric</p>
+            <p class="opacity-75">Designed for CEFR B2–C1 University Seminars • Toggle Lumos/Nox or switch House Allegiances above.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: 3-Step B2-C1 Rhetorical & Stylistic Sorting Assessment -->
+    <div id="sortingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="themed-card rounded-2xl max-w-lg w-full p-6 sm:p-7 relative">
+            <button id="closeSortingModal" class="absolute top-4 right-4 text-xl opacity-70 hover:opacity-100">&times;</button>
+            <div class="text-center mb-4">
+                <span class="text-3xl block mb-1">🎩</span>
+                <h3 class="text-xl sm:text-2xl font-bold">Rhetorical & Stylistic Sorting</h3>
+                <p class="text-xs italic opacity-80 mt-1" id="sortingStepIndicator">Question 1 of 3 • Pragmatics & Register</p>
+            </div>
+            
+            <div id="sortingQuestionContainer">
+                <p id="sortingQuestionText" class="text-sm sm:text-base font-semibold mb-4 leading-relaxed"></p>
+                <div id="sortingOptionsList" class="space-y-2.5 text-xs sm:text-sm"></div>
+            </div>
+
+            <div id="sortingResultContainer" class="hidden text-center space-y-4 py-2">
+                <div class="p-4 rounded-xl border" style="background-color: var(--bg-secondary); border-color: var(--house-primary);">
+                    <p class="text-xs font-magical uppercase tracking-widest opacity-75">Your Academic House & Wand</p>
+                    <h4 id="sortedHouseTitle" class="text-2xl font-magical font-black mt-1" style="color: var(--house-primary);"></h4>
+                    <p id="sortedWandDescription" class="text-xs sm:text-sm mt-2 leading-relaxed"></p>
+                </div>
+                <button id="confirmSortingBtn" class="house-btn-primary w-full py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider">
+                    Accept Placement & Claim +20 House Points
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Parchment Scroll Reader -->
+    <div id="scrollModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="themed-card rounded-2xl max-w-lg w-full p-6 sm:p-8 relative">
+            <button id="closeScrollModal" class="absolute top-4 right-4 text-xl opacity-70 hover:opacity-100">&times;</button>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-2xl">📜</span>
+                <span class="text-xs font-magical font-bold uppercase tracking-widest" style="color: var(--house-primary);">Peer-Reviewed Seminar Scroll</span>
+            </div>
+            <h3 id="scrollModalTitle" class="text-xl sm:text-2xl font-bold mb-4 leading-snug"></h3>
+            <p id="scrollModalBody" class="text-sm sm:text-base leading-relaxed opacity-90 mb-6"></p>
+            <button id="closeScrollBtnBottom" class="house-btn-primary w-full py-2.5 rounded-xl font-magical font-bold text-xs uppercase tracking-wider">
+                Roll Up Parchment
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: SECRET MARAUDER'S CORPUS OVERLAY (Britishisms, Slang & Idioms Easter Egg) -->
+    <div id="marauderOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative border-2 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto" style="background-color: #EFE2C4; color: #3B2314; border-color: #6E1E1A;">
+            <!-- Decorative Animated Footsteps -->
+            <div class="footstep absolute top-6 right-12 text-xs font-mono opacity-60 select-none">👣 Moony</div>
+            <div class="footstep absolute bottom-16 left-10 text-xs font-mono opacity-60 select-none" style="animation-delay: 1.5s;">👣 Padfoot</div>
+            <div class="footstep absolute top-20 left-12 text-xs font-mono opacity-60 select-none" style="animation-delay: 2.5s;">👣 Prongs</div>
+
+            <div class="text-center border-b-2 border-[#6E1E1A]/30 pb-4 mb-5">
+                <p class="font-magical text-xs uppercase tracking-[0.22em] text-[#6E1E1A] font-bold">Messrs Moony, Wormtail, Padfoot & Prongs</p>
+                <h3 class="font-magical text-2xl sm:text-3xl font-black mt-1 text-[#2C1810]">Unedited British Idiom & Slang Corpus</h3>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed mb-6">
+                <p class="font-semibold">Restricted Colloquialisms & Dialectal Variations Unlocked:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl bg-[#E5D3AD] border border-[#6E1E1A]/25">
+                        <strong class="text-[#6E1E1A]">"To be chuffed to bits"</strong> (Informal UK)<br>
+                        <span class="opacity-90"><em>C1 Equivalent:</em> Elated; immensely gratified.</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#E5D3AD] border border-[#6E1E1A]/25">
+                        <strong class="text-[#6E1E1A]">"To take the mickey"</strong> (Colloquial UK)<br>
+                        <span class="opacity-90"><em>C1 Equivalent:</em> To satirize, lampoon, or mock good-naturedly.</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#E5D3AD] border border-[#6E1E1A]/25">
+                        <strong class="text-[#6E1E1A]">"A damp squib"</strong> (Idiomatic UK)<br>
+                        <span class="opacity-90"><em>C1 Equivalent:</em> An anticlimactic failure that falls short of expectations.</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#E5D3AD] border border-[#6E1E1A]/25">
+                        <strong class="text-[#6E1E1A]">"To hedge one's bets"</strong> (Academic/Idiomatic)<br>
+                        <span class="opacity-90"><em>C1 Equivalent:</em> To mitigate risk by equivocating or maintaining multiple options.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="claimMapPointsBtn" class="px-6 py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider text-amber-100 shadow-md transition hover:scale-105" style="background-color: #6E1E1A;">
+                    ✨ Claim +25 Corpus Discovery Points
+                </button>
+                <button id="mischiefManagedBtn" class="px-6 py-3 rounded-xl font-magical font-bold text-xs uppercase tracking-wider border-2 border-[#6E1E1A] text-[#6E1E1A] hover:bg-[#6E1E1A] hover:text-amber-100 transition">
+                    🪄 "Mischief Managed" (Seal Corpus)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlEl = document.documentElement;
+            
+            // State
+            let currentMode = 'lumos';
+            let currentHouse = 'neutral';
+            const housePoints = {
+                gryffindor: 480,
+                slytherin: 495,
+                ravenclaw: 460,
+                hufflepuff: 450
+            };
+
+            const houseMeta = {
+                neutral: {
+                    name: 'Hogwarts',
+                    banner: 'Welcome to Hogwarts • Select Your Academic House Crest Below',
+                    tag: 'All Academic Houses',
+                    crestPath: 'M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 15l-3.5-2.1 1-4.1L6.5 8l4.2-.4L12 3.8l1.3 3.8 4.2.4-3 2.8 1 4.1L12 17z'
+                },
+                gryffindor: {
+                    name: 'Gryffindor',
+                    banner: '🦁 House Gryffindor • Rhetoric, Oratory & Bold Argumentation',
+                    tag: 'Gryffindor Debate Society',
+                    crestPath: 'M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14v-4H8l4-6v4h3l-4 6z'
+                },
+                slytherin: {
+                    name: 'Slytherin',
+                    banner: '🐍 House Slytherin • Pragmatics, Diplomacy & Strategic Nuance',
+                    tag: 'Slytherin Diplomatic Corps',
+                    crestPath: 'M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4c2.2 0 4 1.8 4 4 0 1.5-.8 2.8-2 3.5V16h-4v-2.5C8.8 12.8 8 11.5 8 10c0-2.2 1.8-4 4-4z'
+                },
+                ravenclaw: {
+                    name: 'Ravenclaw',
+                    banner: '🦅 House Ravenclaw • Etymology, Philology & Analytical Precision',
+                    tag: 'Ravenclaw Philology Circle',
+                    crestPath: 'M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4.5l4.5 4.5-4.5 4.5L7.5 11 12 6.5z'
+                },
+                hufflepuff: {
+                    name: 'Hufflepuff',
+                    banner: '🦡 House Hufflepuff • Collaborative Lexicography & Peer Editing',
+                    tag: 'Hufflepuff Editorial Guild',
+                    crestPath: 'M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-3 6h6v6H9V8z'
+                }
+            };
+
+            // 1. Generate Twinkling Stars for Nox Mode
+            const starfield = document.getElementById('starfield');
+            if (starfield) {
+                for (let i = 0; i < 65; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    const size = Math.random() * 2.5 + 1;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                    starfield.appendChild(star);
+                }
+            }
+
+            // 2. Generate Floating Candles in Hero Section
+            const candlesContainer = document.getElementById('candlesContainer');
+            if (candlesContainer) {
+                for (let i = 0; i < 10; i++) {
+                    const candle = document.createElement('div');
+                    candle.className = 'floating-candle flex flex-col items-center opacity-70';
+                    candle.style.left = `${8 + i * 9}%`;
+                    candle.style.top = `${12 + (i % 3) * 18}%`;
+                    candle.style.setProperty('--float-dur', `${4.5 + (i % 4)}s`);
+                    candle.innerHTML = `
+                        <div class="candle-flame w-2 h-3 rounded-full bg-amber-300 shadow-[0_0_10px_#FCD34D]"></div>
+                        <div class="w-1.5 h-8 bg-amber-50/90 rounded-b-sm shadow-sm"></div>
+                    `;
+                    candlesContainer.appendChild(candle);
+                }
+            }
+
+            // 3. Lumos / Nox Toggle
+            const lumosToggle = document.getElementById('lumosToggle');
+            const lumosLabel = document.getElementById('lumosLabel');
+            const wandIcon = document.getElementById('wandIcon');
+            if (lumosToggle) {
+                lumosToggle.addEventListener('click', () => {
+                    currentMode = currentMode === 'lumos' ? 'nox' : 'lumos';
+                    if (currentMode === 'nox') {
+                        htmlEl.setAttribute('data-mode', 'nox');
+                        if (lumosLabel) lumosLabel.textContent = 'LUMOS';
+                        if (wandIcon) wandIcon.style.transform = 'rotate(180deg)';
+                    } else {
+                        htmlEl.removeAttribute('data-mode');
+                        if (lumosLabel) lumosLabel.textContent = 'NOX';
+                        if (wandIcon) wandIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+
+            // 4. Hogwarts House Theme Switcher
+            const houseBannerText = document.getElementById('houseBannerText');
+            const heroHouseTag = document.getElementById('heroHouseTag');
+            const crestSvg = document.getElementById('crestSvg');
+            const houseChoiceBtns = document.querySelectorAll('.house-choice-btn');
+
+            function setHouseTheme(houseKey) {
+                const validHouse = houseMeta[houseKey] ? houseKey : 'neutral';
+                currentHouse = validHouse;
+                if (validHouse === 'neutral') {
+                    htmlEl.removeAttribute('data-house');
+                } else {
+                    htmlEl.setAttribute('data-house', validHouse);
+                }
+                const meta = houseMeta[validHouse];
+                if (houseBannerText) houseBannerText.textContent = meta.banner;
+                if (heroHouseTag) heroHouseTag.textContent = meta.tag;
+                if (crestSvg) {
+                    crestSvg.innerHTML = `<path d="${meta.crestPath}"/>`;
+                }
+                houseChoiceBtns.forEach(btn => {
+                    const isSelected = btn.dataset.houseChoice === validHouse;
+                    btn.classList.toggle('active', isSelected);
+                    btn.style.backgroundColor = isSelected ? 'var(--house-primary)' : '';
+                    btn.style.color = isSelected ? 'var(--house-accent-text)' : '';
+                });
+            }
+
+            houseChoiceBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setHouseTheme(btn.dataset.houseChoice);
+                });
+            });
+
+            // 5. Owl Post Notifications Drawer
+            const owlPostBtn = document.getElementById('owlPostBtn');
+            const owlDropdown = document.getElementById('owlDropdown');
+            const markReadBtn = document.getElementById('markReadBtn');
+            const owlBadge = document.getElementById('owlBadge');
+
+            if (owlPostBtn && owlDropdown) {
+                owlPostBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    owlDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!owlDropdown.contains(e.target) && !owlPostBtn.contains(e.target)) {
+                        owlDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            if (markReadBtn && owlBadge) {
+                markReadBtn.addEventListener('click', () => {
+                    owlBadge.classList.add('hidden');
+                });
+            }
+
+            // 6. House Cup Points System
+            const pointsToast = document.getElementById('pointsToast');
+            const awardPointsBtn = document.getElementById('awardPointsBtn');
+
+            function updateHouseCupUI() {
+                const maxPts = Math.max(...Object.values(housePoints), 550);
+                Object.entries(housePoints).forEach(([house, pts]) => {
+                    const ptsEl = document.getElementById(`points-${house}`);
+                    const barEl = document.getElementById(`bar-${house}`);
+                    if (ptsEl) ptsEl.innerHTML = `${pts} <span class="text-xs font-normal opacity-70">pts</span>`;
+                    if (barEl) barEl.style.width = `${Math.min(100, Math.round((pts / maxPts) * 100))}%`;
+                });
+            }
+
+            function addPointsToHouse(houseKey, amount, reason) {
+                const targetHouse = housePoints[houseKey] !== undefined ? houseKey : 'ravenclaw';
+                housePoints[targetHouse] += amount;
+                updateHouseCupUI();
+                if (pointsToast) {
+                    const capHouse = targetHouse.charAt(0).toUpperCase() + targetHouse.slice(1);
+                    pointsToast.textContent = `⏳ +${amount} Points awarded to ${capHouse}! (${reason})`;
+                    pointsToast.classList.remove('hidden');
+                    clearTimeout(pointsToast._hideTimer);
+                    pointsToast._hideTimer = setTimeout(() => {
+                        pointsToast.classList.add('hidden');
+                    }, 4500);
+                }
+            }
+
+            if (awardPointsBtn) {
+                awardPointsBtn.addEventListener('click', () => {
+                    addPointsToHouse(currentHouse, 10, 'Seminar participation bonus');
+                });
+            }
+
+            // 7. Marauder's Map Easter Egg & Academic Lexicon Search
+            const marauderSearchForm = document.getElementById('marauderSearchForm');
+            const marauderInput = document.getElementById('marauderInput');
+            const fillSecretOathBtn = document.getElementById('fillSecretOathBtn');
+            const searchFeedback = document.getElementById('searchFeedback');
+            const marauderOverlay = document.getElementById('marauderOverlay');
+            const mischiefManagedBtn = document.getElementById('mischiefManagedBtn');
+            const claimMapPointsBtn = document.getElementById('claimMapPointsBtn');
+
+            const loreDictionary = {
+                'hegemony': '📚 Hegemony (C1 Noun): Political, cultural, or ideological dominance exercised by one social group or institution over others (e.g., Ministry control over the Daily Prophet).',
+                'veritaserum': '🧪 Veritaserum (Latin: veritas "truth" + serum): Connects to English "veracity" (truthfulness) and "verisimilitude" (the appearance of being true).',
+                'equivocate': '🗣️ Equivocate (C1 Verb): To use ambiguous or evasive language so as to conceal the truth or avoid committing oneself—a hallmark of Ministry spokespeople.',
+                'felix felicis': '🧪 Felix Felicis (Latin: felix "lucky/happy"): Cognate with English "felicitous" (well-chosen, apt, or fortunate) and "felicity".',
+                'expecto patronum': '🦌 Expecto Patronum (Latin: patronus "protector"): Cognate with "patronage" and "patronize".'
+            };
+
+            function checkSearchQuery(rawQuery) {
+                const cleaned = rawQuery.trim().toLowerCase().replace(/[.,!?]/g, '');
+                if (!cleaned) return;
+
+                if (cleaned.includes('solemnly swear') && cleaned.includes('up to no good')) {
+                    searchFeedback.classList.add('hidden');
+                    marauderOverlay.classList.remove('hidden');
+                    return;
+                }
+
+                let foundEntry = null;
+                for (const [key, desc] of Object.entries(loreDictionary)) {
+                    if (cleaned.includes(key)) {
+                        foundEntry = desc;
+                        break;
+                    }
+                }
+
+                searchFeedback.classList.remove('hidden');
+                if (foundEntry) {
+                    searchFeedback.innerHTML = foundEntry;
+                } else {
+                    searchFeedback.innerHTML = `📜 No entry matched <em>"${rawQuery}"</em> in the open stacks. Try querying <em>"hegemony"</em>, <em>"equivocate"</em>, or whispering the Marauder's oath!`;
+                }
+            }
+
+            marauderSearchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                checkSearchQuery(marauderInput.value);
+            });
+
+            fillSecretOathBtn.addEventListener('click', () => {
+                marauderInput.value = 'I solemnly swear that I am up to no good';
+                checkSearchQuery(marauderInput.value);
+            });
+
+            mischiefManagedBtn.addEventListener('click', () => {
+                marauderOverlay.classList.add('hidden');
+                marauderInput.value = '';
+                searchFeedback.classList.remove('hidden');
+                searchFeedback.textContent = '🗺️ Mischief Managed. The restricted corpus has been sealed.';
+            });
+
+            claimMapPointsBtn.addEventListener('click', () => {
+                addPointsToHouse(currentHouse, 25, 'Secret Corpus discovery bonus!');
+                claimMapPointsBtn.disabled = true;
+                claimMapPointsBtn.textContent = '✓ +25 Points Claimed';
+                claimMapPointsBtn.classList.add('opacity-60');
+            });
+
+            // 8. MODULE 1 LOGIC: Classical Etymology & Morphology Lab
+            const etymologyItems = [
+                {
+                    id: 'etym-1',
+                    spell: 'Wingardium Leviosa',
+                    root: 'Latin: levis ("light in weight")',
+                    prompt: 'Which C1 English adjective derived from this root describes a lack of seriousness or inappropriate humor during a solemn occasion?',
+                    options: [
+                        { text: 'Levity', correct: true },
+                        { text: 'Lethargy', correct: false },
+                        { text: 'Litigation', correct: false }
+                    ],
+                    explanation: 'Correct! "Levity" (noun) stems from Latin levis, meaning lightness of mind or frivolity—the exact opposite of "gravitas".'
+                },
+                {
+                    id: 'etym-2',
+                    spell: 'Morsmordre',
+                    root: 'Latin: mordere ("to bite") + mors ("death")',
+                    prompt: 'Which C1 adjective from the root mordere describes biting, sharply sarcastic, or incisive wit?',
+                    options: [
+                        { text: 'Morose', correct: false },
+                        { text: 'Mordant', correct: true },
+                        { text: 'Munificent', correct: false }
+                    ],
+                    explanation: 'Spot on! "Mordant" literally means "biting" (via Old French mordre) and describes caustic, incisive humor or criticism.'
+                },
+                {
+                    id: 'etym-3',
+                    spell: 'Silencio / Tacit',
+                    root: 'Latin: tacere ("to be silent")',
+                    prompt: 'Which C1 adjective describes someone who is habitually reserved, uncommunicative, or reluctant to speak in seminars?',
+                    options: [
+                        { text: 'Tenacious', correct: false },
+                        { text: 'Tangential', correct: false },
+                        { text: 'Taciturn', correct: true }
+                    ],
+                    explanation: 'Indeed! "Taciturn" (from Latin taciturnus) means temperamentally disinclined to talk, sharing its root with "tacit" (understood without being stated).'
+                },
+                {
+                    id: 'etym-4',
+                    spell: 'Obliviate',
+                    root: 'Latin: oblivisci ("to forget")',
+                    prompt: 'Which C1 adjective describes someone completely unaware of or unconcerned about what is happening around them?',
+                    options: [
+                        { text: 'Oblivious', correct: true },
+                        { text: 'Obsequious', correct: false },
+                        { text: 'Obfuscated', correct: false }
+                    ],
+                    explanation: 'Well deduced! "Oblivious" derives from Latin obliviosus ("forgetful"), denoting complete lack of awareness.'
+                }
+            ];
+
+            const etymologyGrid = document.getElementById('etymologyGrid');
+            const etymologyScoreCount = document.getElementById('etymologyScoreCount');
+            let masteredEtymologyCount = 0;
+
+            etymologyItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'themed-card rounded-2xl p-6 flex flex-col justify-between space-y-4';
+                
+                const optionsHtml = item.options.map((opt, idx) => `
+                    <button type="button" class="etym-opt-btn w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition hover:scale-[1.01]" 
+                        style="background-color: var(--bg-primary); border-color: var(--border-subtle);"
+                        data-correct="${opt.correct}">
+                        ${String.fromCharCode(65 + idx)}. ${opt.text}
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-magical font-bold text-lg" style="color: var(--house-primary);">${item.spell}</span>
+                            <span class="text-xs px-2.5 py-1 rounded-full themed-bg-secondary border" style="border-color: var(--border-subtle);">${item.root}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed opacity-90 mb-4">${item.prompt}</p>
+                        <div class="space-y-2">${optionsHtml}</div>
+                    </div>
+                    <div class="etym-feedback hidden p-3 rounded-xl text-xs leading-relaxed border" style="background-color: var(--bg-secondary); border-color: var(--house-primary);"></div>
+                `;
+
+                const buttons = card.querySelectorAll('.etym-opt-btn');
+                const feedbackBox = card.querySelector('.etym-feedback');
+                let solved = false;
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (solved) return;
+                        const isCorrect = btn.dataset.correct === 'true';
+                        feedbackBox.classList.remove('hidden');
+
+                        if (isCorrect) {
+                            solved = true;
+                            btn.style.backgroundColor = 'var(--house-primary)';
+                            btn.style.color = 'var(--house-accent-text)';
+                            btn.style.borderColor = 'var(--house-secondary)';
+                            feedbackBox.innerHTML = `✓ <strong>+15 Points!</strong> ${item.explanation}`;
+                            masteredEtymologyCount++;
+                            etymologyScoreCount.textContent = masteredEtymologyCount;
+                            addPointsToHouse(currentHouse, 15, `Mastered etymology of ${item.spell}!`);
+                        } else {
+                            btn.classList.add('opacity-50');
+                            feedbackBox.innerHTML = `✗ Not quite—examine the Latin morpheme <em>${item.root}</em> and try again.`;
+                        }
+                    });
+                });
+
+                etymologyGrid.appendChild(card);
+            });
+
+            // 9. MODULE 2 LOGIC: Register Transformation Workshop
+            const registerDraftInput = document.getElementById('registerDraftInput');
+            const evaluateRegisterBtn = document.getElementById('evaluateRegisterBtn');
+            const clearDraftBtn = document.getElementById('clearDraftBtn');
+            const registerModelBox = document.getElementById('registerModelBox');
+            const registerFeedbackBadge = document.getElementById('registerFeedbackBadge');
+            let registerPointsAwarded = false;
+
+            document.querySelectorAll('.c1-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const phrase = chip.dataset.phrase;
+                    const currentVal = registerDraftInput.value.trim();
+                    registerDraftInput.value = currentVal ? `${currentVal} ${phrase}` : phrase;
+                    chip.classList.add('opacity-60');
+                    registerDraftInput.focus();
+                });
+            });
+
+            clearDraftBtn.addEventListener('click', () => {
+                registerDraftInput.value = '';
+                document.querySelectorAll('.c1-chip').forEach(c => c.classList.remove('opacity-60'));
+            });
+
+            evaluateRegisterBtn.addEventListener('click', () => {
+                const text = registerDraftInput.value.trim();
+                if (text.length < 25) {
+                    registerModelBox.classList.remove('hidden');
+                    registerFeedbackBadge.textContent = 'Draft Too Brief';
+                    return;
+                }
+
+                // Check how many target formal markers/collocations were used
+                const formalTargets = ['promulgated', 'decree', 'unsubstantiated', 'allegations', 'disbanded', 'purportedly', 'institutional', 'directive', 'censorship'];
+                const lowerText = text.toLowerCase();
+                const matchedCount = formalTargets.filter(word => lowerText.includes(word)).length;
+
+                registerModelBox.classList.remove('hidden');
+                registerFeedbackBadge.textContent = `${matchedCount} C1 Lexical Markers Detected`;
+
+                if (!registerPointsAwarded) {
+                    registerPointsAwarded = true;
+                    addPointsToHouse(currentHouse, 20, 'Completed Register Transformation Workshop!');
+                }
+            });
+
+            // 10. MODULE 3 LOGIC: Wizengamot Discourse Marker Challenge
+            const wizengamotThesisInput = document.getElementById('wizengamotThesisInput');
+            const submitThesisBtn = document.getElementById('submitThesisBtn');
+            const dmCounterText = document.getElementById('dmCounterText');
+            const wizengamotFeedback = document.getElementById('wizengamotFeedback');
+            const targetMarkers = ['notwithstanding', 'albeit', 'insofar as', 'conversely', 'hitherto'];
+            let wizengamotPointsAwarded = false;
+
+            function countDiscourseMarkers(text) {
+                const lower = text.toLowerCase();
+                return targetMarkers.filter(m => lower.includes(m));
+            }
+
+            wizengamotThesisInput.addEventListener('input', () => {
+                const found = countDiscourseMarkers(wizengamotThesisInput.value);
+                dmCounterText.textContent = `Discourse markers detected: ${found.length} / 2 minimum`;
+            });
+
+            document.querySelectorAll('.dm-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const marker = btn.dataset.marker;
+                    const current = wizengamotThesisInput.value.trim();
+                    wizengamotThesisInput.value = current ? `${current} ${marker} ` : `${marker} `;
+                    wizengamotThesisInput.dispatchEvent(new Event('input'));
+                    wizengamotThesisInput.focus();
+                });
+            });
+
+            submitThesisBtn.addEventListener('click', () => {
+                const val = wizengamotThesisInput.value.trim();
+                const found = countDiscourseMarkers(val);
+                wizengamotFeedback.classList.remove('hidden');
+
+                if (val.length < 35 || found.length < 2) {
+                    wizengamotFeedback.innerHTML = `⚠️ <strong>Wizengamot Clerk Note:</strong> Please compose a complete thesis sentence incorporating at least <strong>2 target C1 discourse markers</strong> (currently detected: ${found.length}).`;
+                    return;
+                }
+
+                wizengamotFeedback.innerHTML = `⚖️ <strong>Motion Recorded!</strong> Excellent syntactic cohesion using <em>${found.join(', ')}</em>. Your argument demonstrates C1 academic concession and contrast.`;
+                if (!wizengamotPointsAwarded) {
+                    wizengamotPointsAwarded = true;
+                    addPointsToHouse(currentHouse, 20, 'Tabled a C1 thesis in the Wizengamot!');
+                }
+            });
+
+            // 11. 3-Step B2-C1 Rhetorical & Stylistic Sorting Assessment
+            const sortingModal = document.getElementById('sortingModal');
+            const openSortingModalBtn = document.getElementById('openSortingModalBtn');
+            const closeSortingModal = document.getElementById('closeSortingModal');
+            const sortingStepIndicator = document.getElementById('sortingStepIndicator');
+            const sortingQuestionText = document.getElementById('sortingQuestionText');
+            const sortingOptionsList = document.getElementById('sortingOptionsList');
+            const sortingQuestionContainer = document.getElementById('sortingQuestionContainer');
+            const sortingResultContainer = document.getElementById('sortingResultContainer');
+            const sortedHouseTitle = document.getElementById('sortedHouseTitle');
+            const sortedWandDescription = document.getElementById('sortedWandDescription');
+            const confirmSortingBtn = document.getElementById('confirmSortingBtn');
+            const academicWandBanner = document.getElementById('academicWandBanner');
+            const academicWandText = document.getElementById('academicWandText');
+
+            const sortingQuestions = [
+                {
+                    step: 'Question 1 of 3 • Pragmatics & Dissent',
+                    question: 'During a heated seminar, a peer presents an argument built on a logical fallacy. How do you intervene?',
+                    options: [
+                        { text: 'Challenge the premise directly with a bold, memorable counter-thesis.', house: 'gryffindor' },
+                        { text: 'Deconstruct the etymological ambiguity in their key terminology.', house: 'ravenclaw' },
+                        { text: 'Concede their minor point diplomatically before redirecting the entire framing.', house: 'slytherin' },
+                        { text: 'Synthesize valid elements from both sides to build a collaborative consensus.', house: 'hufflepuff' }
+                    ]
+                },
+                {
+                    step: 'Question 2 of 3 • Stylistic Preference',
+                    question: 'Which prose style do you instinctively admire most in C1 academic writing?',
+                    options: [
+                        { text: 'Incisive, Periodic Sentences rich in classical allusions and analytical rigor.', house: 'ravenclaw' },
+                        { text: 'Subtle, Nuanced Hedging that anticipates counterarguments before they arise.', house: 'slytherin' },
+                        { text: 'Passionate, Emphatic Rhetoric that moves an audience to ethical action.', house: 'gryffindor' },
+                        { text: 'Lucid, Cohesive Exposition that makes complex theory accessible to all readers.', house: 'hufflepuff' }
+                    ]
+                },
+                {
+                    step: 'Question 3 of 3 • Lexicon & Register',
+                    question: 'When encountering an unfamiliar archaic word in a 19th-century manuscript, your first instinct is to:',
+                    options: [
+                        { text: 'Break it down into its Latin or Greek prefix, root, and suffix.', house: 'ravenclaw' },
+                        { text: 'Infer its pragmatic intent from the speaker’s power dynamic in the scene.', house: 'slytherin' },
+                        { text: 'Test it aloud in your next seminar presentation to command the room.', house: 'gryffindor' },
+                        { text: 'Cross-reference it with peers and compile a shared glossary for the cohort.', house: 'hufflepuff' }
+                    ]
+                }
+            ];
+
+            const wandProfiles = {
+                gryffindor: 'Holly & Phoenix Feather (11", Supple) — Ideal for persuasive oratory, bold thesis statements, and decisive rhetorical framing.',
+                slytherin: 'Ebony & Dragon Heartstring (12¾", Unyielding) — Suited for strategic diplomacy, epistemic hedging, and nuanced pragmatic subtext.',
+                ravenclaw: 'Sycamore & Unicorn Hair (10½", Pliant) — Tailored for philological precision, classical etymology, and intricate syntactic architecture.',
+                hufflepuff: 'Ash & Unicorn Hair (12", Reasonably Springy) — Crafted for cohesive synthesis, lucid academic prose, and collaborative peer review.'
+            };
+
+            let sortingIndex = 0;
+            let sortingTallies = { gryffindor: 0, slytherin: 0, ravenclaw: 0, hufflepuff: 0 };
+            let finalSortedHouse = 'ravenclaw';
+
+            function renderSortingQuestion() {
+                const q = sortingQuestions[sortingIndex];
+                sortingStepIndicator.textContent = q.step;
+                sortingQuestionText.textContent = q.question;
+                sortingOptionsList.innerHTML = '';
+
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full text-left p-3.5 rounded-xl border hover:scale-[1.01] transition leading-snug';
+                    btn.style.borderColor = 'var(--border-subtle)';
+                    btn.style.backgroundColor = 'var(--bg-secondary)';
+                    btn.textContent = opt.text;
+
+                    btn.addEventListener('click', () => {
+                        sortingTallies[opt.house]++;
+                        sortingIndex++;
+                        if (sortingIndex < sortingQuestions.length) {
+                            renderSortingQuestion();
+                        } else {
+                            // Calculate highest tally
+                            finalSortedHouse = Object.keys(sortingTallies).reduce((a, b) => sortingTallies[a] >= sortingTallies[b] ? a : b);
+                            sortingQuestionContainer.classList.add('hidden');
+                            sortingResultContainer.classList.remove('hidden');
+                            sortingStepIndicator.textContent = 'Assessment Complete';
+                            const capitalized = finalSortedHouse.charAt(0).toUpperCase() + finalSortedHouse.slice(1);
+                            sortedHouseTitle.textContent = `House ${capitalized}`;
+                            sortedWandDescription.textContent = wandProfiles[finalSortedHouse];
+                        }
+                    });
+
+                    sortingOptionsList.appendChild(btn);
+                });
+            }
+
+            openSortingModalBtn.addEventListener('click', () => {
+                sortingIndex = 0;
+                sortingTallies = { gryffindor: 0, slytherin: 0, ravenclaw: 0, hufflepuff: 0 };
+                sortingQuestionContainer.classList.remove('hidden');
+                sortingResultContainer.classList.add('hidden');
+                renderSortingQuestion();
+                sortingModal.classList.remove('hidden');
+            });
+
+            closeSortingModal.addEventListener('click', () => {
+                sortingModal.classList.add('hidden');
+            });
+
+            confirmSortingBtn.addEventListener('click', () => {
+                setHouseTheme(finalSortedHouse);
+                sortingModal.classList.add('hidden');
+                academicWandBanner.classList.remove('hidden');
+                academicWandText.textContent = wandProfiles[finalSortedHouse];
+                addPointsToHouse(finalSortedHouse, 20, 'Placed via Rhetorical Sorting Assessment!');
+            });
+
+            // 12. Parchment Scroll Reader Modal
+            const scrollModal = document.getElementById('scrollModal');
+            const scrollModalTitle = document.getElementById('scrollModalTitle');
+            const scrollModalBody = document.getElementById('scrollModalBody');
+            const closeScrollModal = document.getElementById('closeScrollModal');
+            const closeScrollBtnBottom = document.getElementById('closeScrollBtnBottom');
+
+            document.querySelectorAll('.read-scroll-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    scrollModalTitle.textContent = btn.dataset.title;
+                    scrollModalBody.textContent = btn.dataset.body;
+                    scrollModal.classList.remove('hidden');
+                });
+            });
+
+            [closeScrollModal, closeScrollBtnBottom].forEach(el => {
+                if (el) {
+                    el.addEventListener('click', () => {
+                        if (scrollModal) scrollModal.classList.add('hidden');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
