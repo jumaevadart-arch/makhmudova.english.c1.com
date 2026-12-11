@@ -38,25 +38,31 @@ input{width:100%;box-sizing:border-box}
 .mem button{min-height:64px;padding:4px;overflow-wrap:anywhere}
 .mem button.done{border-color:var(--green);color:var(--green)}
 .tag{font-size:.85rem;font-weight:700;color:var(--red)}
-.art{display:block;width:76px;height:76px;margin-bottom:8px}.hero{display:block;width:100%;height:auto;border:3px double var(--line);border-radius:14px;margin-top:22px}.card h3{color:var(--blue)}.sheet{margin-top:12px}.sheet li{margin:10px 0}
+.art{display:block;width:96px;height:96px;object-fit:contain;margin-bottom:8px}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:22px;padding:0 18px 12px;border:3px double var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#3d2f73,#161b42 70%)}
+.hero .castle{width:min(62%,520px);align-self:center;padding-top:12px}.hero .hang{width:11%;max-width:84px}
+.deco{height:56px;width:auto;vertical-align:middle;margin-right:10px}
+.charms{display:flex;justify-content:center;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:40px}.charms img{height:84px;width:auto}
+h1 .deco{height:.95em;margin:0 0 0 12px}
+.card h3{color:var(--blue)}.sheet{margin-top:12px}.sheet li{margin:10px 0}
 .key{color:var(--green);font-weight:700}
 footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding-top:14px}
-@media print{body,.card{background:#fff;color:#000}.card h3{color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
+@media print{body,.card{background:#fff;color:#000}.card h3{color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.charms,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
 </style>
 
 <div class="wrap">
 <header>
-  <h1>English <span>Corner</span></h1>
+  <h1>English <span>Corner</span><img class="deco" src="assets/broom.webp" alt=""></h1>
   <p>A school of word magic. Games, quests and scrolls for A1 to C2 apprentices.</p>
-  <svg class="hero" viewBox="0 0 900 260" role="img" aria-label="A library tower on a hill under a moonlit sky, with an owl flying past"><rect width="900" height="260" fill="#1b2150"/><circle cx="249" cy="85" r="1" fill="#fff6dc"/><circle cx="746" cy="109" r="2" fill="#fff6dc"/><circle cx="166" cy="31" r="1" fill="#fff6dc"/><circle cx="28" cy="110" r="1.5" fill="#fff6dc"/><circle cx="827" cy="23" r="1" fill="#fff6dc"/><circle cx="540" cy="145" r="1.5" fill="#fff6dc"/><circle cx="291" cy="52" r="1" fill="#fff6dc"/><circle cx="276" cy="62" r="1" fill="#fff6dc"/><circle cx="856" cy="74" r="1.5" fill="#fff6dc"/><circle cx="206" cy="50" r="1.5" fill="#fff6dc"/><circle cx="304" cy="168" r="1.5" fill="#fff6dc"/><circle cx="96" cy="163" r="1.5" fill="#fff6dc"/><circle cx="695" cy="107" r="1" fill="#fff6dc"/><circle cx="190" cy="71" r="2" fill="#fff6dc"/><circle cx="294" cy="30" r="1.5" fill="#fff6dc"/><circle cx="15" cy="82" r="1.5" fill="#fff6dc"/><circle cx="876" cy="138" r="1" fill="#fff6dc"/><circle cx="431" cy="116" r="1.5" fill="#fff6dc"/><circle cx="449" cy="123" r="1" fill="#fff6dc"/><circle cx="246" cy="86" r="1.5" fill="#fff6dc"/><circle cx="840" cy="19" r="1" fill="#fff6dc"/><circle cx="55" cy="126" r="1.5" fill="#fff6dc"/><circle cx="539" cy="144" r="2" fill="#fff6dc"/><circle cx="725" cy="95" r="1" fill="#fff6dc"/><circle cx="697" cy="58" r="1" fill="#fff6dc"/><circle cx="430" cy="59" r="2" fill="#fff6dc"/><circle cx="290" cy="55" r="1.5" fill="#fff6dc"/><circle cx="454" cy="158" r="1.5" fill="#fff6dc"/><circle cx="657" cy="150" r="1" fill="#fff6dc"/><circle cx="339" cy="33" r="1" fill="#fff6dc"/><circle cx="733" cy="66" r="1.5" fill="#fff6dc"/><circle cx="791" cy="157" r="1" fill="#fff6dc"/><circle cx="133" cy="92" r="1" fill="#fff6dc"/><circle cx="305" cy="125" r="1" fill="#fff6dc"/><circle cx="51" cy="99" r="1" fill="#fff6dc"/><circle cx="300" cy="91" r="1" fill="#fff6dc"/><circle cx="338" cy="81" r="1.5" fill="#fff6dc"/><circle cx="164" cy="113" r="1" fill="#fff6dc"/><circle cx="308" cy="166" r="1" fill="#fff6dc"/><circle cx="462" cy="82" r="1" fill="#fff6dc"/><circle cx="264" cy="105" r="1" fill="#fff6dc"/><circle cx="347" cy="154" r="1" fill="#fff6dc"/><circle cx="380" cy="19" r="2" fill="#fff6dc"/><circle cx="181" cy="101" r="1.5" fill="#fff6dc"/><circle cx="305" cy="154" r="1" fill="#fff6dc"/><circle cx="457" cy="61" r="2" fill="#fff6dc"/><circle cx="220" cy="37" r="1" fill="#fff6dc"/><circle cx="71" cy="22" r="1" fill="#fff6dc"/><circle cx="617" cy="46" r="1" fill="#fff6dc"/><circle cx="567" cy="133" r="1" fill="#fff6dc"/><circle cx="337" cy="17" r="1" fill="#fff6dc"/><circle cx="862" cy="143" r="1.5" fill="#fff6dc"/><circle cx="800" cy="112" r="1" fill="#fff6dc"/><circle cx="497" cy="59" r="1" fill="#fff6dc"/><circle cx="457" cy="113" r="2" fill="#fff6dc"/><circle cx="45" cy="64" r="2" fill="#fff6dc"/><circle cx="462" cy="71" r="2" fill="#fff6dc"/><circle cx="858" cy="63" r="2" fill="#fff6dc"/><circle cx="200" cy="16" r="1" fill="#fff6dc"/><circle cx="268" cy="72" r="1" fill="#fff6dc"/><circle cx="546" cy="61" r="1" fill="#fff6dc"/><circle cx="435" cy="74" r="1" fill="#fff6dc"/><circle cx="340" cy="21" r="1.5" fill="#fff6dc"/><circle cx="586" cy="37" r="2" fill="#fff6dc"/><circle cx="676" cy="18" r="2" fill="#fff6dc"/><circle cx="404" cy="31" r="2" fill="#fff6dc"/><circle cx="223" cy="154" r="1" fill="#fff6dc"/><circle cx="352" cy="83" r="2" fill="#fff6dc"/><circle cx="826" cy="88" r="2" fill="#fff6dc"/><circle cx="548" cy="63" r="1.5" fill="#fff6dc"/><circle cx="190" cy="78" r="38" fill="#fbeec1"/><circle cx="207" cy="68" r="34" fill="#1b2150"/><path d="M0 218q170-60 340-20t300-18q150-40 260 15v65H0z" fill="#2a3566"/><g fill="#0d1024"><path d="M530 220V170h50V105l32-55 32 55v95h14v-45l31-34 31 34v70z"/><rect x="611" y="30" width="2" height="22"/></g><path d="M596 150v-9q4-7 8 0v9z" fill="#f0c866"/><path d="M618 150v-9q4-7 8 0v9z" fill="#f0c866"/><path d="M607 118v-9q4-7 8 0v9z" fill="#f0c866"/><path d="M668 182v-9q4-7 8 0v9z" fill="#f0c866"/><path d="M690 182v-9q4-7 8 0v9z" fill="#f0c866"/><path d="M550 190v-9q4-7 8 0v9z" fill="#f0c866"/><g transform="translate(350 96)" fill="#e8d9b0"><path d="M0 0q-26-22-58-8q24 2 34 18q12 10 24 4q12 6 24-4q10-16 34-18q-32-14-58 8z"/><circle r="9" cy="2"/><circle cx="-3.5" cy="0" r="1.8" fill="#2b2113"/><circle cx="3.5" cy="0" r="1.8" fill="#2b2113"/></g><path d="M0 240q200-40 430 0t470-14v34H0z" fill="#0d1024"/></svg>
+  <div class="hero"><img class="hang" src="assets/hanging-stars.webp" alt=""><img class="castle" src="assets/castle.webp" alt="A floating castle in the clouds"><img class="hang" src="assets/hanging-stars.webp" alt=""></div>
   <nav><a href="#games">Games</a><a href="#activities">Quests</a><a href="#handouts">Scrolls</a><a href="daily-parchment.html">Daily Parchment (B2–C1)</a></nav>
 </header>
 
 <section id="games">
-  <h2>Games</h2>
+  <h2><img class="deco" src="assets/stars.webp" alt="">Games</h2>
   <div class="grid">
     <div class="card">
-      <svg class="art" viewBox="0 0 80 80" role="img" aria-label="Open spell book"><circle cx="40" cy="40" r="39" fill="#37306b"/><path d="M12 27q15-7 28 3v31q-13-9-28-3zM68 27q-15-7-28 3v31q13-9 28-3z" fill="#fff6dc" stroke="#f0c866" stroke-width="2.5"/><path d="M18 36q8-2 15 2M18 44q8-2 15 2M47 38q7-4 15-2M47 46q7-4 15-2" stroke="#8c2f1b" stroke-width="2" fill="none"/><path d="M40 8l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#f0c866"/></svg>
+      <img class="art" src="assets/spellbook.webp" alt="">
       <h3>Spell scramble</h3>
       <p id="hint"></p>
       <div class="big" id="scr" aria-live="polite"></div>
@@ -67,7 +73,7 @@ footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding
       <p class="msg" id="smsg" aria-live="polite"></p>
     </div>
     <div class="card">
-      <svg class="art" viewBox="0 0 80 80" role="img" aria-label="Potion bottle"><circle cx="40" cy="40" r="39" fill="#5a2337"/><path d="M33 15h14v18l14 25q4 10-7 10H26q-11 0-7-10l14-25z" fill="#fff6dc" stroke="#f0c866" stroke-width="2.5"/><path d="M27 47h26l7 12q2 6-5 6H25q-7 0-5-6z" fill="#3fae7a"/><rect x="31" y="10" width="18" height="7" rx="2" fill="#c3a86a"/><circle cx="36" cy="55" r="3" fill="#fff"/><circle cx="46" cy="42" r="2.5" fill="#3fae7a"/></svg>
+      <img class="art" src="assets/potion.webp" alt="">
       <h3>Potion match</h3>
       <p>Match each verb with its past form.</p>
       <div class="mem" id="mem"></div>
@@ -75,7 +81,7 @@ footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding
       <button id="restart">New game</button>
     </div>
     <div class="card">
-      <svg class="art" viewBox="0 0 80 80" role="img" aria-label="Crystal ball"><circle cx="40" cy="40" r="39" fill="#123f4d"/><circle cx="40" cy="36" r="23" fill="#8fb8e8"/><path d="M26 40q10-16 24-6t-6 14q-10 2-8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="27" r="5" fill="#fff" opacity=".8"/><path d="M22 66q4-12 18-10t18 10z" fill="#f0c866"/></svg>
+      <img class="art" src="assets/crystal-ball.webp" alt="">
       <h3>Crystal ball</h3>
       <p>Pick a question. The student talks for one minute.</p>
       <div class="big" id="topic" aria-live="polite">Ready?</div>
@@ -85,16 +91,16 @@ footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding
 </section>
 
 <section id="activities">
-  <h2>Quests (activities)</h2>
+  <h2><img class="deco" src="assets/hat.webp" alt="">Quests (activities)</h2>
   <div class="row" id="filters" aria-label="Filter by level"></div>
   <div class="grid" id="acts" style="margin-top:14px"></div>
 </section>
 
 <section id="handouts">
-  <h2>Scrolls (handouts)</h2>
+  <h2><img class="deco" src="assets/wand.webp" alt="">Scrolls (handouts)</h2>
   <div class="row noprint" id="tabs"></div>
   <article class="card sheet">
-    <div class="noprint"><svg class="art" viewBox="0 0 80 80" role="img" aria-label="Owl"><circle cx="40" cy="40" r="39" fill="#37306b"/><path d="M20 22l10 7q10-5 20 0l10-7-2 20q4 28-18 28T22 42z" fill="#a9794a"/><circle cx="31" cy="39" r="9" fill="#fff6dc"/><circle cx="49" cy="39" r="9" fill="#fff6dc"/><circle cx="32" cy="40" r="4" fill="#2b2113"/><circle cx="48" cy="40" r="4" fill="#2b2113"/><path d="M36 47h8l-4 7z" fill="#f0c866"/><path d="M31 60q4 4 9 0q5 4 9 0" stroke="#fff6dc" stroke-width="2" fill="none"/></svg></div>
+    <div class="noprint"><img class="art" src="assets/open-book.webp" alt=""></div>
     <p>Name: ______________________ &nbsp; Date: ____________</p>
     <h3 id="htitle"></h3>
     <p id="hintro"></p>
@@ -103,6 +109,8 @@ footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding
     <p class="msg noprint" id="cmsg" aria-live="polite"></p>
   </article>
 </section>
+
+<div class="charms"><img class="" src="assets/blue-book.webp" alt=""><img class="" src="assets/crystals.webp" alt=""><img class="" src="assets/mug.webp" alt=""></div>
 
 <footer>English Corner. Lessons with a little magic.</footer>
 </div>
