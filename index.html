@@ -43,11 +43,12 @@ input{width:100%;box-sizing:border-box}
 .hero .castle{width:min(62%,520px);align-self:center;padding-top:12px}.hero .hang{width:11%;max-width:84px}
 .deco{height:56px;width:auto;vertical-align:middle;margin-right:10px}
 .charms{display:flex;justify-content:center;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:40px}.charms img{height:84px;width:auto}
+.music{position:fixed;z-index:5;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}.music button{box-shadow:0 4px 14px #0008}
 h1 .deco{height:.95em;margin:0 0 0 12px}
 .card h3{color:var(--blue)}.sheet{margin-top:12px}.sheet li{margin:10px 0}
 .key{color:var(--green);font-weight:700}
-footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding-top:14px}
-@media print{body,.card{background:#fff;color:#000}.card h3{color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.charms,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
+footer{padding-bottom:56px;margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding-top:14px}
+@media print{body,.card{background:#fff;color:#000}.card h3{color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.charms,.music,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
 </style>
 
 <div class="wrap">
@@ -111,6 +112,12 @@ footer{margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding
 </section>
 
 <div class="charms"><img class="" src="assets/blue-book.webp" alt=""><img class="" src="assets/crystals.webp" alt=""><img class="" src="assets/mug.webp" alt=""></div>
+
+<div class="music">
+  <button id="own" title="Play a music file from this computer. It is not uploaded.">My music</button>
+  <button id="music" aria-pressed="false">♪ Music: off</button>
+  <input type="file" id="file" accept="audio/*" hidden>
+</div>
 
 <footer>English Corner. Lessons with a little magic.</footer>
 </div>
@@ -189,6 +196,19 @@ SHEETS.forEach((s,i)=>{const b=el("button",s[0]);b.onclick=()=>{cur=i;answers=fa
 $("key").onclick=()=>{answers=!answers;sheet()};
 $("copy").onclick=()=>{const [t,intro,items]=SHEETS[cur];const text="Name: ______   Date: ______\n\n"+t+"\n"+intro+"\n\n"+items.map(([q],i)=>(i+1)+". "+q).join("\n");const fail=()=>{const r=document.createRange();r.selectNodeContents(document.querySelector(".sheet"));getSelection().removeAllRanges();getSelection().addRange(r);say("cmsg","Text selected. Press Ctrl+C to copy.")};navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say("cmsg","Copied without answers. Paste into any document."),fail):fail()};
 sheet();
+
+// Background music: an original music-box loop, or a file chosen on this computer
+const CHORDS=[[62,69,74,77],[58,65,70,74],[53,60,65,69],[60,67,72,76]];
+const STEPS=[0,1,2,3,2,3,1,2];
+let ctx,out,beat=0,at=0,loop,player,playing=false;
+function note(midi,time,len,vol){[[1,1],[2,.25],[3,.08]].forEach(([h,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=440*Math.pow(2,(midi-69)/12)*h;g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(vol*v,time+.02);g.gain.exponentialRampToValueAtTime(.0001,time+len);o.connect(g).connect(out);o.start(time);o.stop(time+len)})}
+function schedule(){while(at<ctx.currentTime+.5){const c=CHORDS[Math.floor(beat/8)%CHORDS.length],i=beat%8;note(c[STEPS[i]]+12,at,1.6,.09);if(i===0)note(c[0]-12,at,3,.12);at+=.38;beat++}}
+function play(){playing=true;if(player){player.play().catch(()=>stop())}else{const A=window.AudioContext||window.webkitAudioContext;ctx=new A();out=ctx.createGain();out.gain.value=.6;out.connect(ctx.destination);beat=0;at=ctx.currentTime+.05;schedule();loop=setInterval(schedule,200)}label()}
+function stop(){playing=false;if(player)player.pause();clearInterval(loop);if(ctx){ctx.close();ctx=null}label()}
+function label(){$("music").textContent="♪ Music: "+(playing?"on":"off");$("music").setAttribute("aria-pressed",playing)}
+$("music").onclick=()=>playing?stop():play();
+$("own").onclick=()=>$("file").click();
+$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;stop();player=new Audio(URL.createObjectURL(f));player.loop=true;player.volume=.4;play()};
 </script>
 </body>
 </html>
