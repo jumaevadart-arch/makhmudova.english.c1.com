@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>English Corner</title>
+<meta name="claude:search" content="An English teacher's classroom site with playable word games, a speaking prompt picker, A1 to C2 lesson activities filtered by level, and handouts with answer keys. Also known as an ESL resource page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+/* Layout: classroom whiteboard. Header, then Games, Activities, Handouts in one column */
+:root{--bg:#f5f8fb;--card:#fff;--ink:#17233c;--muted:#55617a;--line:#d5dde9;--blue:#1d56c9;--red:#c2362f;--green:#177a4c;--on:#fff;--wash1:#cfe3ff;--wash2:#d3f1e2;--wash3:#ffe3d3;--dot:#17233c17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a29;--card:#1a2436;--ink:#e9eef8;--muted:#a6b2c9;--line:#2f3d57;--blue:#84adff;--red:#ff8f87;--green:#69d3a2;--on:#101726;--wash1:#1d3563;--wash2:#143f39;--wash3:#432b35;--dot:#e9eef814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a29;--card:#1a2436;--ink:#e9eef8;--muted:#a6b2c9;--line:#2f3d57;--blue:#84adff;--red:#ff8f87;--green:#69d3a2;--on:#101726;--wash1:#1d3563;--wash2:#143f39;--wash3:#432b35;--dot:#e9eef814;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);isolation:isolate;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(var(--dot) 1.3px,transparent 1.6px) 0 0/22px 22px,radial-gradient(60vmax 50vmax at 0% 0%,var(--wash1),transparent 70%),radial-gradient(55vmax 50vmax at 100% 35%,var(--wash2),transparent 70%),radial-gradient(65vmax 50vmax at 15% 100%,var(--wash3),transparent 70%)}
+.wrap{max-width:920px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800}
+h1 span{color:var(--blue);border-bottom:6px solid var(--red)}
+h2{font-size:1.7rem;margin:48px 0 14px}
+h3{font-size:1.15rem}
+p{margin:8px 0}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+a{color:var(--blue);font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px #17233c12;padding:18px;min-width:0}
+button,input{font:inherit;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px}
+button{cursor:pointer;font-weight:700}
+button.main,button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.big{font:800 1.9rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;min-height:2.5em;display:flex;align-items:center;overflow-wrap:anywhere}
+input{width:100%;box-sizing:border-box}
+.msg{min-height:1.6em;font-weight:700;color:var(--green)}.msg.bad{color:var(--red)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mem button{min-height:64px;padding:4px;overflow-wrap:anywhere}
+.mem button.done{border-color:var(--green);color:var(--green)}
+.tag{font-size:.85rem;font-weight:700;color:var(--red)}
+.sheet{margin-top:12px}.sheet li{margin:10px 0}
+.key{color:var(--green);font-weight:700}
+footer{margin-top:48px;color:var(--muted);border-top:2px solid var(--line);padding-top:14px}
+@media print{body{background:#fff;color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>English <span>Corner</span></h1>
+  <p>Games, speaking activities and handouts for A1 to C2 classes.</p>
+  <nav><a href="#games">Games</a><a href="#activities">Activities</a><a href="#handouts">Handouts</a></nav>
+</header>
+
+<section id="games">
+  <h2>Games</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Word scramble</h3>
+      <p id="hint"></p>
+      <div class="big" id="scr" aria-live="polite"></div>
+      <form id="sform">
+        <input id="guess" aria-label="Your answer" placeholder="Type the word" autocomplete="off">
+        <div class="row"><button class="main">Check</button><button type="button" id="reveal">Show answer</button><button type="button" id="next">Next word</button></div>
+      </form>
+      <p class="msg" id="smsg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h3>Memory match</h3>
+      <p>Match each verb with its past form.</p>
+      <div class="mem" id="mem"></div>
+      <p class="msg" id="mmsg" aria-live="polite"></p>
+      <button id="restart">New game</button>
+    </div>
+    <div class="card">
+      <h3>Speaking picker</h3>
+      <p>Pick a question. The student talks for one minute.</p>
+      <div class="big" id="topic" aria-live="polite">Ready?</div>
+      <div class="row"><button class="main" id="spin">Pick a question</button><button id="timer">Start 60 seconds</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <h2>Activities</h2>
+  <div class="row" id="filters" aria-label="Filter by level"></div>
+  <div class="grid" id="acts" style="margin-top:14px"></div>
+</section>
+
+<section id="handouts">
+  <h2>Handouts</h2>
+  <div class="row noprint" id="tabs"></div>
+  <article class="card sheet">
+    <p>Name: ______________________ &nbsp; Date: ____________</p>
+    <h3 id="htitle"></h3>
+    <p id="hintro"></p>
+    <ol id="hlist"></ol>
+    <div class="row noprint"><button id="key">Show answers</button><button class="main" id="copy">Copy handout</button></div>
+    <p class="msg noprint" id="cmsg" aria-live="polite"></p>
+  </article>
+</section>
+
+<footer>English Corner. Sample lessons, ready to replace with your own.</footer>
+</div>
+
+<script>
+// ===== EDIT YOUR CONTENT HERE =====
+const WORDS=[["teacher","A person at school"],["library","A place with many books"],["breakfast","Morning meal"],["weather","Sun, rain, snow"],["holiday","Time off from school"],["kitchen","Room for cooking"],["bicycle","It has two wheels"]];
+const PAIRS=[["go","went"],["see","saw"],["eat","ate"],["take","took"],["buy","bought"],["write","wrote"]];
+const TOPICS=["What did you do last weekend?","Describe your best friend.","What is your favourite food and why?","Where would you like to travel?","Talk about your daily routine.","What job do you want in the future?","Describe your room.","What film do you like?"];
+const ACTS=[
+["Find someone who","A1","15 min","Students walk around and ask questions to find a classmate for each line, such as “Find someone who has a cat.”"],
+["Hot seat","A1","10 min","One student sits with their back to the board. The team explains the word without saying it."],
+["Classroom shop","A1","20 min","Pairs act as shopkeeper and customer using picture cards and prices. Practise “How much is it?” and “Can I have…?”."],
+["Two truths and a lie","A2","10 min","Each student says three sentences about themselves. The class asks questions and guesses the false one."],
+["Running dictation","A2","20 min","In pairs, one student runs to a text on the wall, remembers a sentence and dictates it to the partner."],
+["Giving directions","A2","15 min","One student has a map with places marked. The partner has a blank copy and finds each place by asking for directions."],
+["Story chain","B1","15 min","Start with “Yesterday I opened the door and…”. Each student adds one sentence in the past tense."],
+["Mini debate","B1","25 min","Two teams argue for and against a topic, such as school uniforms. Give 5 minutes to prepare."],
+["Problem clinic","B1","15 min","Students write a made-up problem on a card. Groups swap cards and give advice with “should” and “if I were you”."],
+["Job interview","B2","25 min","Pairs prepare questions for a job advert, then interview each other. The class decides who to hire and explains why."],
+["Desert island panel","B2","20 min","Groups choose five items from a list of fifteen. They must justify each choice and reach agreement."],
+["News report","B2","30 min","Teams turn a fairy tale into a TV news story using reported speech and the passive."],
+["Ethical dilemma","C1","30 min","Groups discuss a hard case, such as who gets the last place on a rescue boat. They hedge opinions and concede points."],
+["Register switch","C1","20 min","Students rewrite a casual message as a formal email, then compare choices of vocabulary and tone."],
+["Pitch and probe","C1","35 min","Teams pitch a new product. Listeners ask tough follow-up questions that must be answered on the spot."],
+["Four-corner summit","C2","40 min","Each group speaks for a different interest on a city plan and negotiates a joint statement using diplomatic language."],
+["Subtext detective","C2","25 min","Students study a speech or opinion column for irony, implication and bias, then defend their reading."],
+["Just a minute","C2","15 min","Speak on a surprise topic for one minute without hesitation or repeating key words. Others may challenge."]];
+const SHEETS=[
+["Present simple","Write the correct form of the verb.",[["She ______ (go) to school by bus.","goes"],["They ______ (play) football on Sundays.","play"],["My brother ______ (watch) TV every evening.","watches"],["I ______ (not like) onions.","don't like"],["______ your mother ______ (work) here?","Does … work"]]],
+["Past simple","Change the verb to the past.",[["We ______ (visit) our grandparents.","visited"],["He ______ (buy) a new phone.","bought"],["I ______ (see) a great film.","saw"],["She ______ (study) all night.","studied"],["They ______ (not come) to class.","didn't come"]]],
+["Prepositions","Complete with in, on or at.",[["The lesson starts ______ 9 o'clock.","at"],["My birthday is ______ May.","in"],["We have English ______ Monday.","on"],["The keys are ______ the table.","on"],["He lives ______ Tashkent.","in"]]]];
+// ===== END OF CONTENT =====
+
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle("bad",!!bad)};
+
+let order=shuffle(WORDS),w=0,word;
+function newWord(){const [x,h]=order[w++%order.length];word=x;let s;do{s=shuffle(x.split("")).join("")}while(s===x);$("scr").textContent=s.toUpperCase();$("hint").textContent="Hint: "+h;$("guess").value="";say("smsg","")}
+$("sform").addEventListener("submit",e=>{e.preventDefault();const ok=$("guess").value.trim().toLowerCase()===word;say("smsg",ok?"Correct!":"Not yet. Try again.",!ok)});
+$("next").onclick=newWord;
+$("reveal").onclick=()=>say("smsg","The word is “"+word+"”.");
+newWord();
+
+let open=[],found=0,tries=0,game=0;
+function memory(){game++;open=[];found=0;tries=0;say("mmsg","");$("mem").replaceChildren(...shuffle(PAIRS.flatMap((p,i)=>p.map(t=>[t,i]))).map(([t,i])=>{const b=el("button","?");b.setAttribute("aria-label","Hidden card");b.onclick=()=>flip(b,t,i);return b}))}
+function flip(b,t,i){if(open.length===2||b.classList.contains("done")||open.some(o=>o.b===b))return;b.textContent=t;b.removeAttribute("aria-label");open.push({b,i});if(open.length<2)return;tries++;const [x,y]=open;if(x.i===y.i){x.b.classList.add("done");y.b.classList.add("done");open=[];if(++found===PAIRS.length)say("mmsg","All matched in "+tries+" tries!")}else{const g=game;setTimeout(()=>{if(g!==game)return;[x,y].forEach(o=>{o.b.textContent="?";o.b.setAttribute("aria-label","Hidden card")});open=[]},900)}}
+$("restart").onclick=memory;memory();
+
+let queue=[],clock;
+function stopClock(){clearInterval(clock);clock=null;$("timer").textContent="Start 60 seconds"}
+$("spin").onclick=()=>{if(!queue.length)queue=shuffle(TOPICS);stopClock();$("topic").textContent=queue.pop()};
+$("timer").onclick=()=>{if(clock)return stopClock();const end=Date.now()+60000;const tick=()=>{const left=Math.ceil((end-Date.now())/1000);if(left<=0){stopClock();$("timer").textContent="Time is up. Restart";return}$("timer").textContent="Stop ("+left+"s)"};tick();clock=setInterval(tick,250)};
+
+function showActs(level){$("acts").replaceChildren(...ACTS.filter(a=>level==="All"||a[1]===level).map(([n,l,t,d])=>{const c=el("div",null,"card");c.append(el("div",l+" · "+t,"tag"),el("h3",n),el("p",d));return c}));[...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===level))}
+["All",...new Set(ACTS.map(a=>a[1]).sort())].forEach(l=>{const b=el("button",l);b.onclick=()=>showActs(l);$("filters").append(b)});
+showActs("All");
+
+let cur=0,answers=false;
+function sheet(){const [t,intro,items]=SHEETS[cur];$("htitle").textContent=t;$("hintro").textContent=intro;$("hlist").replaceChildren(...items.map(([q,a])=>{const li=el("li",q);if(answers)li.append(" ",el("span","("+a+")","key"));return li}));$("key").textContent=answers?"Hide answers":"Show answers";[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));say("cmsg","")}
+SHEETS.forEach((s,i)=>{const b=el("button",s[0]);b.onclick=()=>{cur=i;answers=false;sheet()};$("tabs").append(b)});
+$("key").onclick=()=>{answers=!answers;sheet()};
+$("copy").onclick=()=>{const [t,intro,items]=SHEETS[cur];const text="Name: ______   Date: ______\n\n"+t+"\n"+intro+"\n\n"+items.map(([q],i)=>(i+1)+". "+q).join("\n");const fail=()=>{const r=document.createRange();r.selectNodeContents(document.querySelector(".sheet"));getSelection().removeAllRanges();getSelection().addRange(r);say("cmsg","Text selected. Press Ctrl+C to copy.")};navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say("cmsg","Copied without answers. Paste into any document."),fail):fail()};
+sheet();
+</script>
+</body>
+</html>
