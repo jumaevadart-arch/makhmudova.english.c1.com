@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fairytale Corner</title>
+<meta name="description" content="Fairy tale and folklore practice for English learners: a story prompt forge, a tale swap exercise, a grimoire glossary of creatures, riddles and a storyteller's toolkit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+/* Layout: one illuminated manuscript page. Painted figures stand on the vellum; ruled gold borders frame each section. */
+:root{
+  --vellum:#f1e4c1; --vellum-deep:#e4d09b; --page:#f8eed3;
+  --ink:#33261a; --ink-soft:#66523a;
+  --lapis:#25407a; --crimson:#8b2c2c; --moss:#44603c;
+  --gold:#a8791f; --gold-soft:#d6b25c; --on-dark:#fbf1d5;
+  --display:"Cinzel Decorative","Cinzel",Georgia,serif;
+  --label:"Cinzel",Georgia,serif;
+  --body:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:1.15rem/1.6 var(--body);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,#fbf3da,transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .13 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--vellum);
+  min-height:100vh;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;box-shadow:inset 0 0 140px 30px #8a622733}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance;color:var(--lapis)}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);text-align:center}
+h3{font-size:1.1rem;font-family:var(--label);letter-spacing:.03em}
+p{margin:.5rem 0}
+a{color:var(--crimson)}
+img{max-width:100%}
+.label{font-family:var(--label);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:8px 2px 12px;border-bottom:2px solid var(--gold);font-family:var(--label);font-size:.85rem}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.bar a{text-decoration:none;font-weight:700;color:var(--lapis)}
+.bar a:hover{color:var(--crimson)}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lvl button{min-width:44px}
+
+/* hero */
+.hero{text-align:center;padding-top:26px}
+.hero h1{font-size:clamp(2.3rem,8vw,4.6rem);font-weight:900;color:var(--lapis);text-shadow:0 2px 0 #fff8;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--crimson)}
+.hero .sub{max-width:34em;margin:.6rem auto 0;font-size:1.25rem;font-style:italic;color:var(--ink-soft)}
+.scene{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,24px);margin-top:18px;padding-bottom:14px;border-bottom:3px double var(--gold)}
+.scene img{display:block;height:auto}
+.scene .knight{width:15%}.scene .castle{width:42%}.scene .dragon{width:22%;margin-left:-6%}.scene .wizard{width:15%}
+@media(max-width:560px){.scene .knight,.scene .wizard{display:none}.scene .castle{width:62%}.scene .dragon{width:30%}}
+
+/* sections */
+section{margin-top:54px}
+.rule{display:flex;align-items:center;gap:12px;margin:10px auto 6px;max-width:420px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{transform:scaleX(-1)}
+.lede{text-align:center;max-width:38em;margin:.4rem auto 22px;color:var(--ink-soft)}
+.panel{position:relative;background:var(--page);border:3px double var(--gold);border-radius:6px;padding:20px;box-shadow:0 8px 22px #5a3d1630}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid #a8791f55;border-radius:3px;pointer-events:none}
+
+/* controls */
+button,select,input[type=search],textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;background:var(--vellum);border:2px solid var(--gold);border-radius:4px;padding:6px 14px;font-family:var(--label);font-weight:700;font-size:.82rem;letter-spacing:.04em}
+button:hover{background:var(--vellum-deep)}
+button.on,button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--on-dark)}
+button.main{background:var(--crimson);border-color:var(--crimson);color:var(--on-dark)}
+button.main:hover{background:#74211f}
+button.ghost{padding:2px 9px}
+input[type=search],select,textarea{background:#fffaf0;border:2px solid var(--gold-soft);border-radius:4px;padding:8px 10px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{min-height:1.5em;font-style:italic;color:var(--moss)}
+
+/* forge */
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.slot{background:var(--vellum);border:2px solid var(--gold-soft);border-radius:6px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
+.slot .pic{height:92px;display:flex;align-items:center;justify-content:center}
+.slot .pic img{max-height:92px;width:auto}
+.slot .pic.none{font-family:var(--display);font-size:2.4rem;color:var(--gold)}
+.slot .txt{flex:1;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.target{margin-top:16px;display:grid;gap:14px;grid-template-columns:1fr}
+.target .brief{border-left:4px solid var(--crimson);padding:2px 0 2px 14px}
+.drop::first-letter{font-family:var(--display);font-weight:900;font-size:3.1rem;line-height:.8;float:left;padding:6px 8px 0 0;color:var(--lapis)}
+.pad .count{font-family:var(--label);font-size:.85rem}
+.pad .count.ok{color:var(--moss)}.pad .count.low{color:var(--crimson)}
+.checks{display:grid;gap:4px;margin:8px 0;padding:0;list-style:none}
+.checks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.checks input{margin-top:.45em;accent-color:var(--lapis)}
+
+/* swap */
+.tales{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.swaptable{width:100%;border-collapse:collapse}
+.swaptable th,.swaptable td{padding:8px 10px;text-align:left;border-bottom:1px solid #a8791f55;vertical-align:top}
+.swaptable th{font-family:var(--label);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.swaptable td.new{font-weight:700;color:var(--crimson)}
+.tablewrap{overflow-x:auto}
+.brief2{margin-top:14px;padding:12px 14px;background:var(--vellum);border:2px dashed var(--gold)}
+.split{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:820px){.split{grid-template-columns:1.1fr 1fr}.target{grid-template-columns:1.1fr 1fr}}
+
+/* grimoire */
+.tools{display:grid;gap:10px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grim{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.entry{background:var(--page);border:3px double var(--gold);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.entry .top{display:flex;gap:12px;align-items:flex-end}
+.entry .art{width:92px;height:104px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.entry .art img{max-height:104px;width:auto;max-width:92px}
+.entry .art.none{font-family:var(--display);font-size:2.6rem;color:var(--gold);align-items:center}
+.tag{display:inline-block;font-family:var(--label);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border:1px solid var(--gold);border-radius:20px;color:var(--ink-soft);margin-right:4px}
+.tag.lv{background:var(--lapis);border-color:var(--lapis);color:var(--on-dark)}
+.entry .ex{font-style:italic;color:var(--moss)}
+.entry .col{font-size:.95rem;color:var(--ink-soft)}
+.entry .origin{font-size:.95rem}
+.entry button{align-self:flex-start;margin-top:auto}
+.entry.known{background:#ecf0d6}
+.entry.known .name::after{content:" ✓";color:var(--moss)}
+
+/* riddles */
+.riddles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.riddle{background:var(--page);border:3px double var(--gold);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.riddle .q{font-style:italic;font-size:1.2rem}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;font-family:var(--body);font-weight:400;font-size:1.05rem;letter-spacing:0}
+.opts button.right{background:var(--moss);border-color:var(--moss);color:#fff}
+.opts button.wrong{background:#ead0c8;border-color:var(--crimson);text-decoration:line-through}
+.riddle .why{font-size:1rem;color:var(--ink-soft)}
+
+/* toolkit */
+.kit{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.phrase{background:var(--vellum);border:2px solid var(--gold-soft);border-radius:6px;padding:10px 12px;min-width:0}
+.phrase b{display:block;font-size:1.15rem;color:var(--lapis)}
+.phrase span{font-size:.95rem;color:var(--ink-soft)}
+.manu{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.manu img{width:min(230px,100%);height:auto;flex:none}
+.manu>div{flex:1;min-width:230px}
+
+/* log */
+.log{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-family:var(--label);font-size:.85rem}
+.log b{font-size:1.4rem;color:var(--crimson)}
+
+.charms{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,34px);margin-top:56px;border-top:3px double var(--gold);padding-top:18px;flex-wrap:wrap}
+.charms img{height:96px;width:auto}
+footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}body::before{display:none}.bar,.scene,.charms,button{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <nav aria-label="Pages and sections">
+    <a href="index.html">← English Corner</a>
+    <a href="daily-parchment.html">Daily Parchment</a>
+    <a href="#forge">Prompt forge</a>
+    <a href="#swap">Tale swap</a>
+    <a href="#grimoire">Grimoire</a>
+    <a href="#riddles">Riddles</a>
+    <a href="#toolkit">Toolkit</a>
+  </nav>
+  <div class="lvl" role="group" aria-label="Your level"><span class="label">Level</span><span id="levels" class="row"></span></div>
+</div>
+
+<header class="hero">
+  <h1>Fairytale <em>Corner</em></h1>
+  <p class="sub">Write the tale, change the tale, learn the names of the creatures in it.</p>
+  <div class="scene" aria-hidden="true">
+    <img class="knight" src="assets/fc-knight.webp" alt="">
+    <img class="castle" src="assets/fc-castle-bridge.webp" alt="">
+    <img class="dragon" src="assets/fc-dragon.webp" alt="">
+    <img class="wizard" src="assets/fc-wizard.webp" alt="">
+  </div>
+</header>
+
+<section id="forge">
+  <h2>The Prompt Forge</h2>
+  <div class="rule" aria-hidden="true">◆</div>
+  <p class="lede">Roll a hero, a place, an object, some trouble and a twist. Then write a tale that uses all five.</p>
+  <div class="panel">
+    <div class="slots" id="slots"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="main" id="rollAll">Roll all five</button>
+      <button id="copyForge">Copy the prompt</button>
+      <span class="msg" id="forgeMsg" aria-live="polite"></span>
+    </div>
+    <div class="target">
+      <div class="brief"><p class="label">Your task at this level</p><p class="drop" id="forgeBrief"></p></div>
+      <div class="pad" id="forgePad"></div>
+    </div>
+  </div>
+</section>
+
+<section id="swap">
+  <h2>The Tale Swap</h2>
+  <div class="rule" aria-hidden="true">◆</div>
+  <p class="lede">Keep the plot of a classic tale and change what is around it. A new setting or a new narrator changes every sentence you write.</p>
+  <div class="panel">
+    <div class="tales" id="tales" role="group" aria-label="Choose a tale"></div>
+    <p><i id="taleSum"></i></p>
+    <div class="tablewrap">
+      <table class="swaptable">
+        <thead><tr><th>Part</th><th>In the old tale</th><th>In your tale</th><th><span class="sr" style="position:absolute;left:-9999px">Change</span></th></tr></thead>
+        <tbody id="swapRows"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="main" id="swapAll">Swap everything</button><button id="copySwap">Copy the brief</button><span class="msg" id="swapMsg" aria-live="polite"></span></div>
+    <div class="brief2"><p class="label">Your brief</p><p id="swapBrief"></p></div>
+    <div class="pad" id="swapPad" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="grimoire">
+  <h2>The Grimoire</h2>
+  <div class="rule" aria-hidden="true">◆</div>
+  <p class="lede">Creatures, characters, objects and storytelling terms, with a note on where each word comes from. Press “I know this” to keep count.</p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search the grimoire" aria-label="Search the grimoire">
+    <div class="row">
+      <div class="chips" id="types" role="group" aria-label="Filter by kind"></div>
+      <label class="row" style="gap:6px"><input type="checkbox" id="upto"> Only up to my level</label>
+    </div>
+  </div>
+  <div class="grim" id="grim" aria-live="polite"></div>
+</section>
+
+<section id="riddles">
+  <h2>Riddles at the Gate</h2>
+  <div class="rule" aria-hidden="true">◆</div>
+  <p class="lede">The gatekeeper lets you pass only if you answer correctly. Read each riddle aloud before you choose.</p>
+  <div class="riddles" id="riddleList"></div>
+</section>
+
+<section id="toolkit">
+  <h2>The Storyteller’s Toolkit</h2>
+  <div class="rule" aria-hidden="true">◆</div>
+  <div class="panel">
+    <div class="manu">
+      <img src="assets/fc-manuscript.webp" alt="An illuminated manuscript page with a decorated capital letter">
+      <div>
+        <p>Old stories had fixed ways of opening, building tension and closing. Pick a group, then borrow a phrase for your own tale.</p>
+        <div class="chips" id="kitTabs" role="group" aria-label="Phrase groups"></div>
+      </div>
+    </div>
+    <div class="kit" id="kit"></div>
+  </div>
+</section>
+
+<section>
+  <div class="log" id="log" aria-live="polite"></div>
+</section>
+
+<div class="charms" aria-hidden="true">
+  <img src="assets/fc-sword.webp" alt=""><img src="assets/fc-potion.webp" alt=""><img src="assets/fc-hoard.webp" alt=""><img src="assets/fc-runestone.webp" alt=""><img src="assets/fc-cage.webp" alt="">
+</div>
+<footer>Once upon a time, a class came to the corner and left with a story.</footer>
+</div>
+
+<script>
+// ===================== EDIT YOUR CONTENT HERE =====================
+const LEVELS={
+ A2:{min:60,max:80,focus:"past simple and simple linking words (then, after that, suddenly)",checks:["I used the past simple (went, saw, found)","I used then, after that or suddenly","I began with “Once upon a time”"]},
+ B1:{min:100,max:130,focus:"past simple with past continuous (“while she was walking, she saw…”)",checks:["I used while or when with past continuous","I gave a reason with because or so","I wrote a line of dialogue"]},
+ B2:{min:150,max:180,focus:"past perfect, the passive and reported speech",checks:["I used the past perfect (had found, had never seen)","I used a passive (was locked, was told)","I used reported speech (she said that…)"]},
+ C1:{min:200,max:230,focus:"narrative tenses, inversion and participle clauses",checks:["I used an inversion (Never had she…, Only then did he…)","I used a participle clause (Having crossed the bridge, he…)","I built suspense before the turning point"]},
+ C2:{min:250,max:300,focus:"voice and register: shift between an old tale-teller’s voice and a modern, ironic one",checks:["I used at least two registers on purpose","I used irony or an unreliable narrator","I ended with an unexpected last line"]}
+};
+const SLOTS=[
+ {key:"hero",label:"Hero",items:[["a young knight who is afraid of heights","knight"],["a nobleman who has lost his fortune","noble"],["an old wizard who has lost his spell book","wizard"],["a damsel who would rather be a knight","damsel"],["a king who cannot lie","king"]]},
+ {key:"place",label:"Place",items:[["a castle on a cliff","castle-keep"],["a cottage hidden in a hollow tree","cottage"],["a throne room at midnight","throne-room"],["a castle on a lake","castle-lake"],["a tall window overgrown with ivy","window"]]},
+ {key:"object",label:"Object",items:[["a sword in a stone","sword"],["a golden cage with an open door","cage"],["a stone carved with runes","runestone"],["a bottle of green potion","potion"],["a bag of old coins","hoard"]]},
+ {key:"trouble",label:"Trouble",items:[["a curse nobody remembers casting"],["a promise that was broken long ago"],["a dragon who asks for something strange"],["a rival who wants the same prize"],["a winter that will not end"]]},
+ {key:"twist",label:"Twist",items:[["The helper is not who they seem."],["The reward is not what the hero expected."],["The monster is the one who needs help."],["Nobody believes the hero."],["The last sentence must be a question."]]}
+];
+const TALES=[
+ {title:"Cinderella",sum:"A kind girl is treated like a servant by her stepfamily, but a magical helper sends her to the royal ball.",orig:{setting:"a manor house and a royal ball",hero:"a kind girl treated as a servant",villain:"a cruel stepmother",ending:"she marries the prince",view:"a neutral narrator"}},
+ {title:"Little Red Riding Hood",sum:"A girl takes food to her grandmother through a forest and meets a wolf on the way.",orig:{setting:"a forest path and a cottage",hero:"a girl in a red cloak",villain:"a hungry wolf",ending:"a huntsman rescues them",view:"a neutral narrator"}},
+ {title:"The Three Little Pigs",sum:"Three pigs build houses of straw, sticks and bricks, and a wolf tries to blow them down.",orig:{setting:"three houses of different materials",hero:"three brothers",villain:"a wolf who huffs and puffs",ending:"the brick house survives",view:"a neutral narrator"}},
+ {title:"Sleeping Beauty",sum:"A princess falls under a sleeping spell and the whole castle sleeps with her until a prince arrives.",orig:{setting:"a castle hidden behind thorns",hero:"a princess under a spell",villain:"a spiteful fairy",ending:"a prince arrives and she wakes",view:"a neutral narrator"}},
+ {title:"Hansel and Gretel",sum:"Two children are left in a forest and find a house made of sweets that belongs to a witch.",orig:{setting:"a deep forest and a house of sweets",hero:"a brother and sister",villain:"a witch",ending:"they escape and go home",view:"a neutral narrator"}},
+ {title:"The Ugly Duckling",sum:"A duckling who looks different is teased by everyone until he grows into a swan.",orig:{setting:"a farmyard and a frozen lake",hero:"a duckling who looks different",villain:"the animals who tease him",ending:"he becomes a beautiful swan",view:"a neutral narrator"}}
+];
+const PARTS=[["setting","Setting"],["hero","Hero"],["villain","Villain"],["ending","Ending"],["view","Told by"]];
+const SWAPS={
+ setting:["a space station","a university campus","an underwater city","a desert caravan","a busy airport","a snowbound mountain village"],
+ hero:["a cautious robot","an overworked student","a retired knight","a famous influencer","a talking cat","a nervous translator"],
+ villain:["an over-polite official","a charming salesperson","a jealous dragon","a lost smartphone","a storm that can think","the hero’s own pride"],
+ ending:["nobody lives happily ever after","the villain gets the last word","the ending is left open","everyone learns the wrong lesson","the hero chooses to stay","a sequel is promised"],
+ view:["the villain","a minor character","a news report","a series of letters","an object in the story","a formal complaint"]
+};
+const TYPES=["Creature","Character","Place","Object","Term"];
+const LORDER=["A2","B1","B2","C1","C2"];
+const GRIM=[
+ ["dragon","Creature","A2","dragon","A huge winged reptile in legend, often breathing fire and guarding treasure.","In the Old English poem Beowulf, a dragon guards a hoard of gold.","The dragon slept on a mountain of gold.","slay a dragon, breathe fire, a dragon’s hoard"],
+ ["kelpie","Creature","B2","kelpie","A water spirit from Scottish folklore that often looks like a black horse and drowns those who ride it.","Stories warn travellers not to trust a lone horse beside a river.","The farmer ignored the wet black horse, and the kelpie waited.","lure travellers, a water spirit, rivers and lochs"],
+ ["will-o’-the-wisp","Creature","B2","wisp","A pale light seen over marshes that seems to lead travellers off the path.","Its Latin name, ignis fatuus, means “foolish fire”. Some explain it as gas from rotting plants.","They followed the light and found themselves knee-deep in the bog.","lead astray, a marsh light, flicker"],
+ ["dryad","Creature","B2","dryad","A spirit who lives in a tree and protects it.","From Greek drys, “oak”. Dryads belong to Greek myth, but many tales have a tree spirit.","The dryad would not let the woodcutter near her oak.","a tree spirit, woodland, ancient oak"],
+ ["enchantress","Character","B2","enchantress","A woman with magic who can charm people or objects.","From Latin incantare, “to chant a spell over someone”. The same root gives “enchant” and “incantation”.","The enchantress turned the thorns into roses.","cast a spell, bewitch, enchanted garden"],
+ ["wizard","Character","B1","wizard","A man who knows magic and ancient secrets.","From Middle English wys, “wise”, plus the ending -ard. A wizard was first a wise man.","The wizard searched his tower for the lost book.","a wizard’s staff, a wise old wizard"],
+ ["knight","Character","A2","knight","A warrior of high rank who serves a ruler and follows a code of honour.","Old English cniht meant a boy or servant long before it meant an armed noble.","The knight swore to protect the village.","a knight in armour, a quest, a vow"],
+ ["king","Character","A2","king","A male ruler of a kingdom.","In tales a king is often wise, foolish or cursed, and he usually has a problem to solve.","The king called his court together.","a crown, a throne, to reign"],
+ ["noble","Character","B1","noble","As a noun, a person of high birth. As an adjective, honourable and brave.","The noun and the adjective are the same word, which is why tales mix up rank and goodness.","The noble gave away his coins, and that was truly noble.","a noble family, a noble deed, of noble birth"],
+ ["damsel","Character","B2","damsel","An old word for a young unmarried woman, often used in the phrase “damsel in distress”.","Modern retellings enjoy turning the damsel into the hero.","The damsel took the sword and rescued the knight.","a damsel in distress, a lady, a maiden"],
+ ["castle","Place","A2","castle-keep","A large fortified building where a ruler or lord lived.","Parts of a castle: the keep (central tower), moat, drawbridge, battlements, turret and portcullis.","Smoke rose from the castle’s highest turret.","raise the drawbridge, climb the battlements, a moat"],
+ ["fortress","Place","C1","castle-lake","A strongly defended building or town, built to resist attack.","From Latin fortis, “strong”. Related words: fortify, fortitude.","The fortress stood on an island in the lake.","a mighty fortress, besiege a fortress, a stronghold"],
+ ["court","Place","B1","throne-room","The people around a ruler, and the hall where they meet.","To “hold court” means to receive visitors in a grand way. It is also the origin of “courtesy”.","The whole court fell silent when the queen entered.","the royal court, a court jester, hold court"],
+ ["cottage","Place","A2","cottage","A small, simple house in the countryside.","In tales the cottage is often hidden in a forest, and whoever lives in it knows something.","A light shone in the window of the little cottage.","a thatched cottage, a woodcutter’s cottage"],
+ ["sword in the stone","Object","B2","sword","In Arthurian legend, a sword that only the true king could pull from a stone.","The legend says whoever freed the sword had the right to rule Britain.","No one could pull the sword from the stone until the boy tried.","pull the sword, the rightful king, a legend"],
+ ["rune","Object","B2","runestone","A letter of an old Germanic alphabet, carved on stone or wood.","A runestone is a raised stone with runes cut into it, often as a memorial.","The runes on the stone were too worn to read.","carve runes, an ancient inscription, a standing stone"],
+ ["potion","Object","B1","potion","A drink with magical or healing power.","From Latin potio, “a drink”. Its relative “poison” comes from the same word.","She drank the green potion and began to glow.","brew a potion, a love potion, a magic potion"],
+ ["hoard","Object","B2","hoard","A hidden store of valuable things, such as a dragon’s gold.","From Old English hord, “treasure”. As a verb it means to collect and keep too much.","The dragon never spent a coin of its hoard.","a hoard of gold, hoard food, a hidden hoard"],
+ ["grimoire","Object","C1","manuscript","A book of magic spells.","Grimoire comes from the same Old French word as “grammar”: a learned book written in Latin.","The apprentice was forbidden to open the grimoire.","a leather-bound grimoire, a book of spells"],
+ ["illuminated manuscript","Object","C1","manuscript","A handwritten book decorated with gold, bright colours and large, ornate first letters.","“Illuminated” means lit up: the gold leaf seemed to shine on the page.","The monk spent a year painting a single illuminated capital.","a medieval manuscript, gold leaf, an ornate capital"],
+ ["gilded cage","Object","C1","cage","A comfortable life that still takes away your freedom.","“Gilded” means covered with a thin layer of gold, so it looks richer than it is.","The princess lived in a gilded cage of silk and rules.","a gilded cage, trapped, set free"],
+ ["omen","Object","B2","skull","A sign that something good or bad is going to happen.","The skull among roses recalls the Latin phrase memento mori, “remember that you must die”.","The black crow was a bad omen for the king.","a bad omen, a good omen, ill omen"],
+ ["folklore","Term","B2","","The traditional stories, beliefs and customs of a people, passed on by speech.","The word was invented in 1846 by the writer William Thoms, who wanted an English word for “popular antiquities”.","Every village has its own folklore about the forest.","local folklore, folklore and legend, a folklore collection"],
+ ["moral","Term","B2","","The lesson that a story teaches.","In fables the moral is often stated in the last line.","The moral of the story is that greed has a price.","draw a moral, a clear moral, the moral of"],
+ ["archetype","Term","C1","","A very typical example of a person or idea, or the original pattern from which others are copied.","The wicked stepmother and the wise old wizard are archetypes found in many cultures.","The trickster is an archetype of folk tales.","a classic archetype, a character archetype"],
+ ["trope","Term","C1","","A common device or theme in stories that readers recognise at once.","A trope can be a convenience or a cliché, depending on how it is used.","The “chosen one” is a well-worn fantasy trope.","a familiar trope, subvert a trope, a literary trope"],
+ ["allegory","Term","C2","","A story in which characters and events stand for deeper ideas, often about morals or politics.","From Greek allos, “other”, and agoreuein, “to speak”: saying one thing and meaning another.","Read as an allegory, the tale of the greedy dragon is about debt.","a political allegory, an allegory of, read as allegory"]
+];
+const RIDDLES=[
+ ["I have wings but I am no bird. I cannot spend what I guard. Knights come to take it, and I keep it all.",["a dragon","a knight","a merchant","a cloud"],0,"A dragon guards a hoard of gold. Notice “hoard” and “guard” in the riddle."],
+ ["The more of me you spend, the lighter your bag becomes. Kings count me, thieves chase me, and dragons sleep on me.",["a spell","gold coins","a secret","the wind"],1,"Gold coins. “Spend” is the clue: you spend money, you do not spend a secret."],
+ ["I have pages but no wings, and I hold spells but never speak. Only the careful can read me.",["a grimoire","a river","a sword","a window"],0,"A grimoire, a book of spells. It shares its roots with “grammar”."],
+ ["I stand but I never walk. Moss is my coat, and I carry words older than the king.",["a tree","a rune stone","a castle","a guard"],1,"A rune stone is a standing stone carved with ancient letters."],
+ ["I am gold on the outside and empty inside. I hold a singer, but the singer wants the door open.",["a crown","a bell","a gilded cage","a lantern"],2,"A gilded cage. The phrase is also an idiom for a comfortable life without freedom."],
+ ["I shine in the marsh but I have no fire. Follow me and your boots will be wet and your path lost.",["a will-o’-the-wisp","a candle","a star","a fish"],0,"A will-o’-the-wisp, a light that leads travellers off the path."]
+];
+const KIT=[
+ {tab:"Openings",items:[["Once upon a time","A2","The classic start. Follow it with a time and a place."],["Long ago, in a kingdom far from here","B1","Add a place and a time before the first character appears."],["It was said that","B2","Use the passive to start a legend: “It was said that no one returned.”"],["In the days when the forest still had a name","C1","A long, rhythmic opening sets a tone of age."],["Nobody remembers who built the tower, but everyone remembers why it fell","C2","Start in the middle of the history and make the reader ask questions."]]},
+ {tab:"Tension",items:[["Suddenly","A2","Use it for a surprise, then follow with the past simple."],["Just then / Meanwhile","B1","Use them to cut to another place or moment."],["By the time they arrived, it was too late","B2","Past perfect for what had already happened."],["No sooner had she opened the door than…","C1","Inversion with “No sooner… than” for two quick events."],["Little did he know…","B2","The narrator knows more than the hero."]]},
+ {tab:"Endings",items:[["And they all lived happily ever after","A2","The traditional closing line."],["From that day on","B1","Use it to show how things changed afterwards."],["And so the old saying was born","B2","Link your story to a proverb or a place name."],["Whether it was true or not, no one could say","C1","A suspended ending that suits legends."],["The moral, if there is one, is…","C2","An ironic closing that plays with the fable form."]]}
+];
+// ===================== END OF CONTENT =====================
+
+const $=id=>document.getElementById(id);
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const img=(n,alt)=>{const i=document.createElement("img");i.src="assets/fc-"+n+".webp";i.alt=alt||"";i.loading="lazy";return i};
+const store={get(k,d){try{const v=localStorage.getItem("fc-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("fc-"+k,JSON.stringify(v))}catch(e){}}};
+const say=(id,t)=>{$(id).textContent=t;clearTimeout(say[id]);say[id]=setTimeout(()=>{$(id).textContent=""},3000)};
+const copy=(text,id)=>{const fail=()=>say(id,"Select the text and press Ctrl+C.");navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say(id,"Copied."),fail):fail()};
+
+let level=store.get("level","B1"),pads=[];
+const stats=store.get("stats",{known:[],riddles:[],rolls:0});
+
+/* ---------- level bar ---------- */
+function drawLevels(){$("levels").replaceChildren(...LORDER.map(l=>{const b=el("button",l);b.setAttribute("aria-pressed",l===level);b.onclick=()=>{level=l;store.set("level",l);drawLevels();pads.forEach(p=>p());forgeBrief();drawGrim()};return b}))}
+
+/* ---------- writing pad ---------- */
+function makePad(host){
+  const lab=el("label","Write your tale here","label");lab.htmlFor=host.id+"T";
+  const ta=el("textarea");ta.id=host.id+"T";
+  const cnt=el("p",null,"count"),ul=el("ul",null,"checks");
+  const words=()=>(ta.value.trim().match(/\S+/g)||[]).length;
+  const draw=()=>{const L=LEVELS[level],n=words();cnt.textContent=n+" words. Aim for "+L.min+" to "+L.max+".";cnt.className="count "+(n>=L.min?"ok":"low");
+    ul.replaceChildren(...L.checks.map((c,i)=>{const li=document.createElement("li"),lb=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.id=host.id+"C"+i;lb.append(cb," "+c);li.append(lb);return li}))};
+  ta.addEventListener("input",draw);host.append(lab,ta,cnt,ul);draw();pads.push(draw);
+}
+
+/* ---------- forge ---------- */
+const pickIdx={};
+function drawSlots(){$("slots").replaceChildren(...SLOTS.map(s=>{const it=s.items[pickIdx[s.key]],c=el("div",null,"slot"),pic=el("div",null,"pic");
+  if(it[1])pic.append(img(it[1]));else{pic.classList.add("none");pic.textContent="✦";pic.setAttribute("aria-hidden","true")}
+  const b=el("button","↻ Another","ghost");b.setAttribute("aria-label","Roll another "+s.label.toLowerCase());b.onclick=()=>{roll(s.key);stats.rolls++;store.set("stats",stats);drawLog()};
+  c.append(el("span",s.label,"label"),pic,el("p",it[0],"txt"),b);return c}))}
+function roll(key){const s=SLOTS.find(x=>x.key===key);let n;do{n=Math.floor(Math.random()*s.items.length)}while(n===pickIdx[key]&&s.items.length>1);pickIdx[key]=n;drawSlots();forgeBrief()}
+function forgeText(){const L=LEVELS[level];return "Write a fairy tale of "+L.min+" to "+L.max+" words. "+SLOTS.map(s=>s.label+": "+s.items[pickIdx[s.key]][0]).join(". ")+". Language focus: "+L.focus+"."}
+function forgeBrief(){const L=LEVELS[level];$("forgeBrief").textContent="Write "+L.min+" to "+L.max+" words using all five cards. Language focus: "+L.focus+"."}
+SLOTS.forEach(s=>pickIdx[s.key]=Math.floor(Math.random()*s.items.length));
+$("rollAll").onclick=()=>{SLOTS.forEach(s=>pickIdx[s.key]=Math.floor(Math.random()*s.items.length));drawSlots();forgeBrief();stats.rolls++;store.set("stats",stats);drawLog()};
+$("copyForge").onclick=()=>copy(forgeText(),"forgeMsg");
+
+/* ---------- swap ---------- */
+let tale=0;const sw={};
+function newSwap(k){let n;do{n=pick(SWAPS[k])}while(n===sw[k]);sw[k]=n}
+function drawTales(){$("tales").replaceChildren(...TALES.map((t,i)=>{const b=el("button",t.title);b.setAttribute("aria-pressed",i===tale);b.onclick=()=>{tale=i;drawSwap()};return b}))}
+function swapText(){const t=TALES[tale];return "Retell “"+t.title+"” and keep the plot. Set it in "+sw.setting+", with "+sw.hero+" as the hero and "+sw.villain+" as the villain. The ending: "+sw.ending+". It is told by "+sw.view+"."}
+function drawSwap(){const t=TALES[tale];drawTales();$("taleSum").textContent=t.sum;
+  $("swapRows").replaceChildren(...PARTS.map(([k,name])=>{const tr=document.createElement("tr"),b=el("button","↻","ghost");b.setAttribute("aria-label","Change the "+name.toLowerCase());b.onclick=()=>{newSwap(k);drawSwap()};
+    const td=document.createElement("td");td.append(b);tr.append(el("th",name),el("td",t.orig[k]),el("td",sw[k],"new"),td);return tr}));
+  $("swapBrief").textContent=swapText()}
+$("swapAll").onclick=()=>{PARTS.forEach(([k])=>newSwap(k));drawSwap()};
+$("copySwap").onclick=()=>copy(swapText(),"swapMsg");
+PARTS.forEach(([k])=>sw[k]=pick(SWAPS[k]));
+
+/* ---------- grimoire ---------- */
+let kind="All";
+function drawTypes(){$("types").replaceChildren(...["All",...TYPES].map(t=>{const b=el("button",t);b.setAttribute("aria-pressed",t===kind);b.onclick=()=>{kind=t;drawTypes();drawGrim()};return b}))}
+function drawGrim(){
+  const q=$("q").value.trim().toLowerCase(),cap=$("upto").checked?LORDER.indexOf(level):9;
+  const rows=GRIM.filter(g=>(kind==="All"||g[1]===kind)&&LORDER.indexOf(g[2])<=cap&&(!q||(g[0]+" "+g[4]+" "+g[5]+" "+g[7]).toLowerCase().includes(q)));
+  $("grim").replaceChildren(...(rows.length?rows.map(g=>{
+    const known=stats.known.includes(g[0]),c=el("article",null,"entry"+(known?" known":"")),top=el("div",null,"top"),art=el("div",null,"art");
+    if(g[3])art.append(img(g[3]));else{art.classList.add("none");art.textContent="✦";art.setAttribute("aria-hidden","true")}
+    const hd=el("div");hd.append(el("h3",g[0],"name"));const tags=el("p");tags.append(el("span",g[1],"tag"),el("span",g[2],"tag lv"));hd.append(tags);top.append(art,hd);
+    const b=el("button",known?"Learned ✓":"I know this");b.setAttribute("aria-pressed",known);
+    b.onclick=()=>{const i=stats.known.indexOf(g[0]);if(i<0)stats.known.push(g[0]);else stats.known.splice(i,1);store.set("stats",stats);drawGrim();drawLog()};
+    c.append(top,el("p",g[4]),el("p",g[5],"origin"),el("p","“"+g[6]+"”","ex"),el("p","Often with: "+g[7],"col"),b);return c}):[el("p","Nothing found. Try another word or kind.")]));
+}
+$("q").addEventListener("input",drawGrim);$("upto").addEventListener("change",drawGrim);
+
+/* ---------- riddles ---------- */
+function drawRiddles(){$("riddleList").replaceChildren(...RIDDLES.map((r,i)=>{
+  const c=el("article",null,"riddle"),opts=el("div",null,"opts"),why=el("p",null,"why");why.setAttribute("aria-live","polite");let done=stats.riddles.includes(i);
+  c.append(el("span","Riddle "+(i+1),"label"),el("p",r[0],"q"));
+  r[1].forEach((o,j)=>{const b=el("button",o);b.onclick=()=>{if(done&&j!==r[2])return;
+    if(j===r[2]){b.classList.add("right");why.textContent="Correct. "+r[3];if(!stats.riddles.includes(i)){stats.riddles.push(i);store.set("stats",stats);drawLog()}done=true}
+    else{b.classList.add("wrong");why.textContent="Not quite. Read the riddle again."}};opts.append(b)});
+  c.append(opts,why);return c}))}
+
+/* ---------- toolkit ---------- */
+let kt=0;
+function drawKit(){$("kitTabs").replaceChildren(...KIT.map((g,i)=>{const b=el("button",g.tab);b.setAttribute("aria-pressed",i===kt);b.onclick=()=>{kt=i;drawKit()};return b}));
+  $("kit").replaceChildren(...KIT[kt].items.map(([p,l,n])=>{const d=el("div",null,"phrase");d.append(el("b",p),el("span",l+" · ","label"),el("span",n));return d}))}
+
+/* ---------- log ---------- */
+function drawLog(){$("log").replaceChildren(...[[stats.known.length+" / "+GRIM.length,"words learned"],[stats.riddles.length+" / "+RIDDLES.length,"riddles solved"],[String(stats.rolls),"prompts rolled"]].map(([n,t])=>{const d=el("div");d.append(el("b",n)," ",el("span",t));return d}))}
+
+drawLevels();drawSlots();forgeBrief();drawTales();drawSwap();drawTypes();drawGrim();drawRiddles();drawKit();drawLog();
+makePad($("forgePad"));makePad($("swapPad"));
+</script>
+</body>
+</html>
