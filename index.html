@@ -2,131 +2,309 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{margin:0}</style>
-</head>
-<body>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Corner</title>
-<meta name="claude:search" content="An English teacher's classroom site with an original wizard school theme, illustrations, playable word games, a speaking prompt picker, A1 to C2 lesson activities filtered by level, and handouts with answer keys. Also known as an ESL resource page.">
+<meta name="description" content="English games, speaking activities and handouts for university students, A2 to C2, in a school of word magic.">
+<meta name="claude:search" content="An English teacher's classroom site with a wizard school theme. Pick a level from A2 to C2 and play a word scramble, an image memory game and a speaking picker, browse classroom activities, and open printable handouts with answer keys for university students. Also an ESL resource page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&display=swap">
 <style>
-/* Layout: wizard academy at night, parchment cards. Header, then Games, Activities, Handouts in one column */
-:root{--bg:#10142b;--card:#f6ecd2;--ink:#2b2113;--muted:#6b5a3c;--line:#c3a86a;--blue:#37306b;--red:#8c2f1b;--green:#1f6340;--on:#fff6dc;--gold:#f0c866;--sky:#efe9ff;color-scheme:dark}
-body{background:var(--bg);color:var(--sky);isolation:isolate;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+/* Layout: wizard academy at night. One sticky level bar, a compact hero, then games, quests and scrolls on parchment cards. */
+:root{--bg:#10142b;--card:#f6ecd2;--card-2:#efe0b8;--ink:#2b2113;--muted:#66543a;--line:#c3a86a;--blue:#37306b;--red:#8c2f1b;--green:#1f6340;--on:#fff6dc;--gold:#f0c866;--sky:#efe9ff;--sky-soft:#c9c3e6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--sky);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;isolation:isolate}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#fff9 1px,transparent 1.5px) 0 0/97px 89px,radial-gradient(#f0c86699 1.4px,transparent 2px) 41px 53px/151px 137px,radial-gradient(70vmax 55vmax at 85% 0%,#3d2f73,transparent 70%),radial-gradient(70vmax 55vmax at 0% 100%,#123f4d,transparent 70%)}
-.wrap{max-width:920px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 h1,h2,h3{font-family:"Cinzel",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800}
-h1,h2{color:var(--gold)}h1 span{color:var(--sky);border-bottom:4px double var(--gold)}
-h2{font-size:1.7rem;margin:48px 0 14px}
-h3{font-size:1.15rem}
-p{margin:8px 0}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;color:var(--gold)}
+h1 span{color:var(--sky);border-bottom:4px double var(--gold)}
+h2{font-size:clamp(1.5rem,3.4vw,1.9rem);color:var(--gold)}
+h3{font-size:1.15rem;color:var(--blue)}
+p{margin:.5rem 0}
 a{color:var(--gold);font-weight:700}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);color:var(--ink);border:3px double var(--line);border-radius:14px;box-shadow:0 10px 26px #0006;padding:18px;min-width:0}
-button,input{font:inherit;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px}
-button{cursor:pointer;font-weight:700}
-button.main,button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.big{font:800 1.9rem/1.25 "Cinzel",Georgia,serif;min-height:2.5em;display:flex;align-items:center;overflow-wrap:anywhere}
-input{width:100%;box-sizing:border-box}
+.card :focus-visible{outline-color:var(--red)}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* pages bar and level bar */
+.pages .in,.levelbar .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pages .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding-top:14px;padding-bottom:8px;font:700 .85rem/1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.pages a{text-decoration:none;color:var(--sky-soft);padding:6px 0;border-bottom:2px solid transparent}
+.pages a:hover{color:var(--gold)}
+.pages a[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold)}
+.levelbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid #f0c86666;padding-block:10px 12px}
+.levelbar .in{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.levelbar .lab{font:700 .85rem/1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.levelbar .note{color:var(--sky-soft);font-size:.9rem}
+.seg{display:flex;gap:6px}
+.seg button{min-width:48px;min-height:40px}
+
+/* hero */
+.hero{position:relative;margin-top:22px;border:3px double var(--line);border-radius:16px;background:radial-gradient(circle at 78% 45%,#3d2f73,#161b42 72%);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:8px 20px;padding:26px 26px 20px;overflow:hidden}
+.hero .hang{position:absolute;top:0;width:70px;height:auto;opacity:.9}
+.hero .hang.r{right:10px}
+.hero h1 img{height:.8em;width:auto;margin-left:10px;vertical-align:baseline}
+.hero .sub{font-size:1.2rem;max-width:30em;margin-top:12px;color:var(--sky)}
+.hero .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .castle{width:100%;max-height:300px;object-fit:contain;justify-self:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:22px 18px 14px}.hero .castle{max-height:200px}.hero .hang{display:none}}
+
+/* sections */
+section{margin-top:56px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.head img{height:48px;width:auto}
+.lede{max-width:44em;color:var(--sky-soft);margin:0 0 18px}
+.card{background:var(--card);color:var(--ink);border:3px double var(--line);border-radius:14px;box-shadow:0 10px 26px #0006;padding:18px;min-width:0}
+.card p.muted,.muted{color:var(--muted)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.games{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.games{grid-template-columns:1.25fr 1fr}.games .wide{grid-column:1/-1}}
+.card.col{display:flex;flex-direction:column}.row.end{margin-top:auto;padding-top:10px}
+.gh{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.gh img{width:64px;height:64px;object-fit:contain}
+.gh .meta{color:var(--muted);font-size:.9rem}
+
+/* controls */
+button,input[type=search],input[type=text]{font:inherit;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px}
+button{cursor:pointer;font-weight:700;min-height:40px}
+button:hover{background:var(--card-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.levelbar button,.hero button{background:transparent;color:var(--sky);border-color:#f0c86699}
+.levelbar button:hover,.hero button:hover{background:#ffffff14}
+button.main,button[aria-pressed="true"],.levelbar button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.levelbar button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.hero .go .main{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.hero .go .main:hover{background:#f7d684}
+input[type=text]{width:100%;font-size:1.1rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .msg{min-height:1.6em;font-weight:700;color:var(--green)}.msg.bad{color:var(--red)}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.mem button{min-height:64px;padding:4px;overflow-wrap:anywhere}
-.mem button.done{border-color:var(--green);color:var(--green)}
+.prog{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}
+
+/* spell scramble */
+.task{font-weight:700}
+.ctx{font-size:1.15rem;margin:10px 0 4px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:48px}
+.tile{font:900 1.35rem/1 "Cinzel",Georgia,serif;background:var(--card-2);border:2px solid var(--line);border-radius:6px;min-width:42px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;color:var(--blue)}
+.chunks button{font-weight:400;font-size:1.05rem;min-height:44px;text-align:left}
+.built{min-height:56px;border:2px dashed var(--line);border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:#fffaf0}
+.built:empty::before{content:"Tap the pieces in order";color:var(--muted)}
+.built button{background:var(--blue);color:var(--on);border-color:var(--blue)}
+
+/* potion match */
+.board{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,92px));justify-content:center;gap:10px;margin-top:12px}
+.pc{position:relative;aspect-ratio:3/4;padding:0;border:0;background:none;perspective:700px;min-height:0;border-radius:10px}
+.pc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.pc[data-up="1"] .in{transform:rotateY(180deg)}
+.pc .f,.pc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.pc .b{background:radial-gradient(circle at 50% 50%,#f0c86655 0 3px,transparent 4px) 0 0/16px 16px,linear-gradient(160deg,#37306b,#1c1a45);border-color:var(--gold)}
+.pc .f{transform:rotateY(180deg);background:#fffaf0;padding:4px;gap:2px}
+.pc .f img{width:100%;height:78%;object-fit:contain}
+.pc .f span{font-size:.72rem;line-height:1.1;font-weight:700;color:var(--blue);text-align:center}
+.pc[data-done="1"] .f{border-color:var(--green);background:#ecf3dc}
+.pc:hover .b{filter:brightness(1.15)}
+@media(prefers-reduced-motion:reduce){.pc .in{transition:none}html{scroll-behavior:auto}}
+.found{min-height:3em}
+
+/* quests */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tag{font-size:.85rem;font-weight:700;color:var(--red)}
-.art{display:block;width:96px;height:96px;object-fit:contain;margin-bottom:8px}
-.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:22px;padding:0 18px 12px;border:3px double var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#3d2f73,#161b42 70%)}
-.hero .castle{width:min(62%,520px);align-self:center;padding-top:12px}.hero .hang{width:11%;max-width:84px}
-.deco{height:56px;width:auto;vertical-align:middle;margin-right:10px}
-.charms{display:flex;justify-content:center;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:40px}.charms img{height:84px;width:auto}
-.music{position:fixed;z-index:5;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}.music button{box-shadow:0 4px 14px #0008}
-h1 .deco{height:.95em;margin:0 0 0 12px}
-.card h3{color:var(--blue)}.sheet{margin-top:12px}.sheet li{margin:10px 0}
+.card .act p{margin:6px 0 0}
+
+/* scrolls */
+.sheet h3{font-size:1.3rem}
+.sheet .intro{color:var(--muted)}
+.sheet .name{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 14px;color:var(--muted)}
+.sheet .tk{margin-top:18px}
+.sheet .tk h4{font:700 1rem/1.3 "Cinzel",Georgia,serif;color:var(--blue);margin:0 0 2px}
+.sheet .tk .ins{margin:0 0 4px;color:var(--muted);font-size:.95rem}
+.sheet ol{padding-left:1.4rem;margin:6px 0}
+.sheet li{margin:9px 0}
 .key{color:var(--green);font-weight:700}
-footer{padding-bottom:56px;margin-top:48px;color:var(--sky);border-top:2px solid var(--line);padding-top:14px}
-@media print{body,.card{background:#fff;color:#000}.card h3{color:#000}body::after{display:none}.card{box-shadow:none}header,#games,#activities,footer,.charms,.music,.noprint{display:none!important}.sheet{border:0}h2{display:none}}
+.lines{border-bottom:1px solid var(--line);height:28px}
+.opts{color:var(--muted)}
+
+footer{margin-top:60px;border-top:2px solid #f0c86655;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;color:var(--sky-soft)}
+footer button{background:transparent;color:var(--sky);border-color:#f0c86699}
+footer button:hover{background:#ffffff14}
+
+/* music */
+.music{position:fixed;z-index:25;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border-radius:50%;background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 6px 16px #0008;display:flex;align-items:center;justify-content:center}
+.music:hover{background:#f7d684}
+.music svg{width:24px;height:24px}
+.music .off{display:none}
+.music[aria-pressed="false"] .off{display:block}
+.music[aria-pressed="false"] .on{opacity:.55}
+
+@media print{
+  body{background:#fff;color:#000}body::after,body::before{display:none}
+  .pages,.levelbar,.hero,#games,#quests,footer,.music,.noprint,section>.head,section>.lede{display:none!important}
+  .card{box-shadow:none;border:0;color:#000}.wrap{max-width:none}
+}
 </style>
+</head>
+<body>
+<nav class="pages" aria-label="Pages"><div class="in">
+  <a href="index.html" aria-current="page">English Corner</a>
+  <a href="daily-parchment.html">Daily Parchment</a>
+  <a href="fairytale-corner.html">Fairytale Corner</a>
+</div></nav>
+
+<div class="levelbar"><div class="in">
+  <span class="lab" id="lvlab">Your level</span>
+  <div class="seg" id="levels" role="group" aria-labelledby="lvlab"></div>
+  <span class="note">Games, quests and scrolls follow your level.</span>
+</div></div>
 
 <div class="wrap">
-<header>
-  <h1>English <span>Corner</span><img class="deco" src="assets/broom.webp" alt=""></h1>
-  <p>A school of word magic. Games, quests and scrolls for A1 to C2 apprentices.</p>
-  <div class="hero"><img class="hang" src="assets/hanging-stars.webp" alt=""><img class="castle" src="assets/castle.webp" alt="A floating castle in the clouds"><img class="hang" src="assets/hanging-stars.webp" alt=""></div>
-  <nav><a href="#games">Games</a><a href="#activities">Quests</a><a href="#handouts">Scrolls</a><a href="daily-parchment.html">Daily Parchment (University)</a><a href="fairytale-corner.html">Fairytale Corner</a></nav>
+
+<header class="hero">
+  <img class="hang r" src="assets/hanging-stars.webp" alt="">
+  <div>
+    <h1>English <span>Corner</span><img src="assets/broom.webp" alt=""></h1>
+    <p class="sub">Word games, speaking quests and handouts for university English classes. Choose your level once and everything adapts.</p>
+    <div class="go"><button class="main" data-go="games">Play a game</button><button data-go="quests">Find a quest</button><button data-go="scrolls">Open the scrolls</button></div>
+  </div>
+  <img class="castle" src="assets/castle.webp" alt="A floating castle held by golden chains">
 </header>
 
 <section id="games">
-  <h2><img class="deco" src="assets/stars.webp" alt="">Games</h2>
-  <div class="grid">
+  <div class="head"><img src="assets/stars.webp" alt=""><h2>Games</h2></div>
+  <p class="lede">Three short games. Each one has different tasks at each level, so a C2 student and an A2 student are never doing the same thing.</p>
+  <div class="games">
+
     <div class="card">
-      <img class="art" src="assets/spellbook.webp" alt="">
-      <h3>Spell scramble</h3>
-      <p id="hint"></p>
-      <div class="big" id="scr" aria-live="polite"></div>
-      <form id="sform">
-        <input id="guess" aria-label="Your answer" placeholder="Type the word" autocomplete="off">
-        <div class="row"><button class="main">Check</button><button type="button" id="reveal">Show answer</button><button type="button" id="next">Next word</button></div>
-      </form>
-      <p class="msg" id="smsg" aria-live="polite"></p>
+      <div class="gh"><img src="assets/spellbook.webp" alt=""><div><h3>Spell scramble</h3><div class="meta" id="spMeta"></div></div></div>
+      <p class="task" id="spTask"></p>
+      <p class="ctx" id="spCtx"></p>
+      <div id="spBody"></div>
+      <div class="row" id="spBtns"></div>
+      <p class="msg" id="spMsg" aria-live="polite"></p>
+      <div class="prog"><span id="spProg"></span><span id="spScore"></span></div>
     </div>
-    <div class="card">
-      <img class="art" src="assets/potion.webp" alt="">
-      <h3>Potion match</h3>
-      <p>Match each verb with its past form.</p>
-      <div class="mem" id="mem"></div>
-      <p class="msg" id="mmsg" aria-live="polite"></p>
-      <button id="restart">New game</button>
+
+    <div class="card col">
+      <div class="gh"><img src="assets/crystal-ball.webp" alt=""><div><h3>Crystal ball</h3><div class="meta" id="cbMeta"></div></div></div>
+      <p class="muted">Pick a question. Prepare quietly for 30 seconds, then speak.</p>
+      <p class="big" id="topic" aria-live="polite" style="font:700 1.35rem/1.35 Cinzel,Georgia,serif;min-height:4.2em;margin:10px 0 14px;color:var(--ink)">Ready?</p>
+      <div class="row end"><button class="main" id="spin">Pick a question</button><button id="timer">Start timer</button></div>
     </div>
-    <div class="card">
-      <img class="art" src="assets/crystal-ball.webp" alt="">
-      <h3>Crystal ball</h3>
-      <p>Pick a question. The student talks for one minute.</p>
-      <div class="big" id="topic" aria-live="polite">Ready?</div>
-      <div class="row"><button class="main" id="spin">Pick a question</button><button id="timer">Start 60 seconds</button></div>
+
+    <div class="card wide">
+      <div class="gh"><img src="assets/potion.webp" alt=""><div><h3>Potion match</h3><div class="meta" id="pmMeta"></div></div></div>
+      <p class="muted">Turn two cards at a time and find the matching pictures. Each pair you find tells you what the creature or object is called.</p>
+      <div class="board" id="board" aria-label="Memory cards"></div>
+      <p class="msg found" id="pmMsg" aria-live="polite"></p>
+      <div class="row"><button class="main" id="pmNew">New game</button><span class="muted" id="pmStat"></span></div>
     </div>
+
   </div>
 </section>
 
-<section id="activities">
-  <h2><img class="deco" src="assets/hat.webp" alt="">Quests (activities)</h2>
-  <div class="row" id="filters" aria-label="Filter by level"></div>
-  <div class="grid" id="acts" style="margin-top:14px"></div>
+<section id="quests">
+  <div class="head"><img src="assets/hat.webp" alt=""><h2>Quests</h2></div>
+  <p class="lede">Classroom activities for pairs and groups. Showing your level; choose “All” to see every quest.</p>
+  <div class="chips" id="filters" role="group" aria-label="Filter quests by level"></div>
+  <div class="grid" id="acts"></div>
 </section>
 
-<section id="handouts">
-  <h2><img class="deco" src="assets/wand.webp" alt="">Scrolls (handouts)</h2>
-  <div class="row noprint" id="tabs"></div>
-  <article class="card sheet">
-    <div class="noprint"><img class="art" src="assets/open-book.webp" alt=""></div>
-    <p>Name: ______________________ &nbsp; Date: ____________</p>
-    <h3 id="htitle"></h3>
-    <p id="hintro"></p>
-    <ol id="hlist"></ol>
-    <div class="row noprint"><button id="key">Show answers</button><button class="main" id="copy">Copy handout</button></div>
-    <p class="msg noprint" id="cmsg" aria-live="polite"></p>
-  </article>
+<section id="scrolls">
+  <div class="head"><img src="assets/wand.webp" alt=""><h2>Scrolls</h2></div>
+  <p class="lede">A printable handout for your level, with three tasks and a writing prompt. Show the answers when you are ready to check.</p>
+  <article class="card sheet" id="sheet"></article>
+  <div class="row noprint"><button id="key">Show answers</button><button class="main" id="print">Print or save as PDF</button><button id="copy">Copy as text</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
 </section>
 
-<div class="charms"><img class="" src="assets/blue-book.webp" alt=""><img class="" src="assets/crystals.webp" alt=""><img class="" src="assets/mug.webp" alt=""></div>
-
-<div class="music">
-  <button id="own" title="Play a music file from this computer. It is not uploaded.">My music</button>
-  <button id="music" aria-pressed="false">♪ Music: off</button>
-  <input type="file" id="file" accept="audio/*" hidden>
+<footer>
+  <span>English Corner. Lessons with a little magic.</span>
+  <span><button id="own" title="Play a music file from this computer. It is not uploaded.">Play my own music</button></span>
+</footer>
 </div>
 
-<footer>English Corner. Lessons with a little magic.</footer>
-</div>
+<button class="music" id="music" aria-pressed="false" aria-label="Background music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="on"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g><path class="off" d="M3 3l18 18"/></svg>
+</button>
+<input type="file" id="file" accept="audio/*" hidden>
 
 <script>
-// ===== EDIT YOUR CONTENT HERE =====
-const WORDS=[["teacher","A person at school"],["library","A place with many books"],["breakfast","Morning meal"],["weather","Sun, rain, snow"],["holiday","Time off from school"],["kitchen","Room for cooking"],["bicycle","It has two wheels"]];
-const PAIRS=[["go","went"],["see","saw"],["eat","ate"],["take","took"],["buy","bought"],["write","wrote"]];
-const TOPICS=["What did you do last weekend?","Describe your best friend.","What is your favourite food and why?","Where would you like to travel?","Talk about your daily routine.","What job do you want in the future?","Describe your room.","What film do you like?"];
+// ===================== EDIT YOUR CONTENT HERE =====================
+const LORDER=["A2","B1","B2","C1","C2"];
+
+// Spell scramble: one round of tasks per level.
+// kind "word": [answer, hint] or [answer, hint, sentence with ____]. kind "order": "piece/piece/piece" in the correct order.
+const SPELL={
+ A2:{title:"Campus words",task:"Unscramble the letters to make a word about university life.",kind:"word",items:[["lecture","A talk given to a large group of students"],["library","A place where you can borrow books"],["deadline","The last day you can hand in work"],["schedule","A plan that shows the times of your classes"],["semester","Half of a university year"],["campus","The land and buildings of a university"],["dormitory","A building where students sleep"],["scholarship","Money that helps you pay for your studies"],["subject","Maths or history, for example"],["tutor","A teacher who helps a small group or one student"]]},
+ B1:{title:"Build the sentence",task:"Tap the pieces in the right order to build a correct sentence.",kind:"order",items:["I have/been studying/English/for/three years","Our lecturer/gave us/a lot of/homework","Could you/explain/the assignment/again/please","She hasn’t/handed in/her essay/yet","If I/pass the exam/I will/apply for/a scholarship","We were/working/on the project/when/the power went out","The library/closes/at ten/on weekdays","He asked/me/whether/I had/finished the report"]},
+ B2:{title:"Academic gaps",task:"Unscramble the letters, then check that the word fits the sentence.",kind:"word",items:[["consensus","A general agreement (noun)","The committee finally reached a ____ after hours of debate."],["cite","To mention a source in your writing (verb)","Please ____ all of your sources in the bibliography."],["impact","A strong effect (noun)","The new policy had a significant ____ on student numbers."],["establish","To prove or set up (verb)","The study failed to ____ any link between sleep and grades."],["comply","To follow a rule (verb)","Students must ____ with the code of conduct."],["consistent","Not changing, or agreeing with other results (adjective)","The findings were ____ with earlier research."],["compelling","Convincing (adjective)","She gave a ____ presentation that persuaded the whole panel."],["undermine","To weaken slowly (verb)","Constant changes to the rules can ____ trust in the system."]]},
+ C1:{title:"Academic syntax",task:"Tap the pieces in the right order. Each sentence uses a formal structure.",kind:"order",items:["No sooner had/the lecture begun/than/the projector failed","Rarely does/a first-year student/question/the premise of/an entire discipline","Having reviewed/the available evidence/the committee/concluded that/the policy should be withdrawn","Were the funding to be cut/the laboratory/would have to close","It is widely assumed/that/more data/leads to/better decisions","Under no circumstances/should/citations/be left/unchecked","What the study fails to explain/is why/the effect disappears/after two years","Only when/the results were replicated/did the claim/gain/acceptance"]},
+ C2:{title:"Rare words",task:"Unscramble the letters. The definition is your only clue.",kind:"word",items:[["ubiquitous","Present everywhere at the same time"],["ephemeral","Lasting for a very short time"],["equivocal","Open to more than one meaning, often on purpose"],["perfunctory","Done with little effort or real interest"],["recalcitrant","Stubbornly refusing to obey or cooperate"],["ostentatious","Designed to impress, in a showy way"],["magnanimous","Generous and forgiving, especially to a rival"],["pernicious","Harmful in a gradual, hidden way"],["sycophant","A person who flatters the powerful to gain advantage"],["obsequious","Too eager to please or obey"],["ineffable","Too great to be put into words"],["truculent","Eager to argue or fight"]]}
+};
+
+// Crystal ball: speaking questions and speaking time (seconds) per level
+const SPEAK={
+ A2:{sec:45,q:["Describe your daily routine at university.","What is your favourite subject, and why?","Talk about a teacher you like.","Where do you usually study, and why?","What did you do last weekend?","Describe the building where you have most of your classes."]},
+ B1:{sec:60,q:["What are the advantages of studying abroad?","Describe a time when you worked in a group.","How has technology changed the way you study?","What job would you like in ten years, and why?","Should universities give homework? Explain.","Talk about a place you would recommend to a visitor to your city."]},
+ B2:{sec:90,q:["To what extent should students pay for their own education?","Describe a decision that changed the direction of your studies.","Is online learning as effective as lectures? Give reasons.","How can universities support students under pressure?","Argue for or against a four-day teaching week.","What makes a source reliable?"]},
+ C1:{sec:120,q:["Should universities remain politically neutral?","Is academic success a fair measure of intelligence?","How far should artificial intelligence be used in assessment?","Does grade pressure encourage learning or discourage it?","Discuss the claim that a degree is no longer enough to get a job.","What responsibility do researchers have for how their work is used?"]},
+ C2:{sec:120,q:["Is there such a thing as an apolitical education?","Can a language shape the way its speakers think?","To what degree is originality possible in a field with centuries of research?","Has expertise lost its authority in the age of social media?","Is translation ever truly faithful?","Do the humanities need defending, and if so, how?"]}
+};
+
+// Potion match: pictures and what they are called. Pairs per game depend on level.
+const PIC=[
+ ["dragon","dragon","A huge winged reptile that guards treasure in legends."],
+ ["sword","sword in the stone","In Arthurian legend, only the true king could pull it free."],
+ ["potion","potion","A drink with magical or healing power."],
+ ["wizard","wizard","A man who knows magic. The word once meant “wise man”."],
+ ["knight","knight","A warrior of high rank who serves a ruler."],
+ ["king","king","A male ruler of a kingdom."],
+ ["damsel","damsel","An old word for a young woman, as in “damsel in distress”."],
+ ["noble","nobleman","A person of high birth."],
+ ["kelpie","kelpie","A Scottish water spirit shaped like a horse."],
+ ["dryad","dryad","A spirit who lives in a tree."],
+ ["enchantress","enchantress","A woman who can charm people with magic."],
+ ["wisp","will-o’-the-wisp","A light over a marsh that leads travellers astray."],
+ ["runestone","rune stone","A stone carved with letters of an old alphabet."],
+ ["cage","gilded cage","A comfortable life that still takes away freedom."],
+ ["hoard","hoard","A hidden store of valuable things."],
+ ["manuscript","manuscript","A handwritten book, often decorated with gold."],
+ ["cottage","cottage","A small house in the countryside."],
+ ["throne-room","royal court","The hall where a ruler meets the people around them."],
+ ["castle-lake","fortress","A strongly defended building."],
+ ["skull","omen","A sign that something good or bad will happen."],
+ ["window","arched window","A tall window with a pointed top, common in medieval buildings."]
+];
+const PAIRS_BY_LEVEL={A2:6,B1:8,B2:10,C1:12,C2:14};
+
+// Scrolls: one handout per level. Each task: [name, instruction, [[question, answer], ...]]
+const SCROLLS={
+ A2:{title:"Student life",intro:"Present tenses, prepositions and time expressions.",tasks:[
+  ["Task 1. Present simple or present continuous","Write the correct form of the verb.",[["Our lectures ______ (start) at nine every day.","start"],["Look! The students ______ (queue) outside the library.","are queuing"],["She usually ______ (study) in the café.","studies"],["Today she ______ (work) at home.","is working"],["I ______ (not / have) a lesson on Fridays.","don’t have"]]],
+  ["Task 2. In, on or at","Complete each sentence with in, on or at.",[["The exam is ______ 10 a.m.","at"],["I live ______ a student dormitory.","in"],["Our seminar is ______ Wednesday.","on"],["She was born ______ 2005.","in"],["Meet me ______ the library entrance.","at"]]],
+  ["Task 3. Word order","Put the words in the right order to make a question.",[["you / do / what / study / ?","What do you study?"],["starts / when / the / lecture / ?","When does the lecture start?"],["is / library / where / the / ?","Where is the library?"]]]
+ ],write:"Write five sentences about your weekly timetable. Use at least two time expressions (on Mondays, at ten, in the afternoon)."},
+ B1:{title:"Study and work",intro:"Past and present perfect, linking words and word formation.",tasks:[
+  ["Task 1. Past simple or present perfect","Write the correct form of the verb.",[["I ______ (live) in this city since 2022.","have lived"],["We ______ (finish) the project last week.","finished"],["______ you ever ______ (take) an online course?","Have … taken"],["She ______ (not submit) the essay yet.","hasn’t submitted"],["He ______ (move) to Tashkent in 2019.","moved"]]],
+  ["Task 2. Linking words","Choose: because, so, although or however.",[["I stayed up late ______ I had a deadline.","because"],["The library was closed, ______ I studied at home.","so"],["______ the exam was difficult, most students passed.","Although"],["It rained all day. ______, the lecture hall was full.","However"]]],
+  ["Task 3. Word formation","Change the word in brackets to complete the sentence.",[["Her ______ (decide) to study abroad surprised everyone.","decision"],["Please send your ______ (apply) before Friday.","application"],["Good ______ (communicate) skills are essential.","communication"],["He gave an excellent ______ (present) in class.","presentation"]]]
+ ],write:"Write an email of 80 to 100 words to a lecturer to ask for a longer deadline. Explain why and suggest a new date."},
+ B2:{title:"Research and argument",intro:"Conditionals, reported speech and academic collocations.",tasks:[
+  ["Task 1. Conditionals and wishes","Write the correct form of the verb.",[["If I ______ (know) about the deadline, I would have started earlier.","had known"],["I wish I ______ (take) more notes last term.","had taken"],["Unless students ______ (register) by Friday, they will lose their place.","register"],["If the library ______ (open) later, more students would use it.","opened"],["Had she checked her sources, she ______ (not / make) that mistake.","would not have made"]]],
+  ["Task 2. Reported speech","Rewrite each sentence in reported speech.",[["“I have lost my notes,” he said.","He said (that) he had lost his notes."],["“We will publish the results next month,” the professor announced.","The professor announced that they would publish the results the following month."],["“Did you read the article?” she asked me.","She asked me whether/if I had read the article."]]],
+  ["Task 3. Academic collocations","Choose the correct verb: carry out, draw, raise, meet, reach.",[["to ______ a conclusion","draw"],["to ______ a deadline","meet"],["to ______ research","carry out"],["to ______ an issue","raise"],["to ______ a consensus","reach"]]]
+ ],write:"Write a paragraph of about 150 words for or against a four-day teaching week. Use two conditionals and one passive."},
+ C1:{title:"Critical reading and style",intro:"Inversion, hedging and nominalisation. Model answers are given; others may also be correct.",tasks:[
+  ["Task 1. Inversion","Rewrite each sentence, beginning with the words given.",[["She had never seen such a convincing argument. Never …","Never had she seen such a convincing argument."],["The problem became clear only when the results were published. Only when …","Only when the results were published did the problem become clear."],["He had hardly started speaking when the alarm rang. Hardly …","Hardly had he started speaking when the alarm rang."],["You must not under any circumstances copy another student’s work. Under no circumstances …","Under no circumstances must you copy another student’s work."]]],
+  ["Task 2. Hedging","Rewrite each claim so it is more cautious.",[["Social media causes anxiety.","Social media may contribute to anxiety in some users."],["This proves that the method works.","These results suggest that the method may be effective."],["Students always prefer online lessons.","Many students appear to prefer online lessons."]]],
+  ["Task 3. Nominalisation","Replace the clause with a noun phrase.",[["Because prices rose sharply, many students left.","The sharp rise in prices led many students to leave."],["People distrust institutions, which worries researchers.","Distrust of institutions worries researchers."],["The government failed to act, and this caused criticism.","The government’s failure to act caused criticism."]]]
+ ],write:"Write a critical response of about 200 words to the claim “Universities should be free for everyone.” State a position, concede one point and rebut it."},
+ C2:{title:"Nuance, register and ambiguity",intro:"Precise word choice, shifts of register and structural ambiguity. Model answers are given.",tasks:[
+  ["Task 1. Precision","Choose the best word.",[["The minister’s reply was deliberately ______, so she could deny any commitment. (equivocal / emphatic / candid / exhaustive)","equivocal"],["Critics dismissed the theory as ______: plausible-sounding but empty. (specious / robust / seminal / lucid)","specious"],["The committee’s ______ approach delayed every decision. (sanguine / dilatory / incisive / unanimous)","dilatory"],["Her argument was ultimately ______, since it assumed what it set out to prove. (tautological / empirical / pragmatic / anecdotal)","tautological"]]],
+  ["Task 2. Register","Rewrite in a formal academic register.",[["We looked into loads of studies and there’s not much evidence.","A review of the literature revealed limited evidence."],["The experiment totally flopped.","The experiment did not yield the anticipated results."],["Lots of people think this is wrong.","This view is widely contested."]]],
+  ["Task 3. Ambiguity","Give two readings of each sentence.",[["Flying planes can be dangerous.","Piloting planes can be dangerous; planes that are flying can be dangerous."],["She saw the man with the telescope.","She used a telescope to see him; the man she saw had a telescope."],["Visiting relatives can be boring.","To visit relatives can be boring; relatives who visit can be boring."]]]
+ ],write:"Write about 250 words as a university lecturer describing the same event twice: first in a formal report, then as an ironic anecdote at a dinner."}
+};
 const ACTS=[
 ["Find someone who","A1","15 min","Students walk around and ask questions to find a classmate for each line, such as “Find someone who has a cat.”"],
 ["Hot seat","A1","10 min","One student sits with their back to the board. The team explains the word without saying it."],
@@ -158,46 +336,111 @@ const ACTS=[
 ["Prophecy riddles","C1","20 min","Teams write vague predictions with modals of probability. Others interpret them and justify the reading."],
 ["Legend retold","C2","30 min","Retell a local legend in two styles, as an epic and as a dry official report, and compare the effect."],
 ["Invent a spell word","C2","20 min","Coin new words from Latin and Greek roots, define them and defend why each should enter the dictionary."]];
-const SHEETS=[
-["Present simple","Write the correct form of the verb.",[["She ______ (go) to school by bus.","goes"],["They ______ (play) football on Sundays.","play"],["My brother ______ (watch) TV every evening.","watches"],["I ______ (not like) onions.","don't like"],["______ your mother ______ (work) here?","Does … work"]]],
-["Past simple","Change the verb to the past.",[["We ______ (visit) our grandparents.","visited"],["He ______ (buy) a new phone.","bought"],["I ______ (see) a great film.","saw"],["She ______ (study) all night.","studied"],["They ______ (not come) to class.","didn't come"]]],
-["Prepositions","Complete with in, on or at.",[["The lesson starts ______ 9 o'clock.","at"],["My birthday is ______ May.","in"],["We have English ______ Monday.","on"],["The keys are ______ the table.","on"],["He lives ______ Tashkent.","in"]]]];
-// ===== END OF CONTENT =====
+// ===================== END OF CONTENT =====================
 
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const say=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle("bad",!!bad)};
+const store={get(k,d){try{const v=localStorage.getItem("ec-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ec-"+k,JSON.stringify(v))}catch(e){}}};
 
-let order=shuffle(WORDS),w=0,word;
-function newWord(){const [x,h]=order[w++%order.length];word=x;let s;do{s=shuffle(x.split("")).join("")}while(s===x);$("scr").textContent=s.toUpperCase();$("hint").textContent="Hint: "+h;$("guess").value="";say("smsg","")}
-$("sform").addEventListener("submit",e=>{e.preventDefault();const ok=$("guess").value.trim().toLowerCase()===word;say("smsg",ok?"Correct!":"Not yet. Try again.",!ok)});
-$("next").onclick=newWord;
-$("reveal").onclick=()=>say("smsg","The word is “"+word+"”.");
-newWord();
+let level=store.get("level","B2");if(!LORDER.includes(level))level="B2";
+const norm=s=>s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g,"").trim();
 
-let open=[],found=0,tries=0,game=0;
-function memory(){game++;open=[];found=0;tries=0;say("mmsg","");$("mem").replaceChildren(...shuffle(PAIRS.flatMap((p,i)=>p.map(t=>[t,i]))).map(([t,i])=>{const b=el("button","?");b.setAttribute("aria-label","Hidden card");b.onclick=()=>flip(b,t,i);return b}))}
-function flip(b,t,i){if(open.length===2||b.classList.contains("done")||open.some(o=>o.b===b))return;b.textContent=t;b.removeAttribute("aria-label");open.push({b,i});if(open.length<2)return;tries++;const [x,y]=open;if(x.i===y.i){x.b.classList.add("done");y.b.classList.add("done");open=[];if(++found===PAIRS.length)say("mmsg","All matched in "+tries+" tries!")}else{const g=game;setTimeout(()=>{if(g!==game)return;[x,y].forEach(o=>{o.b.textContent="?";o.b.setAttribute("aria-label","Hidden card")});open=[]},900)}}
-$("restart").onclick=memory;memory();
+/* ---------- level bar ---------- */
+function drawLevels(){$("levels").replaceChildren(...LORDER.map(l=>{const b=el("button",l);b.setAttribute("aria-pressed",l===level);b.onclick=()=>setLevel(l);return b}))}
+function setLevel(l){level=l;store.set("level",l);drawLevels();spellStart();speakReset();pmStart();questLevel=l;drawQuests();drawSheet()}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{$(b.dataset.go).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 
-let queue=[],clock;
-function stopClock(){clearInterval(clock);clock=null;$("timer").textContent="Start 60 seconds"}
-$("spin").onclick=()=>{if(!queue.length)queue=shuffle(TOPICS);stopClock();$("topic").textContent=queue.pop()};
-$("timer").onclick=()=>{if(clock)return stopClock();const end=Date.now()+60000;const tick=()=>{const left=Math.ceil((end-Date.now())/1000);if(left<=0){stopClock();$("timer").textContent="Time is up. Restart";return}$("timer").textContent="Stop ("+left+"s)"};tick();clock=setInterval(tick,250)};
+/* ---------- spell scramble ---------- */
+let sp={q:[],i:0,score:0,done:false,show:false,picked:[],tiles:[]};
+function spellStart(){const S=SPELL[level];sp={q:shuffle(S.items).slice(0,6),i:0,score:0,done:false,show:false,picked:[],tiles:[]};$("spMeta").textContent=level+" · "+S.title;$("spTask").textContent=S.task;spellDraw()}
+function scrambleWord(w){let s;let n=0;do{s=shuffle(w.split("")).join("");n++}while(s===w&&n<20);return s}
+function spellDraw(){
+  const S=SPELL[level],body=$("spBody"),btn=$("spBtns");say("spMsg","");
+  if(sp.i>=sp.q.length){body.replaceChildren(el("p","Round complete: "+sp.score+" of "+sp.q.length+" without help.","task"));$("spCtx").textContent="";btn.replaceChildren(Object.assign(el("button","Play again","main"),{onclick:spellStart}));$("spProg").textContent="";$("spScore").textContent="";return}
+  const it=sp.q[sp.i];sp.done=false;sp.show=false;sp.helped=false;
+  $("spProg").textContent="Question "+(sp.i+1)+" of "+sp.q.length;$("spScore").textContent="Score "+sp.score;
+  if(S.kind==="word"){
+    const ans=it[0];sp.tiles=scrambleWord(ans).toUpperCase().split("");
+    $("spCtx").textContent=it[2]?it[2]:"Hint: "+it[1];
+    const t=el("div",null,"tiles");t.setAttribute("aria-label","Scrambled letters: "+sp.tiles.join(" "));sp.tiles.forEach(c=>t.append(el("span",c,"tile")));
+    const form=document.createElement("form");const inp=document.createElement("input");inp.type="text";inp.id="spIn";inp.autocomplete="off";inp.autocapitalize="off";inp.setAttribute("aria-label","Your answer");inp.placeholder="Type the word ("+ans.length+" letters)";form.append(inp);form.onsubmit=e=>{e.preventDefault();spellCheck()};
+    const extra=it[2]?el("p","Meaning: "+it[1],"muted"):null;
+    body.replaceChildren(...[t,extra,form].filter(Boolean));
+    btn.replaceChildren(Object.assign(el("button","Check","main"),{onclick:spellCheck}),Object.assign(el("button","First letter"),{onclick:()=>{sp.helped=true;say("spMsg","It starts with “"+ans[0].toUpperCase()+"”.")}}),Object.assign(el("button","Show answer"),{onclick:spellReveal}),Object.assign(el("button","Next"),{onclick:spellNext}));
+  }else{
+    const parts=it.split("/");sp.parts=parts;sp.picked=[];$("spCtx").textContent="";
+    const built=el("div",null,"built");built.id="spBuilt";const pool=el("div",null,"row chunks");pool.id="spPool";
+    sp.order=shuffle(parts.map((p,i)=>i));
+    body.replaceChildren(built,pool);drawChunks();
+    btn.replaceChildren(Object.assign(el("button","Check","main"),{onclick:spellCheck}),Object.assign(el("button","Start again"),{onclick:()=>{sp.picked=[];drawChunks()}}),Object.assign(el("button","Show answer"),{onclick:spellReveal}),Object.assign(el("button","Next"),{onclick:spellNext}));
+  }
+}
+function drawChunks(){const built=$("spBuilt"),pool=$("spPool");if(!built)return;
+  built.replaceChildren(...sp.picked.map(i=>{const b=el("button",sp.parts[i]);b.onclick=()=>{if(sp.done)return;sp.picked=sp.picked.filter(x=>x!==i);drawChunks()};b.setAttribute("aria-label","Remove "+sp.parts[i]);return b}));
+  pool.replaceChildren(...sp.order.filter(i=>!sp.picked.includes(i)).map(i=>{const b=el("button",sp.parts[i]);b.onclick=()=>{if(sp.done)return;sp.picked.push(i);drawChunks()};return b}))}
+function spellCheck(){if(sp.done)return;const S=SPELL[level],it=sp.q[sp.i];let ok;
+  if(S.kind==="word"){const v=$("spIn").value;if(!v.trim()){say("spMsg","Type your answer first.",true);return}ok=norm(v)===norm(it[0])}
+  else{if(sp.picked.length<sp.parts.length){say("spMsg","Use all the pieces first.",true);return}ok=norm(sp.picked.map(i=>sp.parts[i]).join(" "))===norm(it.replace(/\//g," "))}
+  if(ok){sp.done=true;if(!sp.helped)sp.score++;say("spMsg","Correct."+(sp.helped?" (You used help.)":""));$("spScore").textContent="Score "+sp.score}
+  else say("spMsg","Not yet. Look again and try once more.",true)}
+function spellReveal(){const S=SPELL[level],it=sp.q[sp.i];sp.done=true;sp.helped=true;say("spMsg","Answer: "+(S.kind==="word"?it[0]:it.replace(/\//g," ")+"."))}
+function spellNext(){sp.i++;spellDraw()}
 
-function showActs(level){$("acts").replaceChildren(...[...ACTS].sort((x,y)=>x[1].localeCompare(y[1])).filter(a=>level==="All"||a[1]===level).map(([n,l,t,d])=>{const c=el("div",null,"card");c.append(el("div",l+" · "+t,"tag"),el("h3",n),el("p",d));return c}));[...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===level))}
-["All",...new Set(ACTS.map(a=>a[1]).sort())].forEach(l=>{const b=el("button",l);b.onclick=()=>showActs(l);$("filters").append(b)});
-showActs("All");
+/* ---------- crystal ball ---------- */
+let queue=[],clock,speakEnd=0;
+function speakReset(){queue=[];stopClock();$("topic").textContent="Ready?";$("cbMeta").textContent=level+" · "+SPEAK[level].sec+" seconds"}
+function stopClock(){clearInterval(clock);clock=null;$("timer").textContent="Start timer"}
+$("spin").onclick=()=>{if(!queue.length)queue=shuffle(SPEAK[level].q);stopClock();$("topic").textContent=queue.pop()};
+$("timer").onclick=()=>{if(clock)return stopClock();speakEnd=Date.now()+SPEAK[level].sec*1000;
+  const tick=()=>{const left=Math.ceil((speakEnd-Date.now())/1000);if(left<=0){stopClock();$("timer").textContent="Time is up. Restart";return}$("timer").textContent="Stop ("+left+" s)"};tick();clock=setInterval(tick,250)};
 
-let cur=0,answers=false;
-function sheet(){const [t,intro,items]=SHEETS[cur];$("htitle").textContent=t;$("hintro").textContent=intro;$("hlist").replaceChildren(...items.map(([q,a])=>{const li=el("li",q);if(answers)li.append(" ",el("span","("+a+")","key"));return li}));$("key").textContent=answers?"Hide answers":"Show answers";[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));say("cmsg","")}
-SHEETS.forEach((s,i)=>{const b=el("button",s[0]);b.onclick=()=>{cur=i;answers=false;sheet()};$("tabs").append(b)});
-$("key").onclick=()=>{answers=!answers;sheet()};
-$("copy").onclick=()=>{const [t,intro,items]=SHEETS[cur];const text="Name: ______   Date: ______\n\n"+t+"\n"+intro+"\n\n"+items.map(([q],i)=>(i+1)+". "+q).join("\n");const fail=()=>{const r=document.createRange();r.selectNodeContents(document.querySelector(".sheet"));getSelection().removeAllRanges();getSelection().addRange(r);say("cmsg","Text selected. Press Ctrl+C to copy.")};navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say("cmsg","Copied without answers. Paste into any document."),fail):fail()};
-sheet();
+/* ---------- potion match ---------- */
+let pm={cards:[],open:[],found:0,moves:0,n:0,lock:false,game:0};
+function pmStart(){
+  const n=PAIRS_BY_LEVEL[level],picks=shuffle(PIC).slice(0,n);
+  pm={cards:shuffle(picks.flatMap(p=>[p,p])),open:[],found:0,moves:0,n,lock:false,game:pm.game+1};
+  $("pmMeta").textContent=level+" · "+n+" pairs";say("pmMsg","");pmCols();
+  const best=store.get("best-"+level,null);$("pmStat").textContent="Moves: 0"+(best?" · Best: "+best:"");
+  $("board").replaceChildren(...pm.cards.map((p,i)=>{
+    const c=document.createElement("button");c.className="pc";c.setAttribute("aria-label","Card "+(i+1)+", face down");
+    const inn=el("span",null,"in"),back=el("span",null,"b"),f=el("span",null,"f"),im=document.createElement("img");im.src="assets/fc-"+p[0]+".webp";im.alt="";im.loading="lazy";
+    f.append(im,el("span",p[1]));inn.append(back,f);c.append(inn);c.onclick=()=>pmFlip(c,i);return c}));
+}
+function pmCols(){const map={12:6,16:8,20:10,24:8,28:7};$("board").style.setProperty("--cols",matchMedia("(min-width:800px)").matches?(map[pm.cards.length]||6):4)}
+addEventListener("resize",()=>{if(pm.cards.length)pmCols()});
+function pmFlip(c,i){if(pm.lock||c.dataset.up==="1")return;c.dataset.up="1";c.setAttribute("aria-label",pm.cards[i][1]+", face up");pm.open.push([c,i]);if(pm.open.length<2)return;
+  pm.moves++;$("pmStat").textContent="Moves: "+pm.moves;const [a,b]=pm.open;
+  if(pm.cards[a[1]]===pm.cards[b[1]]){const p=pm.cards[a[1]];[a[0],b[0]].forEach(x=>{x.dataset.done="1";x.disabled=true});pm.open=[];pm.found++;
+    say("pmMsg","Pair found: "+p[1]+". "+p[2]);
+    if(pm.found===pm.n){const k="best-"+level,best=store.get(k,null);let extra="";if(!best||pm.moves<best){store.set(k,pm.moves);extra=" New best."}
+      say("pmMsg","All "+pm.n+" pairs found in "+pm.moves+" moves."+extra+" Press New game and the pictures change places.");$("pmStat").textContent="Moves: "+pm.moves+" · Best: "+store.get(k,pm.moves)}}
+  else{pm.lock=true;const g=pm.game;setTimeout(()=>{if(g!==pm.game)return;[a,b].forEach(x=>{delete x[0].dataset.up;x[0].setAttribute("aria-label","Card, face down")});pm.open=[];pm.lock=false},900)}}
+$("pmNew").onclick=pmStart;
 
-// Background music: an original music-box loop, or a file chosen on this computer
+/* ---------- quests ---------- */
+let questLevel=level;
+function drawQuests(){const fl=["All",...new Set(ACTS.map(a=>a[1]))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b));
+  $("filters").replaceChildren(...fl.map(l=>{const b=el("button",l);b.setAttribute("aria-pressed",l===questLevel);b.onclick=()=>{questLevel=l;drawQuests()};return b}));
+  $("acts").replaceChildren(...ACTS.filter(a=>questLevel==="All"||a[1]===questLevel).map(([n,l,t,d])=>{const c=el("div",null,"card act");c.append(el("div",l+" · "+t,"tag"),el("h3",n),el("p",d));return c}))}
+
+/* ---------- scrolls ---------- */
+let answers=false;
+function drawSheet(){const S=SCROLLS[level],sh=$("sheet");answers=false;$("key").textContent="Show answers";
+  const nodes=[el("p",null,"name"),el("h3",level+" · "+S.title),el("p",S.intro,"intro")];
+  nodes[0].append(el("span","Name: ______________________"),el("span","Date: ____________"));
+  S.tasks.forEach(([t,ins,items])=>{const d=el("div",null,"tk");d.append(el("h4",t),el("p",ins,"ins"));const ol=document.createElement("ol");items.forEach(([q,a])=>{const li=el("li",q);const k=el("span"," → "+a,"key");k.hidden=true;li.append(k);ol.append(li)});d.append(ol);nodes.push(d)});
+  const w=el("div",null,"tk");w.append(el("h4","Task 4. Writing"),el("p",S.write),el("div",null,"lines"),el("div",null,"lines"),el("div",null,"lines"));nodes.push(w);
+  sh.replaceChildren(...nodes)}
+$("key").onclick=()=>{answers=!answers;document.querySelectorAll("#sheet .key").forEach(k=>k.hidden=!answers);$("key").textContent=answers?"Hide answers":"Show answers"};
+$("print").onclick=()=>{try{window.print()}catch(e){say("cmsg","Use Ctrl+P to print.")}};
+$("copy").onclick=()=>{const S=SCROLLS[level];const text=["Name: ______   Date: ______","",level+" · "+S.title,S.intro,"",...S.tasks.flatMap(([t,ins,items])=>[t,ins,...items.map(([q],i)=>(i+1)+". "+q),""]),"Task 4. Writing",S.write].join("\n");
+  const fail=()=>{const r=document.createRange();r.selectNodeContents($("sheet"));getSelection().removeAllRanges();getSelection().addRange(r);say("cmsg","Text selected. Press Ctrl+C to copy.")};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say("cmsg","Copied without answers."),fail):fail()};
+
+drawLevels();spellStart();speakReset();pmStart();drawQuests();drawSheet();
+
 const CHORDS=[[62,69,74,77],[58,65,70,74],[53,60,65,69],[60,67,72,76]];
 const STEPS=[0,1,2,3,2,3,1,2];
 let ctx,out,beat=0,at=0,loop,player,playing=false;
@@ -205,10 +448,14 @@ function note(midi,time,len,vol){[[1,1],[2,.25],[3,.08]].forEach(([h,v])=>{const
 function schedule(){while(at<ctx.currentTime+.5){const c=CHORDS[Math.floor(beat/8)%CHORDS.length],i=beat%8;note(c[STEPS[i]]+12,at,1.6,.09);if(i===0)note(c[0]-12,at,3,.12);at+=.38;beat++}}
 function play(){playing=true;if(player){player.play().catch(()=>stop())}else{const A=window.AudioContext||window.webkitAudioContext;ctx=new A();out=ctx.createGain();out.gain.value=.6;out.connect(ctx.destination);beat=0;at=ctx.currentTime+.05;schedule();loop=setInterval(schedule,200)}label()}
 function stop(){playing=false;if(player)player.pause();clearInterval(loop);if(ctx){ctx.close();ctx=null}label()}
-function label(){$("music").textContent="♪ Music: "+(playing?"on":"off");$("music").setAttribute("aria-pressed",playing)}
+
+
+
+function label(){$("music").setAttribute("aria-pressed",playing)}
 $("music").onclick=()=>playing?stop():play();
 $("own").onclick=()=>$("file").click();
 $("file").onchange=()=>{const f=$("file").files[0];if(!f)return;stop();player=new Audio(URL.createObjectURL(f));player.loop=true;player.volume=.4;play()};
+label();
 </script>
 </body>
 </html>

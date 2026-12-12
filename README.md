@@ -1,48 +1,45 @@
-English Corner
+# English Corner
 
-A one-page website for English teachers, with classroom games, activities and printable handouts.
+A small website for university English classes, with games, speaking activities and printable handouts for levels A2 to C2. It has three pages.
 
-What's inside
-Games
-Word scramble
-Memory match (verbs and their past forms)
-Speaking picker with a 60-second timer
-Activities: 30 classroom activities from A1 to C2, filtered by level
-Handouts: present simple, past simple and prepositions, with answer keys
-The Daily Parchment (daily-parchment.html): a university-level (C1 to C2) seminar page
-How to run
+## Pages
 
-Open index.html in a web browser. There is nothing to install. The fonts load from Google Fonts; without internet the page uses a system font.
+- **English Corner** (`index.html`): pick your level at the top and the games, quests and scrolls follow it.
+- **Daily Parchment** (`daily-parchment.html`): a C1 to C2 seminar page with etymology, register and debate tasks.
+- **Fairytale Corner** (`fairytale-corner.html`): a story prompt forge, a tale swap exercise, a folklore glossary, riddles and a storyteller's toolkit.
 
-How to edit the content
+## What is on the home page
 
-Open index.html in a text editor and find EDIT YOUR CONTENT HERE.
+| Part | What it does |
+|---|---|
+| **Spell scramble** | A different task at each level. A2: unscramble campus words. B1: build a sentence from pieces. B2: unscramble a word to fill an academic sentence. C1: build formal sentences with inversion and participle clauses. C2: unscramble rare words from their definitions. |
+| **Potion match** | A memory game with pictures. Pairs per game depend on the level (6 at A2 up to 14 at C2). The pictures change places and change selection every new game. Each pair found shows its English name and meaning. |
+| **Crystal ball** | A speaking question for the level, with a timer (45 seconds at A2, up to 120 at C1 and C2). |
+| **Quests** | 30 classroom activities from A1 to C2, filtered by level. |
+| **Scrolls** | One handout per level with three tasks and a writing prompt. Show answers, print or save as PDF, or copy as text. |
 
-List	What it holds	Format
-WORDS	Scramble words	["word","hint"]
-PAIRS	Memory match	["go","went"]
-TOPICS	Speaking questions	"Question?"
-ACTS	Activities	["Name","Level","Time","Instructions"]
-SHEETS	Handouts	["Title","Task",[["Sentence ______","answer"]]]
+## How to run
 
-Notes:
+Open `index.html` in a web browser. Nothing needs installing. Fonts load from Google Fonts; without internet the page uses a system font.
 
-Separate items with commas.
-Use lowercase single words in WORDS, each with at least two different letters.
-A new level or handout gets its own button automatically.
-Save the file and refresh the browser to see changes.
-How to print a handout
+## How to edit the content
 
-Choose the handout, then press Ctrl+P (Cmd+P on Mac). Click Show answers first if you want to print the answer key.
+Open `index.html` in a text editor and find `EDIT YOUR CONTENT HERE`.
 
-## Fairytale Corner (`fairytale-corner.html`)
+| List | What it holds |
+|---|---|
+| `SPELL` | Spell scramble tasks for each level. Word tasks are `[answer, hint]` or `[answer, hint, "sentence with ____"]`. Sentence tasks are pieces separated by `/` in the correct order. |
+| `SPEAK` | Speaking questions and timer seconds for each level |
+| `PIC` and `PAIRS_BY_LEVEL` | Pictures, names and meanings for Potion match, and pairs per level |
+| `SCROLLS` | The handout for each level: tasks as `[name, instruction, [[question, answer]]]` and a writing prompt |
+| `ACTS` | Quests: `["Name","Level","Time","Instructions"]` |
 
-A third page for fairy tale and folklore practice, A2 to C2:
+Pictures are in `assets/`. Separate list items with commas, save, then refresh the browser.
 
-- **Prompt Forge:** rolls a hero, place, object, trouble and twist, with a task and checklist for the chosen level.
-- **Tale Swap:** pick a classic tale and swap its setting, hero, villain, ending or narrator.
-- **Grimoire:** 27 glossary entries on creatures, characters, places, objects and storytelling terms, with word origins.
-- **Riddles at the Gate:** 6 multiple-choice riddles.
-- **Storyteller's Toolkit:** phrases for openings, tension and endings.
+## How to print a handout
 
-To edit it, open the file and find `EDIT YOUR CONTENT HERE`. Pictures are in `assets/` and start with `fc-`.
+Choose your level, press **Print or save as PDF** and print or choose "Save as PDF". Press **Show answers** first if you want the answer key on paper.
+
+## How to publish for free
+
+On GitHub, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save. The site appears at `https://USERNAME.github.io/REPOSITORY/` after a few minutes.
