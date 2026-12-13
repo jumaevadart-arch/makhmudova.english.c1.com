@@ -64,15 +64,17 @@ input[type=text]{width:100%;font-size:1.1rem}
 .trail{fill:none;stroke:#8c2f1b;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 14;animation:walk 1.6s linear infinite}
 @keyframes walk{to{stroke-dashoffset:-60}}
 .b{cursor:pointer}
-.b .roof,.b .wall{stroke:#2b2113;stroke-width:2;transition:fill .2s}
-.b .wall{fill:#f6ecd2}.b .roof{fill:#8c5a2b}
-.b:hover .wall,.b:focus-visible .wall,.b[aria-pressed="true"] .wall{fill:#fff6dc}
-.b[aria-pressed="true"] .roof{fill:var(--blue)}
-.b.locked .roof{fill:#7a7a7a}.b.locked .wall{fill:#d9d2bf}
-.b.done .roof{fill:var(--green)}
+.b .ring{fill:#2b213326;transition:fill .2s}
+.b image{transition:transform .2s;transform-box:fill-box;transform-origin:center bottom}
+.b:hover image,.b[aria-pressed="true"] image{transform:scale(1.08)}
+.b[aria-pressed="true"] .ring{fill:#c58a12aa}
+.b.done .ring{fill:#1f6340aa}
+.b .pin{fill:#f6ecd2;stroke:#2b2113;stroke-width:2}
+.b.done .pin{fill:#1f6340;stroke:#1f6340}
+.b.done .badge{fill:#fff6dc}
+.b:focus-visible .ring{fill:#8c2f1bbb}
 .b:focus-visible{outline:none}
-.b:focus-visible .wall{stroke:var(--red);stroke-width:4}
-.badge{font-size:20px;fill:#2b2113}
+.badge{font-size:17px;fill:#2b2113}
 .glint{cursor:pointer;fill:#c58a12;stroke:#2b2113;stroke-width:1.5;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 .glint:focus-visible{outline:none;stroke:var(--red);stroke-width:4}
@@ -165,7 +167,7 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
 <div id="after" hidden>
 <section style="margin-top:28px" aria-labelledby="mapH">
   <h2 id="mapH">The speaking route</h2>
-  <p class="lede">Seven stops, in test order. Select a building to practise. Mark a stop as practised and the footsteps tell you where to go next.</p>
+  <p class="lede">Seven stops, in test order. Select a place on the map to practise. Mark a stop as practised and the footsteps tell you where to go next.</p>
   <div class="stage">
     <div class="sheetwrap">
       <div class="map fold" id="map">
@@ -179,7 +181,7 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
           <g id="gl"></g>
         </svg>
       </div>
-      <div class="legend" aria-hidden="true"><span><i style="background:#8c5a2b"></i>To practise</span><span><i style="background:#37306b"></i>Selected</span><span><i style="background:#1f6340"></i>Practised</span><span><i style="background:#c58a12;border-radius:50%"></i>Something glints</span></div>
+      <div class="legend" aria-hidden="true"><span><i style="background:#2b213366;border-radius:50%"></i>To practise</span><span><i style="background:#c58a12;border-radius:50%"></i>Selected</span><span><i style="background:#1f6340;border-radius:50%"></i>Practised</span><span><i style="background:#c58a12;border-radius:2px;transform:rotate(45deg)"></i>Something glints</span></div>
     </div>
     <aside class="card panel" id="panel" aria-live="polite"></aside>
   </div>
@@ -208,19 +210,19 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
 // ===================== EDIT YOUR CONTENT HERE =====================
 // Stops on the map, in order. type: info | p1 | p2 | p3 | check
 const STOPS=[
- {id:"warm",type:"info",name:"The Gatehouse",tag:"Warm-up",x:120,y:430},
- {id:"p1a",type:"p1",name:"Home Street",tag:"Part 1",x:250,y:300,topic:"Home and hometown",
+ {id:"warm",img:"portal",type:"info",name:"The Gatehouse",tag:"Warm-up",x:120,y:430},
+ {id:"p1a",img:"lantern",type:"p1",name:"Home Street",tag:"Part 1",x:250,y:300,topic:"Home and hometown",
   qs:["Where is your hometown, and what is it like?","Do you live in a house or a flat?","What is your favourite room at home, and why?","Would you like to move to a different city one day?","How has your neighbourhood changed in recent years?","Who do you live with, and what do you enjoy doing together?"],
   tips:["Answer in two or three sentences: answer, reason, small example.","Avoid one-word replies like “Yes” or “It’s big”.","Use present simple for facts and present perfect for change."]},
- {id:"p1b",type:"p1",name:"Study Lane",tag:"Part 1",x:360,y:170,topic:"Study and work",
+ {id:"p1b",img:"shelf",type:"p1",name:"Study Lane",tag:"Part 1",x:360,y:170,topic:"Study and work",
   qs:["What subject are you studying, and why did you choose it?","What do you find most difficult about your studies?","Do you prefer studying alone or with other people?","What would you like to do after you graduate?","Is there a skill you hope to gain from your course?","What was your first day at university like?"],
   tips:["Give a reason with “because” or “since”, then add a detail.","If you do not work, talk about plans: “I’d like to …”.","Do not memorise answers. Examiners notice it."]},
- {id:"p1c",type:"p1",name:"Leisure Green",tag:"Part 1",x:520,y:190,topic:"Free time and technology",
+ {id:"p1c",img:"cauldron",type:"p1",name:"Leisure Green",tag:"Part 1",x:520,y:190,topic:"Free time and technology",
   qs:["What do you usually do in your free time?","Do you like to spend your weekends indoors or outdoors?","How often do you use your phone for study?","Which app could you not live without?","Has the way you spend your free time changed since you were a child?","Do you think people spend too much time online?"],
   tips:["Show range: mix “I tend to …”, “I used to …” and “I’m planning to …”.","If you do not know a word, explain it in other words.","Keep it natural. A small pause is fine; long silence is not."]},
- {id:"p2",type:"p2",name:"Cue Card Tower",tag:"Part 2",x:640,y:340},
- {id:"p3",type:"p3",name:"Discussion Hall",tag:"Part 3",x:780,y:220},
- {id:"chk",type:"check",name:"The Observatory",tag:"Final check",x:730,y:100}
+ {id:"p2",img:"tower",type:"p2",name:"Cue Card Tower",tag:"Part 2",x:640,y:340},
+ {id:"p3",img:"cloak",type:"p3",name:"Discussion Hall",tag:"Part 3",x:800,y:250},
+ {id:"chk",img:"spirit",type:"check",name:"The Observatory",tag:"Final check",x:660,y:105}
 ];
 
 // Cue cards: topic, bullets, and three Part 3 follow-up questions
@@ -245,7 +247,7 @@ const BANDS=[["Speaks in short answers, many pauses, simple words.","Keep adding
 const SECRETS=[
  {id:"s1",x:190,y:360,label:"a bookmark sticking out of a hedge",title:"Phrases for buying time",items:["That’s an interesting question. Let me think for a moment.","Well, it depends on what you mean by …","I’ve never really thought about it, but I’d say …","To be honest, I’m not entirely sure, but I suppose …","How can I put this? Perhaps …"]},
  {id:"s2",x:560,y:285,label:"a lantern hanging by the path",title:"Part 2 story shape",items:["Start: name the thing and place it in time.","Middle: two or three vivid details, with senses and feelings.","Link: “What really stands out is …”.","End: say why it matters to you now, or what you will do next.","Use all the bullets on the card, in order, so you never run out."]},
- {id:"s3",x:810,y:320,label:"a crack in the wall of the hall",title:"Common slips to avoid",items:["Learning answers by heart.","Stopping when the grammar goes wrong. Keep going.","Saying “I don’t know” and nothing else.","Using the same linking word every time.","Ignoring the last part of the cue card: the explanation."]}
+ {id:"s3",x:850,y:390,label:"a crack in the wall of the hall",title:"Common slips to avoid",items:["Learning answers by heart.","Stopping when the grammar goes wrong. Keep going.","Saying “I don’t know” and nothing else.","Using the same linking word every time.","Ignoring the last part of the cue card: the explanation."]}
 ];
 
 // Hidden ink: pre-text, marked phrase, [continuation, note]
@@ -293,9 +295,10 @@ function drawMap(){
   const g=$("bs");g.replaceChildren();const nx=nextIdx();
   STOPS.forEach((m,i)=>{const st=done.includes(m.id)?"done":"open";
     const b=sv("g",{class:"b "+st,tabindex:"0",role:"button","aria-pressed":sel===m.id,"aria-label":m.tag+": "+m.name+(st==="done"?", practised":i===nx?", next stop":"")});
-    b.append(sv("rect",{class:"wall",x:m.x-34,y:m.y-18,width:68,height:44,rx:3}),sv("path",{class:"roof",d:"M"+(m.x-42)+" "+(m.y-18)+" L"+m.x+" "+(m.y-48)+" L"+(m.x+42)+" "+(m.y-18)+" Z"}),sv("rect",{x:m.x-7,y:m.y+4,width:14,height:22,fill:"#2b2113"}));
-    const t=sv("text",{x:m.x,y:m.y+52,"text-anchor":"middle","font-size":18});t.textContent=m.name.replace("The ","");b.append(t);
-    const bd=sv("text",{class:"badge",x:m.x,y:m.y-4,"text-anchor":"middle"});bd.textContent=st==="done"?"✓":(i+1);b.append(bd);
+    b.append(sv("ellipse",{class:"ring",cx:m.x,cy:m.y+36,rx:44,ry:9}),sv("image",{href:"assets/s-"+m.img+".webp",x:m.x-50,y:m.y-62,width:100,height:100,preserveAspectRatio:"xMidYMid meet"}));
+    const t=sv("text",{x:m.x,y:m.y+60,"text-anchor":"middle","font-size":18});t.textContent=m.name.replace("The ","");b.append(t);
+    b.append(sv("circle",{class:"pin",cx:m.x-46,cy:m.y-52,r:14}));
+    const bd=sv("text",{class:"badge",x:m.x-46,y:m.y-45,"text-anchor":"middle"});bd.textContent=st==="done"?"✓":(i+1);b.append(bd);
     b.onclick=()=>pickStop(m.id);b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickStop(m.id)}};
     g.append(b)});
   const gl=$("gl");gl.replaceChildren();
@@ -311,7 +314,7 @@ function drawPanel(){
   const p=$("panel"),pct=Math.round(done.length/STOPS.length*100);
   const prog=el("div",null,"prog");const bar=document.createElement("i");bar.style.width=pct+"%";prog.append(bar);
   const head=[el("div","Practised: "+done.length+" of "+STOPS.length+" stops","muted"),prog];
-  if(!sel){const nx=STOPS[nextIdx()];p.replaceChildren(...head,el("h3","Choose a building"),el("p",nx?"Next on the route: "+nx.name+".":"You have practised every stop. Visit any building again whenever you like."),el("p","Follow the footsteps from the gatehouse. Each stop has questions, a timer or tips."));return}
+  if(!sel){const nx=STOPS[nextIdx()];p.replaceChildren(...head,el("h3","Choose a place"),el("p",nx?"Next on the route: "+nx.name+".":"You have practised every stop. Visit any building again whenever you like."),el("p","Follow the footsteps from the gatehouse. Each stop has questions, a timer or tips."));return}
   const i=STOPS.findIndex(m=>m.id===sel),m=STOPS[i];
   const n=[...head,el("div",m.tag,"wk"),el("h3",m.name)];
   if(m.type==="info")n.push(...infoNodes());

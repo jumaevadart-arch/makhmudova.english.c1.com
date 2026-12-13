@@ -113,6 +113,7 @@ input[type=text]{width:100%;font-size:1.1rem}
 .tag{font-size:.85rem;font-weight:700;color:var(--red)}
 .card .act p{margin:6px 0 0}
 
+.corner{display:block;text-decoration:none;color:var(--ink);font-weight:400}.corner:hover{background:var(--card-2)}.corner img{height:72px;width:auto;display:block;margin-bottom:8px}.corner p{color:var(--muted)}
 /* scrolls */
 .sheet h3{font-size:1.3rem}
 .sheet .intro{color:var(--muted)}
@@ -140,7 +141,7 @@ footer button:hover{background:#ffffff14}
 
 @media print{
   body{background:#fff;color:#000}body::after,body::before{display:none}
-  .pages,.levelbar,.hero,#games,#quests,footer,.music,.noprint,section>.head,section>.lede{display:none!important}
+  .pages,.levelbar,.hero,#games,#quests,#corners,footer,.music,.noprint,section>.head,section>.lede{display:none!important}
   .card{box-shadow:none;border:0;color:#000}.wrap{max-width:none}
 }
 </style>
@@ -216,6 +217,16 @@ footer button:hover{background:#ffffff14}
   <p class="lede">A printable handout for your level, with three tasks and a writing prompt. Show the answers when you are ready to check.</p>
   <article class="card sheet" id="sheet"></article>
   <div class="row noprint"><button id="key">Show answers</button><button class="main" id="print">Print or save as PDF</button><button id="copy">Copy as text</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
+</section>
+
+<section id="corners">
+  <div class="head"><img src="assets/s-portal.webp" alt=""><h2>More corners</h2></div>
+  <p class="lede">Three other rooms in the academy, each with its own practice.</p>
+  <div class="grid">
+    <a class="card corner" href="daily-parchment.html"><img src="assets/s-lantern.webp" alt=""><h3>Daily Parchment</h3><p>University-level word origins, register and debate tasks for C1 and C2.</p></a>
+    <a class="card corner" href="fairytale-corner.html"><img src="assets/s-spirit.webp" alt=""><h3>Fairytale Corner</h3><p>Story prompts, tale swaps, a folklore glossary and riddles.</p></a>
+    <a class="card corner" href="speaking-corner.html"><img src="assets/s-cloak.webp" alt=""><h3>Speaking Corner</h3><p>A map for the speaking test: questions, cue cards, timers and tips.</p></a>
+  </div>
 </section>
 
 <footer>
