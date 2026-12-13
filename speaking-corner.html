@@ -9,6 +9,10 @@
 <meta name="description" content="A speaking practice map in the style of the IELTS speaking test: Part 1 questions, Part 2 cue cards with timers, Part 3 discussion, tips and a self-check.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
+@view-transition{navigation:auto}
+.pages{view-transition-name:pages}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold,#f0c866);color:#2b2113;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
 
 /* Layout: night-sky page, one unfolding parchment map, a module panel, hidden ink and secret passages. */

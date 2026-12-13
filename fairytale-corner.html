@@ -9,6 +9,10 @@
 <meta name="description" content="Fairy tale and folklore practice for English learners: a story prompt forge, a tale swap exercise, a grimoire glossary of creatures, riddles and a storyteller's toolkit.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
+@view-transition{navigation:auto}
+.pages{view-transition-name:pages}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold,#f0c866);color:#2b2113;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
 
 /* Layout: one illuminated manuscript page. Painted figures stand on the vellum; ruled gold borders frame each section. */
@@ -44,6 +48,11 @@ img{max-width:100%}
 :focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
 
 /* top bar */
+.night{background:radial-gradient(#fff8 1px,transparent 1.5px) 0 0/97px 89px,linear-gradient(#10142b 0,#10142b 32%,#352f5e 52%,#8f86ad 72%,#f6ecd000 100%);padding-bottom:88px}
+.pages .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:14px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font:700 .85rem/1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.pages a{text-decoration:none;color:#c9c3e6;padding:6px 0;border-bottom:2px solid transparent}
+.pages a:hover{color:#f0c866}
+.pages a[aria-current="page"]{color:#f0c866;border-bottom-color:#f0c866}
 .bar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:8px 2px 12px;border-bottom:2px solid var(--gold);font-family:var(--label);font-size:.85rem}
 .bar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .bar a{text-decoration:none;font-weight:700;color:var(--lapis)}
@@ -156,18 +165,21 @@ textarea{min-height:150px;resize:vertical;line-height:1.5}
 .charms img{height:96px;width:auto}
 footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff}body::before{display:none}.bar,.scene,.charms,button{display:none!important}}
+@media print{.night{display:none}body{background:#fff}body::before{display:none}.bar,.scene,.charms,button{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="night"><nav class="pages" aria-label="Pages"><div class="in">
+  <a href="index.html">English Corner</a>
+  <a href="daily-parchment.html">Daily Parchment</a>
+  <a href="fairytale-corner.html" aria-current="page">Fairytale Corner</a>
+  <a href="speaking-corner.html">Speaking Corner</a>
+</div></nav></div>
 <div class="wrap">
 
 <div class="bar">
-  <nav aria-label="Pages and sections">
-    <a href="index.html">← English Corner</a>
-    <a href="daily-parchment.html">Daily Parchment</a>
-    <a href="speaking-corner.html">Speaking Corner</a>
+  <nav aria-label="On this page">
     <a href="#forge">Prompt forge</a>
     <a href="#swap">Tale swap</a>
     <a href="#grimoire">Grimoire</a>
