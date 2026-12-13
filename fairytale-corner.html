@@ -278,6 +278,7 @@ footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic
 <script>
 // ===================== EDIT YOUR CONTENT HERE =====================
 const LEVELS={
+ A1:{min:40,max:60,focus:"simple present, and, but and because",checks:["I used the simple present or past simple correctly","I used and, but or because","I began with “Once upon a time”"]},
  A2:{min:60,max:80,focus:"past simple and simple linking words (then, after that, suddenly)",checks:["I used the past simple (went, saw, found)","I used then, after that or suddenly","I began with “Once upon a time”"]},
  B1:{min:100,max:130,focus:"past simple with past continuous (“while she was walking, she saw…”)",checks:["I used while or when with past continuous","I gave a reason with because or so","I wrote a line of dialogue"]},
  B2:{min:150,max:180,focus:"past perfect, the passive and reported speech",checks:["I used the past perfect (had found, had never seen)","I used a passive (was locked, was told)","I used reported speech (she said that…)"]},
@@ -308,7 +309,7 @@ const SWAPS={
  view:["the villain","a minor character","a news report","a series of letters","an object in the story","a formal complaint"]
 };
 const TYPES=["Creature","Character","Place","Object","Term"];
-const LORDER=["A2","B1","B2","C1","C2"];
+const LORDER=["A1","A2","B1","B2","C1","C2"];
 const GRIM=[
  ["dragon","Creature","A2","dragon","A huge winged reptile in legend, often breathing fire and guarding treasure.","In the Old English poem Beowulf, a dragon guards a hoard of gold.","The dragon slept on a mountain of gold.","slay a dragon, breathe fire, a dragon’s hoard"],
  ["kelpie","Creature","B2","kelpie","A water spirit from Scottish folklore that often looks like a black horse and drowns those who ride it.","Stories warn travellers not to trust a lone horse beside a river.","The farmer ignored the wet black horse, and the kelpie waited.","lure travellers, a water spirit, rivers and lochs"],
@@ -361,11 +362,11 @@ const store={get(k,d){try{const v=localStorage.getItem("fc-"+k);return v==null?d
 const say=(id,t)=>{$(id).textContent=t;clearTimeout(say[id]);say[id]=setTimeout(()=>{$(id).textContent=""},3000)};
 const copy=(text,id)=>{const fail=()=>say(id,"Select the text and press Ctrl+C.");navigator.clipboard?navigator.clipboard.writeText(text).then(()=>say(id,"Copied."),fail):fail()};
 
-let level=store.get("level","B1"),pads=[];
+let level="B1",pads=[];try{const v=JSON.parse(localStorage.getItem("ec-level"));if(LORDER.includes(v))level=v}catch(e){}
 const stats=store.get("stats",{known:[],riddles:[],rolls:0});
 
 /* ---------- level bar ---------- */
-function drawLevels(){$("levels").replaceChildren(...LORDER.map(l=>{const b=el("button",l);b.setAttribute("aria-pressed",l===level);b.onclick=()=>{level=l;store.set("level",l);drawLevels();pads.forEach(p=>p());forgeBrief();drawGrim()};return b}))}
+function drawLevels(){$("levels").replaceChildren(...LORDER.map(l=>{const b=el("button",l);b.setAttribute("aria-pressed",l===level);b.onclick=()=>{level=l;try{localStorage.setItem("ec-level",JSON.stringify(l))}catch(e){}drawLevels();pads.forEach(p=>p());forgeBrief();drawGrim()};return b}))}
 
 /* ---------- writing pad ---------- */
 function makePad(host){
@@ -408,7 +409,7 @@ PARTS.forEach(([k])=>sw[k]=pick(SWAPS[k]));
 let kind="All";
 function drawTypes(){$("types").replaceChildren(...["All",...TYPES].map(t=>{const b=el("button",t);b.setAttribute("aria-pressed",t===kind);b.onclick=()=>{kind=t;drawTypes();drawGrim()};return b}))}
 function drawGrim(){
-  const q=$("q").value.trim().toLowerCase(),cap=$("upto").checked?LORDER.indexOf(level):9;
+  const q=$("q").value.trim().toLowerCase(),cap=$("upto").checked?Math.max(1,LORDER.indexOf(level)):9;
   const rows=GRIM.filter(g=>(kind==="All"||g[1]===kind)&&LORDER.indexOf(g[2])<=cap&&(!q||(g[0]+" "+g[4]+" "+g[5]+" "+g[7]).toLowerCase().includes(q)));
   $("grim").replaceChildren(...(rows.length?rows.map(g=>{
     const known=stats.known.includes(g[0]),c=el("article",null,"entry"+(known?" known":"")),top=el("div",null,"top"),art=el("div",null,"art");

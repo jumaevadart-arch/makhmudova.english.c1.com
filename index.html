@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Corner</title>
-<meta name="description" content="English games, speaking activities and handouts for university students, A2 to C2, in a school of word magic.">
-<meta name="claude:search" content="An English teacher's classroom site with a wizard school theme. Pick a level from A2 to C2 and play a word scramble, an image memory game and a speaking picker, browse classroom activities, and open printable handouts with answer keys for university students. Also an ESL resource page.">
+<meta name="description" content="English games, speaking activities and handouts for university students, A1 to C2, in a school of word magic.">
+<meta name="claude:search" content="An English teacher's classroom site with a wizard school theme. Pick a level from A1 to C2 and play a word scramble, an image memory game and a speaking picker, browse classroom activities, and open printable handouts with answer keys for university students. Also an ESL resource page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&display=swap">
 <style>
@@ -233,7 +233,7 @@ footer button:hover{background:#ffffff14}
   <div class="head"><img src="assets/s-portal.webp" alt=""><h2>More corners</h2></div>
   <p class="lede">Three other rooms in the academy, each with its own practice.</p>
   <div class="grid">
-    <a class="card corner" href="daily-parchment.html"><img src="assets/s-lantern.webp" alt=""><h3>Daily Parchment</h3><p>University-level word origins, register and debate tasks for C1 and C2.</p></a>
+    <a class="card corner" href="daily-parchment.html"><img src="assets/s-lantern.webp" alt=""><h3>Daily Parchment</h3><p>A reading, word lab, register workshop and argument builder for every level, A1 to C2.</p></a>
     <a class="card corner" href="fairytale-corner.html"><img src="assets/s-spirit.webp" alt=""><h3>Fairytale Corner</h3><p>Story prompts, tale swaps, a folklore glossary and riddles.</p></a>
     <a class="card corner" href="speaking-corner.html"><img src="assets/s-cloak.webp" alt=""><h3>Speaking Corner</h3><p>A map for the speaking test: questions, cue cards, timers and tips.</p></a>
   </div>
@@ -253,11 +253,12 @@ footer button:hover{background:#ffffff14}
 
 <script>
 // ===================== EDIT YOUR CONTENT HERE =====================
-const LORDER=["A2","B1","B2","C1","C2"];
+const LORDER=["A1","A2","B1","B2","C1","C2"];
 
 // Spell scramble: one round of tasks per level.
 // kind "word": [answer, hint] or [answer, hint, sentence with ____]. kind "order": "piece/piece/piece" in the correct order.
 const SPELL={
+ A1:{title:"First words",task:"Unscramble the letters to make a word from the classroom.",kind:"word",items:[["teacher","A person who helps you learn"],["student","A person who studies at school or university"],["school","A place where children learn"],["friend","A person you like and know well"],["pencil","You write with it"],["window","You can look through it"],["water","You drink it"],["class","A group of students who learn together"],["table","You put books on it"],["morning","The first part of the day"]]},
  A2:{title:"Campus words",task:"Unscramble the letters to make a word about university life.",kind:"word",items:[["lecture","A talk given to a large group of students"],["library","A place where you can borrow books"],["deadline","The last day you can hand in work"],["schedule","A plan that shows the times of your classes"],["semester","Half of a university year"],["campus","The land and buildings of a university"],["dormitory","A building where students sleep"],["scholarship","Money that helps you pay for your studies"],["subject","Maths or history, for example"],["tutor","A teacher who helps a small group or one student"]]},
  B1:{title:"Build the sentence",task:"Tap the pieces in the right order to build a correct sentence.",kind:"order",items:["I have/been studying/English/for/three years","Our lecturer/gave us/a lot of/homework","Could you/explain/the assignment/again/please","She hasn’t/handed in/her essay/yet","If I/pass the exam/I will/apply for/a scholarship","We were/working/on the project/when/the power went out","The library/closes/at ten/on weekdays","He asked/me/whether/I had/finished the report"]},
  B2:{title:"Academic gaps",task:"Unscramble the letters, then check that the word fits the sentence.",kind:"word",items:[["consensus","A general agreement (noun)","The committee finally reached a ____ after hours of debate."],["cite","To mention a source in your writing (verb)","Please ____ all of your sources in the bibliography."],["impact","A strong effect (noun)","The new policy had a significant ____ on student numbers."],["establish","To prove or set up (verb)","The study failed to ____ any link between sleep and grades."],["comply","To follow a rule (verb)","Students must ____ with the code of conduct."],["consistent","Not changing, or agreeing with other results (adjective)","The findings were ____ with earlier research."],["compelling","Convincing (adjective)","She gave a ____ presentation that persuaded the whole panel."],["undermine","To weaken slowly (verb)","Constant changes to the rules can ____ trust in the system."]]},
@@ -267,6 +268,7 @@ const SPELL={
 
 // Crystal ball: speaking questions and speaking time (seconds) per level
 const SPEAK={
+ A1:{sec:30,q:["What is your name, and where are you from?","What do you do every morning?","What is your favourite food?","Who is your best friend?","What do you like to do at the weekend?","Describe your room."]},
  A2:{sec:45,q:["Describe your daily routine at university.","What is your favourite subject, and why?","Talk about a teacher you like.","Where do you usually study, and why?","What did you do last weekend?","Describe the building where you have most of your classes."]},
  B1:{sec:60,q:["What are the advantages of studying abroad?","Describe a time when you worked in a group.","How has technology changed the way you study?","What job would you like in ten years, and why?","Should universities give homework? Explain.","Talk about a place you would recommend to a visitor to your city."]},
  B2:{sec:90,q:["To what extent should students pay for their own education?","Describe a decision that changed the direction of your studies.","Is online learning as effective as lectures? Give reasons.","How can universities support students under pressure?","Argue for or against a four-day teaching week.","What makes a source reliable?"]},
@@ -298,10 +300,15 @@ const PIC=[
  ["skull","omen","A sign that something good or bad will happen."],
  ["window","arched window","A tall window with a pointed top, common in medieval buildings."]
 ];
-const PAIRS_BY_LEVEL={A2:6,B1:8,B2:10,C1:12,C2:14};
+const PAIRS_BY_LEVEL={A1:4,A2:6,B1:8,B2:10,C1:12,C2:14};
 
 // Scrolls: one handout per level. Each task: [name, instruction, [[question, answer], ...]]
 const SCROLLS={
+ A1:{title:"Hello and my day",intro:"Verb to be, have got, simple present and basic questions.",tasks:[
+  ["Task 1. Am, is or are","Write am, is or are.",[["I ______ a student.","am"],["She ______ from Uzbekistan.","is"],["We ______ in the classroom.","are"],["They ______ my friends.","are"],["He ______ tired today.","is"]]],
+  ["Task 2. Have got or has got","Write have got or has got.",[["I ______ a new phone.","have got"],["She ______ two brothers.","has got"],["We ______ a big classroom.","have got"],["He ______ a blue bag.","has got"]]],
+  ["Task 3. Make a question","Put the words in the right order.",[["name / your / is / what / ?","What is your name?"],["you / do / live / where / ?","Where do you live?"],["old / how / you / are / ?","How old are you?"]]]
+ ],write:"Write five sentences about yourself: your name, your age, your city, your favourite food and your hobby."},
  A2:{title:"Student life",intro:"Present tenses, prepositions and time expressions.",tasks:[
   ["Task 1. Present simple or present continuous","Write the correct form of the verb.",[["Our lectures ______ (start) at nine every day.","start"],["Look! The students ______ (queue) outside the library.","are queuing"],["She usually ______ (study) in the café.","studies"],["Today she ______ (work) at home.","is working"],["I ______ (not / have) a lesson on Fridays.","don’t have"]]],
   ["Task 2. In, on or at","Complete each sentence with in, on or at.",[["The exam is ______ 10 a.m.","at"],["I live ______ a student dormitory.","in"],["Our seminar is ______ Wednesday.","on"],["She was born ______ 2005.","in"],["Meet me ______ the library entrance.","at"]]],
@@ -431,7 +438,7 @@ function pmStart(){
     const inn=el("span",null,"in"),back=el("span",null,"b"),f=el("span",null,"f"),im=document.createElement("img");im.src="assets/fc-"+p[0]+".webp";im.alt="";im.loading="lazy";
     f.append(im,el("span",p[1]));inn.append(back,f);c.append(inn);c.onclick=()=>pmFlip(c,i);return c}));
 }
-function pmCols(){const map={12:6,16:8,20:10,24:8,28:7};$("board").style.setProperty("--cols",matchMedia("(min-width:800px)").matches?(map[pm.cards.length]||6):4)}
+function pmCols(){const map={8:4,12:6,16:8,20:10,24:8,28:7};$("board").style.setProperty("--cols",matchMedia("(min-width:800px)").matches?(map[pm.cards.length]||6):4)}
 addEventListener("resize",()=>{if(pm.cards.length)pmCols()});
 function pmFlip(c,i){if(pm.lock||c.dataset.up==="1")return;c.dataset.up="1";c.setAttribute("aria-label",pm.cards[i][1]+", face up");pm.open.push([c,i]);if(pm.open.length<2)return;
   pm.moves++;$("pmStat").textContent="Moves: "+pm.moves;const [a,b]=pm.open;
