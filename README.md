@@ -7,7 +7,7 @@ A small website for university English classes, with games, speaking activities 
 - **English Corner** (`index.html`): pick your level at the top and the games, quests and scrolls follow it.
 - **Daily Parchment** (`daily-parchment.html`): a C1 to C2 seminar page with etymology, register and debate tasks.
 - **Fairytale Corner** (`fairytale-corner.html`): a story prompt forge, a tale swap exercise, a folklore glossary, riddles and a storyteller's toolkit.
-- **Campus Map** (`campus-map.html`): the course syllabus drawn as a campus. Buildings are modules that unlock in order, dotted footsteps link them, a hidden-ink close reading shows margin notes on tap, and three secret passages hide extras. A plain-view button removes the textures and motion.
+- **Speaking Corner** (`speaking-corner.html`): a speaking-test practice map. Seven stops (warm-up, three Part 1 topics, a cue card tower with preparation and speaking timers, Part 3 discussion and a final self-check), a hidden-ink sample answer and three secret passages with phrases and tips. Content is in the `STOPS`, `CARDS`, `P3`, `CHECK`, `SECRETS` and `INK` arrays.
 
 ## What is on the home page
 
