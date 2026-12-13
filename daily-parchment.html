@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Daily Parchment | Academic & Literary Portal (C1–C2)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS, built from this page and hosted with it: see README -->
+    <link rel="stylesheet" href="assets/tailwind.css">
     <!-- Google Fonts: Cinzel for magical headings, Lora for parchment body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +28,7 @@
             --star-opacity: 0;
             
             /* Default Neutral Enchanted Gold Theme */
-            --house-primary: #9E7B2F;
+            --house-primary: #7F6120;
             --house-secondary: #D3A625;
             --house-accent-text: #FFFFFF;
             --house-glow: rgba(211, 166, 37, 0.35);
@@ -36,6 +37,8 @@
 
         /* Nox (Starry Night Dark Mode) */
         html[data-mode="nox"] {
+            --house-primary: #D3A625;
+            --house-accent-text: #1D1815;
             --bg-primary: #0B1021;
             --bg-secondary: #121A33;
             --bg-card: #16203E;
@@ -55,7 +58,7 @@
             --wax-color: #740001;
         }
         html[data-mode="nox"][data-house="gryffindor"] {
-            --house-primary: #AE0001;
+            --house-primary: #E4676B;
             --house-secondary: #EEBA30;
         }
 
@@ -66,7 +69,7 @@
             --wax-color: #1A472A;
         }
         html[data-mode="nox"][data-house="slytherin"] {
-            --house-primary: #2A623D;
+            --house-primary: #5FBF8A;
             --house-secondary: #AAAAAA;
         }
 
@@ -77,12 +80,12 @@
             --wax-color: #0E1A40;
         }
         html[data-mode="nox"][data-house="ravenclaw"] {
-            --house-primary: #222F5B;
+            --house-primary: #8CA3EC;
             --house-secondary: #C89B54;
         }
 
         html[data-house="hufflepuff"] {
-            --house-primary: #B58900;
+            --house-primary: #8F6B00;
             --house-secondary: #372E29;
             --house-glow: rgba(236, 185, 57, 0.45);
             --wax-color: #8F6B00;
@@ -392,7 +395,7 @@
                         Cast Revelio
                     </button>
                 </form>
-                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs opacity-75">
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span>Lexicon queries: <em>"hegemony"</em>, <em>"veritaserum"</em>, <em>"equivocate"</em></span>
                     <button type="button" id="fillSecretOathBtn" class="underline hover:opacity-100 font-semibold" style="color: var(--house-primary);">
                         ✨ Whisper Secret Oath (Unlock British Idiom Corpus)

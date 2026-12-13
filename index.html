@@ -99,16 +99,19 @@ input[type=text]{width:100%;font-size:1.1rem}
 
 /* potion match */
 .board{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,92px));justify-content:center;gap:10px;margin-top:12px}
-.pc{position:relative;aspect-ratio:3/4;padding:0;border:0;background:none;perspective:700px;min-height:0;border-radius:10px}
+.pc{position:relative;aspect-ratio:2/3;padding:0;border:0;background:none;perspective:700px;min-height:0;border-radius:10px}
 .pc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .pc[data-up="1"] .in{transform:rotateY(180deg)}
 .pc .f,.pc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.pc .b{background:radial-gradient(circle at 50% 50%,#f0c86655 0 3px,transparent 4px) 0 0/16px 16px,linear-gradient(160deg,#37306b,#1c1a45);border-color:var(--gold)}
+.pc .b{background:url(assets/s-cardback.webp) center/100% 100% no-repeat;border:0;border-radius:0;overflow:visible}
 .pc .f{transform:rotateY(180deg);background:#fffaf0;padding:4px;gap:2px}
 .pc .f img{width:100%;height:78%;object-fit:contain}
 .pc .f span{font-size:.72rem;line-height:1.1;font-weight:700;color:var(--blue);text-align:center}
 .pc[data-done="1"] .f{border-color:var(--green);background:#ecf3dc}
-.pc:hover .b{filter:brightness(1.15)}
+.pc:hover .b{filter:brightness(.95) saturate(1.3)}
+.win{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fffaf0;border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}.win[hidden]{display:none}.win img{height:110px;width:auto;animation:sunspin 60s linear infinite}.win h4{font:900 1.4rem/1.2 "Cinzel",Georgia,serif;color:var(--blue);margin:0}.win p{margin:4px 0 0}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.win img{animation:none}}
 @media(prefers-reduced-motion:reduce){.pc .in{transition:none}html{scroll-behavior:auto}}
 .found{min-height:3em}
 
@@ -205,6 +208,7 @@ footer button:hover{background:#ffffff14}
       <p class="muted">Turn two cards at a time and find the matching pictures. Each pair you find tells you what the creature or object is called.</p>
       <div class="board" id="board" aria-label="Memory cards"></div>
       <p class="msg found" id="pmMsg" aria-live="polite"></p>
+      <div class="win" id="pmWin" role="status" hidden><img src="assets/s-sun.webp" alt=""><div><h4>Congratulations!</h4><p id="pmWinText"></p></div></div>
       <div class="row"><button class="main" id="pmNew">New game</button><span class="muted" id="pmStat"></span></div>
     </div>
 
@@ -420,7 +424,7 @@ let pm={cards:[],open:[],found:0,moves:0,n:0,lock:false,game:0};
 function pmStart(){
   const n=PAIRS_BY_LEVEL[level],picks=shuffle(PIC).slice(0,n);
   pm={cards:shuffle(picks.flatMap(p=>[p,p])),open:[],found:0,moves:0,n,lock:false,game:pm.game+1};
-  $("pmMeta").textContent=level+" · "+n+" pairs";say("pmMsg","");pmCols();
+  $("pmMeta").textContent=level+" · "+n+" pairs";say("pmMsg","");$("pmWin").hidden=true;pmCols();
   const best=store.get("best-"+level,null);$("pmStat").textContent="Moves: 0"+(best?" · Best: "+best:"");
   $("board").replaceChildren(...pm.cards.map((p,i)=>{
     const c=document.createElement("button");c.className="pc";c.setAttribute("aria-label","Card "+(i+1)+", face down");
@@ -434,7 +438,7 @@ function pmFlip(c,i){if(pm.lock||c.dataset.up==="1")return;c.dataset.up="1";c.se
   if(pm.cards[a[1]]===pm.cards[b[1]]){const p=pm.cards[a[1]];[a[0],b[0]].forEach(x=>{x.dataset.done="1";x.disabled=true});pm.open=[];pm.found++;
     say("pmMsg","Pair found: "+p[1]+". "+p[2]);
     if(pm.found===pm.n){const k="best-"+level,best=store.get(k,null);let extra="";if(!best||pm.moves<best){store.set(k,pm.moves);extra=" New best."}
-      say("pmMsg","All "+pm.n+" pairs found in "+pm.moves+" moves."+extra+" Press New game and the pictures change places.");$("pmStat").textContent="Moves: "+pm.moves+" · Best: "+store.get(k,pm.moves)}}
+      say("pmMsg","");$("pmWinText").textContent="You found all "+pm.n+" pairs in "+pm.moves+" moves."+extra+" Press New game and the pictures change places.";$("pmWin").hidden=false;$("pmStat").textContent="Moves: "+pm.moves+" · Best: "+store.get(k,pm.moves)}}
   else{pm.lock=true;const g=pm.game;setTimeout(()=>{if(g!==pm.game)return;[a,b].forEach(x=>{delete x[0].dataset.up;x[0].setAttribute("aria-label","Card, face down")});pm.open=[];pm.lock=false},900)}}
 $("pmNew").onclick=pmStart;
 
