@@ -44,3 +44,9 @@ Choose your level, press **Print or save as PDF** and print or choose "Save as P
 ## How to publish for free
 
 On GitHub, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save. The site appears at `https://USERNAME.github.io/REPOSITORY/` after a few minutes.
+
+## Security and accessibility
+
+- Pages are static and make no network requests of their own. Typed text is shown with `textContent` (or escaped) and nothing is sent anywhere.
+- Home, Fairytale Corner and Speaking Corner set a Content Security Policy in a meta tag, a no-referrer policy and no object or form targets. Daily Parchment loads the Tailwind CDN script, which a strict policy would block, so it has only the referrer policy. For a stricter setup, replace that CDN with a built, self-hosted stylesheet.
+- Pages have a skip link, a `main` landmark, labelled controls, visible focus rings, keyboard-operable map stops and respect the reduced-motion setting. Checked with axe-core (WCAG 2.1 AA) with no violations on the home and Speaking Corner pages.

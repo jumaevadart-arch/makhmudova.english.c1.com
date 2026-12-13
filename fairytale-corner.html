@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fairytale Corner</title>
 <meta name="description" content="Fairy tale and folklore practice for English learners: a story prompt forge, a tale swap exercise, a grimoire glossary of creatures, riddles and a storyteller's toolkit.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold,#f0c866);color:#2b2113;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
+
 /* Layout: one illuminated manuscript page. Painted figures stand on the vellum; ruled gold borders frame each section. */
 :root{
   --vellum:#f1e4c1; --vellum-deep:#e4d09b; --page:#f8eed3;
@@ -156,6 +160,7 @@ footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
 <div class="bar">
@@ -169,7 +174,7 @@ footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic
     <a href="#riddles">Riddles</a>
     <a href="#toolkit">Toolkit</a>
   </nav>
-  <div class="lvl" role="group" aria-label="Your level"><span class="label">Level</span><span id="levels" class="row"></span></div>
+  <div class="lvl" role="region" aria-label="Your level"><span class="label">Level</span><span id="levels" class="row"></span></div>
 </div>
 
 <header class="hero">
@@ -182,6 +187,7 @@ footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic
     <img class="wizard" src="assets/fc-wizard.webp" alt="">
   </div>
 </header>
+<main id="main">
 
 <section id="forge">
   <h2>The Prompt Forge</h2>
@@ -265,6 +271,7 @@ footer{text-align:center;margin-top:14px;color:var(--ink-soft);font-style:italic
 <div class="charms" aria-hidden="true">
   <img src="assets/fc-sword.webp" alt=""><img src="assets/fc-potion.webp" alt=""><img src="assets/fc-hoard.webp" alt=""><img src="assets/fc-runestone.webp" alt=""><img src="assets/fc-cage.webp" alt="">
 </div>
+</main>
 <footer>Once upon a time, a class came to the corner and left with a story.</footer>
 </div>
 

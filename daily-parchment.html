@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="referrer" content="no-referrer">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Daily Parchment | Academic & Literary Portal (C1–C2)</title>
@@ -217,12 +218,13 @@
     </style>
 </head>
 <body class="parchment-texture min-h-screen flex flex-col relative selection:bg-amber-700 selection:text-white">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-white focus:text-black focus:rounded">Skip to content</a>
 
     <!-- Starfield Background (Visible in Nox Mode) -->
     <div id="starfield" class="stars-layer fixed inset-0 z-0 overflow-hidden"></div>
 
     <!-- Top Hogwarts House Banner Strip -->
-    <div id="houseBanner" class="relative z-20 text-center py-1.5 px-4 text-xs sm:text-sm font-magical tracking-widest uppercase transition-colors duration-500" style="background-color: var(--house-primary); color: var(--house-accent-text);">
+    <div id="houseBanner" role="region" aria-label="Site notice" class="relative z-20 text-center py-1.5 px-4 text-xs sm:text-sm font-magical tracking-widest uppercase transition-colors duration-500" style="background-color: var(--house-primary); color: var(--house-accent-text);">
         <a href="index.html" class="underline font-bold mr-3">← English Corner</a>
         <a href="speaking-corner.html" class="underline font-bold mr-3">Speaking Corner</a>
         <span id="houseBannerText">Welcome to Hogwarts • Select Your House Crest Below</span>
@@ -327,7 +329,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow relative z-10">
+    <main id="main" class="flex-grow relative z-10">
 
         <!-- 1. HERO SECTION: The Great Hall -->
         <section id="great-hall" class="relative overflow-hidden py-16 sm:py-24 px-4 border-b" style="border-color: var(--border-subtle);">
@@ -1018,6 +1020,7 @@
             };
 
             function checkSearchQuery(rawQuery) {
+                const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
                 const cleaned = rawQuery.trim().toLowerCase().replace(/[.,!?]/g, '');
                 if (!cleaned) return;
 
@@ -1039,7 +1042,7 @@
                 if (foundEntry) {
                     searchFeedback.innerHTML = foundEntry;
                 } else {
-                    searchFeedback.innerHTML = `📜 No entry matched <em>"${rawQuery}"</em> in the open stacks. Try querying <em>"hegemony"</em>, <em>"equivocate"</em>, or whispering the Marauder's oath!`;
+                    searchFeedback.innerHTML = `📜 No entry matched <em>"${esc(rawQuery)}"</em> in the open stacks. Try querying <em>"hegemony"</em>, <em>"equivocate"</em>, or whispering the Marauder's oath!`;
                 }
             }
 

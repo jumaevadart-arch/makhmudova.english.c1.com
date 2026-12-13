@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Corner</title>
 <meta name="description" content="English games, speaking activities and handouts for university students, A2 to C2, in a school of word magic.">
@@ -9,6 +11,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&display=swap">
 <style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold,#f0c866);color:#2b2113;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
+
 /* Layout: wizard academy at night. One sticky level bar, a compact hero, then games, quests and scrolls on parchment cards. */
 :root{--bg:#10142b;--card:#f6ecd2;--card-2:#efe0b8;--ink:#2b2113;--muted:#66543a;--line:#c3a86a;--blue:#37306b;--red:#8c2f1b;--green:#1f6340;--on:#fff6dc;--gold:#f0c866;--sky:#efe9ff;--sky-soft:#c9c3e6;color-scheme:dark}
 *{box-sizing:border-box}
@@ -147,6 +151,7 @@ footer button:hover{background:#ffffff14}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav class="pages" aria-label="Pages"><div class="in">
   <a href="index.html" aria-current="page">English Corner</a>
   <a href="daily-parchment.html">Daily Parchment</a>
@@ -154,7 +159,7 @@ footer button:hover{background:#ffffff14}
   <a href="speaking-corner.html">Speaking Corner</a>
 </div></nav>
 
-<div class="levelbar"><div class="in">
+<div class="levelbar" role="region" aria-label="Choose your level"><div class="in">
   <span class="lab" id="lvlab">Your level</span>
   <div class="seg" id="levels" role="group" aria-labelledby="lvlab"></div>
   <span class="note">Games, quests and scrolls follow your level.</span>
@@ -171,6 +176,7 @@ footer button:hover{background:#ffffff14}
   </div>
   <img class="castle" src="assets/castle.webp" alt="A floating castle held by golden chains">
 </header>
+<main id="main">
 
 <section id="games">
   <div class="head"><img src="assets/stars.webp" alt=""><h2>Games</h2></div>
@@ -229,6 +235,7 @@ footer button:hover{background:#ffffff14}
   </div>
 </section>
 
+</main>
 <footer>
   <span>English Corner. Lessons with a little magic.</span>
   <span><button id="own" title="Play a music file from this computer. It is not uploaded.">Play my own music</button></span>

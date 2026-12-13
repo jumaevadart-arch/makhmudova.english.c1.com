@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Speaking Corner · English Corner</title>
 <meta name="description" content="A speaking practice map in the style of the IELTS speaking test: Part 1 questions, Part 2 cue cards with timers, Part 3 discussion, tips and a self-check.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold,#f0c866);color:#2b2113;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
+
 /* Layout: night-sky page, one unfolding parchment map, a module panel, hidden ink and secret passages. */
 :root{--bg:#10142b;--card:#f6ecd2;--card-2:#efe0b8;--ink:#2b2113;--muted:#66543a;--line:#c3a86a;--blue:#37306b;--red:#8c2f1b;--green:#1f6340;--on:#fff6dc;--gold:#f0c866;--sky:#efe9ff;--sky-soft:#c9c3e6;color-scheme:dark}
 *{box-sizing:border-box}
@@ -104,7 +108,10 @@ input[type=text]{width:100%;font-size:1.1rem}
 .found{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}
 .found .card h3{font-size:1.05rem}
 .found ul{padding-left:1.1rem;margin:6px 0}
-.sealed{border-style:dashed;background:#f6ecd2aa;color:var(--muted);display:flex;align-items:center;justify-content:center;min-height:120px;text-align:center}
+.sealed{border-style:dashed;background:var(--card-2);color:var(--muted);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:140px;text-align:center}.sealed img{height:64px;width:auto}
+.hd{display:flex;align-items:center;gap:12px}.hd img{height:48px;width:auto;flex:none}.hd h3{margin:0}
+.topr{display:flex;align-items:center;gap:16px}.topr img{height:96px;width:auto}
+@media(max-width:600px){.topr img{height:64px}}
 .counter{color:var(--sky-soft)}
 
 footer{margin-top:56px;border-top:2px solid #f0c86655;padding-top:16px;color:var(--sky-soft)}
@@ -141,6 +148,7 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav class="pages" aria-label="Pages"><div class="in">
   <a href="index.html">English Corner</a>
   <a href="daily-parchment.html">Daily Parchment</a>
@@ -154,8 +162,9 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
     <h1>Speaking Corner</h1>
     <p>A map for practising the three-part IELTS-style speaking test. Walk the footsteps from warm-up to the final check, draw cue cards, run the timers and pick up tips on the way.</p>
   </div>
-  <button class="toggle" id="plain" aria-pressed="false">Plain view</button>
+  <div class="topr"><img src="assets/castle.webp" alt=""><button class="toggle" id="plain" aria-pressed="false">Plain view</button></div>
 </header>
+<main id="main">
 
 <div class="card gate" id="gate">
   <h2>The map is folded shut</h2>
@@ -177,6 +186,7 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
           <text x="450" y="34" text-anchor="middle" font-size="20" letter-spacing="3">THE SPEAKING QUARTER</text>
           <path d="M20 505 q120 -30 240 0" fill="none" stroke="#4a8fa8" stroke-width="10" stroke-linecap="round" opacity=".5"/>
           <path class="trail" d="M120 430 C 190 360, 220 330, 250 300 S 330 200, 360 170 S 470 120, 520 190 S 590 330, 640 340 S 760 300, 780 220 S 760 130, 730 100"/>
+          <image href="assets/s-dragon.webp" x="700" y="395" width="140" height="130" preserveAspectRatio="xMidYMid meet" opacity=".92"/>
           <g id="bs"></g>
           <g id="gl"></g>
         </svg>
@@ -188,22 +198,23 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
 </section>
 
 <section aria-labelledby="inkH">
-  <h2 id="inkH">Hidden ink: what a strong answer does</h2>
+  <div class="hd"><img src="assets/s-openbook.webp" alt=""><h2 id="inkH">Hidden ink: what a strong answer does</h2></div>
   <p class="lede">Here is a sample Part 2 answer to the cue card “Describe a place you enjoy spending time in.” Tap the marked phrases to see which skill each one shows.</p>
   <div class="inkgrid">
     <div class="card"><div class="ink" id="ink"></div><div class="row"><button id="inkAll">Reveal all notes</button><button id="inkNone">Hide notes</button></div></div>
-    <div class="card"><h3>In the margin</h3><div class="note" id="note" aria-live="polite"><span class="muted">Tap a marked phrase.</span></div><p class="muted" id="inkCount"></p></div>
+    <div class="card"><div class="hd"><img src="assets/s-wand.webp" alt=""><h3>In the margin</h3></div><div class="note" id="note" aria-live="polite"><span class="muted">Tap a marked phrase.</span></div><p class="muted" id="inkCount"></p></div>
   </div>
 </section>
 
 <section aria-labelledby="secH">
-  <h2 id="secH">Secret passages</h2>
+  <div class="hd"><img src="assets/s-bluebook.webp" alt=""><h2 id="secH">Secret passages</h2></div>
   <p class="lede">Three glints are hidden on the map. Find them for useful phrases, a story structure and a list of common slips. <span class="counter" id="secCount"></span></p>
   <div class="found" id="found"></div>
 </section>
 
-<footer>Part of English Corner. This is original classroom practice material in the style of the speaking test. It is not official exam content and is not connected with the organisations that run the exam.</footer>
 </div>
+</main>
+<footer>Part of English Corner. This is original classroom practice material in the style of the speaking test. It is not official exam content and is not connected with the organisations that run the exam.</footer>
 </div>
 
 <script>
@@ -383,7 +394,7 @@ function discover(id){if(!found.includes(id)){found.push(id);store.set("found",f
 function drawFound(){
   $("secCount").textContent="Found "+found.length+" of "+SECRETS.length+".";
   $("found").replaceChildren(...SECRETS.map(s=>{
-    if(!found.includes(s.id))return el("div","Still hidden. Look for the glints on the map.","card sealed");
+    if(!found.includes(s.id)){const c=el("div",null,"card sealed");const im=document.createElement("img");im.src="assets/s-"+(SECRETS.indexOf(s)%2?"potion-gold":"potion-red")+".webp";im.alt="";c.append(im,el("span","Still hidden. Look for the glints on the map."));return c}
     const c=el("div",null,"card");c.append(el("h3",s.title),el("p","Found near "+s.label+".","muted"),list(s.items));return c}))}
 
 /* hidden ink */
