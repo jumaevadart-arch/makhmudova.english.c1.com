@@ -96,6 +96,23 @@ input[type=text]{width:100%;font-size:1.1rem}
 .panel .lockmsg{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:1.1rem}
 .prog{height:10px;border-radius:6px;background:#0002;overflow:hidden;margin:10px 0 2px}
 .prog>i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.dragon{cursor:pointer}
+.dragon .fr{fill:none;stroke:transparent}
+.dragon:focus-visible{outline:none}
+.dragon:focus-visible .fr{stroke:var(--red);stroke-width:3;stroke-dasharray:6 4}
+.dall,.dw,.roar{transform-box:fill-box}
+.dall{transform-origin:50% 85%}
+.dwl{transform-origin:43% 28%}.dwr{transform-origin:57% 28%}
+.roar{opacity:0;transform-origin:center}
+.dragon.go .dall{animation:dbody 1.6s ease-in-out}
+.dragon.go .dwl{animation:dwingl 1.6s ease-in-out}
+.dragon.go .dwr{animation:dwingr 1.6s ease-in-out}
+.dragon.go .roar{animation:droar 1.6s ease-out}
+@keyframes dbody{0%{transform:none}15%{transform:translateY(3px) scale(.96)}32%{transform:translateY(-8px) scale(1.16)}42%{transform:translate(-2px,-8px) scale(1.16)}52%{transform:translate(2px,-8px) scale(1.16)}62%{transform:translate(-2px,-8px) scale(1.16)}72%{transform:translate(2px,-8px) scale(1.15)}100%{transform:none}}
+@keyframes dwingl{0%{transform:rotate(0)}15%{transform:rotate(24deg)}32%{transform:rotate(-18deg)}50%{transform:rotate(5deg)}66%{transform:rotate(-18deg)}85%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+@keyframes dwingr{0%{transform:rotate(0)}15%{transform:rotate(-24deg)}32%{transform:rotate(18deg)}50%{transform:rotate(-5deg)}66%{transform:rotate(18deg)}85%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes droar{0%,18%{opacity:0;transform:scale(.4)}32%{opacity:1;transform:scale(1.12)}45%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.dragon.go .dall,.dragon.go .dwl,.dragon.go .dwr{animation:none}.dragon.go .roar{animation:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.trail,.glint{animation:none}.map.open{animation:none}.prog>i{transition:none}html{scroll-behavior:auto}}
 
 /* hidden ink */
@@ -139,6 +156,7 @@ body.plain .muted,body.plain .legend{color:#444}
 .cue{background:#fffaf0;border:2px dashed var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
 .cue h4{font:700 1.05rem/1.3 "Cinzel",Georgia,serif;color:var(--blue);margin:0 0 6px}
 .cue ul{margin:4px 0 6px;padding-left:1.2rem}
+.sr{position:absolute;left:-9999px}
 .timer{font:900 2.4rem/1 "Cinzel",Georgia,serif;color:var(--blue);font-variant-numeric:tabular-nums}
 .timer.go{color:var(--red)}
 .stepl{font:700 .8rem/1 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
@@ -190,12 +208,21 @@ body.plain textarea,body.plain .cue{background:#fff}body.plain .cue{border-color
           <text x="450" y="34" text-anchor="middle" font-size="20" letter-spacing="3">THE SPEAKING QUARTER</text>
           <path d="M20 505 q120 -30 240 0" fill="none" stroke="#4a8fa8" stroke-width="10" stroke-linecap="round" opacity=".5"/>
           <path class="trail" d="M120 430 C 190 360, 220 330, 250 300 S 330 200, 360 170 S 470 120, 520 190 S 590 330, 640 340 S 760 300, 780 220 S 760 130, 730 100"/>
-          <image href="assets/s-dragon.webp" x="700" y="395" width="140" height="130" preserveAspectRatio="xMidYMid meet" opacity=".92"/>
+          <g id="dragon" class="dragon" tabindex="0" role="button" aria-label="Dragon. Tap to make it roar and spread its wings.">
+            <g class="dall">
+              <image class="dw dwl" href="assets/s-dragon-wl.webp" x="700" y="388" width="150" height="142"/>
+              <image class="dw dwr" href="assets/s-dragon-wr.webp" x="700" y="388" width="150" height="142"/>
+              <image href="assets/s-dragon-body.webp" x="700" y="388" width="150" height="142"/>
+            </g>
+            <rect class="fr" x="696" y="384" width="158" height="150" rx="10"/>
+            <g class="roar" aria-hidden="true"><g transform="translate(0,-6)"><polygon points="859,368 837,375 851,390 827,388 830,406 810,395 800,412 790,395 770,406 773,388 749,390 763,375 741,368 763,361 749,346 773,348 770,330 790,341 800,324 810,341 830,330 827,348 851,346 837,361" fill="#fff6dc" stroke="#2b2113" stroke-width="2.5" stroke-linejoin="round"/><text x="800" y="375" text-anchor="middle" font-size="20" style="fill:#8c2f1b">ROAR!</text></g></g>
+          </g>
           <g id="bs"></g>
           <g id="gl"></g>
         </svg>
       </div>
-      <div class="legend" aria-hidden="true"><span><i style="background:#2b213366;border-radius:50%"></i>To practise</span><span><i style="background:#c58a12;border-radius:50%"></i>Selected</span><span><i style="background:#1f6340;border-radius:50%"></i>Practised</span><span><i style="background:#c58a12;border-radius:2px;transform:rotate(45deg)"></i>Something glints</span></div>
+      <p class="sr" id="dragonSay" aria-live="polite"></p>
+      <div class="legend" aria-hidden="true"><span><i style="background:#2b213366;border-radius:50%"></i>To practise</span><span><i style="background:#c58a12;border-radius:50%"></i>Selected</span><span><i style="background:#1f6340;border-radius:50%"></i>Practised</span><span><i style="background:#c58a12;border-radius:2px;transform:rotate(45deg)"></i>Something glints</span><span>Tap the dragon</span></div>
     </div>
     <aside class="card panel" id="panel" aria-live="polite"></aside>
   </div>
@@ -415,6 +442,23 @@ function renderNotes(){const open=keys.filter(k=>k.b.getAttribute("aria-pressed"
 $("inkAll").onclick=()=>{keys.forEach(k=>k.b.setAttribute("aria-pressed","true"));renderNotes()};
 $("inkNone").onclick=()=>{keys.forEach(k=>k.b.setAttribute("aria-pressed","false"));renderNotes()};
 renderNotes();drawFound();
+
+/* dragon: roar and spread wings */
+let aud=null,roarTimer=null;
+function roarSound(){try{
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;aud=aud||new A();if(aud.state==="suspended")aud.resume();
+  const t=aud.currentTime,out=aud.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.32,t+.12);out.gain.setValueAtTime(.32,t+.5);out.gain.exponentialRampToValueAtTime(.001,t+1.3);out.connect(aud.destination);
+  const o=aud.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+1.2);
+  const lfo=aud.createOscillator(),lg=aud.createGain();lfo.frequency.value=22;lg.gain.value=14;lfo.connect(lg).connect(o.frequency);
+  const lp=aud.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+1.2);o.connect(lp).connect(out);
+  const n=aud.createBuffer(1,aud.sampleRate*1.3,aud.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const ns=aud.createBufferSource();ns.buffer=n;const bp=aud.createBiquadFilter();bp.type="bandpass";bp.frequency.setValueAtTime(700,t);bp.frequency.exponentialRampToValueAtTime(180,t+1.2);bp.Q.value=.8;const ng=aud.createGain();ng.gain.value=.5;ns.connect(bp).connect(ng).connect(out);
+  o.start(t);lfo.start(t);ns.start(t);o.stop(t+1.35);lfo.stop(t+1.35);ns.stop(t+1.35)}catch(e){}}
+function dragonRoar(){const d=$("dragon");if(d.classList.contains("go"))return;
+  d.classList.add("go");roarSound();$("dragonSay").textContent="The dragon roars and spreads its wings.";
+  clearTimeout(roarTimer);roarTimer=setTimeout(()=>{d.classList.remove("go");$("dragonSay").textContent=""},1700)}
+$("dragon").onclick=dragonRoar;
+$("dragon").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dragonRoar()}};
 </script>
 </body>
 </html>
