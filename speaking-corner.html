@@ -445,9 +445,61 @@ renderNotes();drawFound();
 
 /* dragon: roar and spread wings */
 let aud=null,roarTimer=null;
+function buildBigRoar(c,dest,t){
+  const sr=c.sampleRate,dur=2.8;
+  const bus=c.createGain();bus.gain.value=1;
+  // harmonic source: pitch rises into the bark, then sinks into a long growl
+  const o=c.createOscillator();o.type="sawtooth";
+  o.frequency.setValueAtTime(62,t);o.frequency.exponentialRampToValueAtTime(175,t+.45);o.frequency.exponentialRampToValueAtTime(120,t+1.1);o.frequency.exponentialRampToValueAtTime(42,t+2.5);
+  const o2=c.createOscillator();o2.type="square";o2.detune.value=14;
+  o2.frequency.setValueAtTime(31,t);o2.frequency.exponentialRampToValueAtTime(88,t+.45);o2.frequency.exponentialRampToValueAtTime(60,t+1.1);o2.frequency.exponentialRampToValueAtTime(21,t+2.5);
+  // gravelly pitch wobble
+  [[37,22],[11,9],[71,6]].forEach(([f,d])=>{const l=c.createOscillator(),g=c.createGain();l.frequency.value=f;g.gain.value=d;l.connect(g);g.connect(o.frequency);g.connect(o2.frequency);l.start(t);l.stop(t+dur)});
+  // amplitude rattle
+  const am=c.createGain();am.gain.value=.65;
+  const rl=c.createOscillator(),rg=c.createGain();rl.type="triangle";rl.frequency.setValueAtTime(30,t);rl.frequency.linearRampToValueAtTime(19,t+2.4);rg.gain.value=.35;rl.connect(rg).connect(am.gain);rl.start(t);rl.stop(t+dur);
+  const src=c.createGain();src.gain.value=.5;o.connect(src);const s2=c.createGain();s2.gain.value=.35;o2.connect(s2);
+  src.connect(am);s2.connect(am);
+  // vowel formants: an open "aaah" that closes to "ooh"
+  const f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),mix=c.createGain();
+  f1.type=f2.type="bandpass";f1.Q.value=3;f2.Q.value=4;
+  f1.frequency.setValueAtTime(420,t);f1.frequency.linearRampToValueAtTime(780,t+.5);f1.frequency.linearRampToValueAtTime(300,t+2.4);
+  f2.frequency.setValueAtTime(900,t);f2.frequency.linearRampToValueAtTime(1350,t+.5);f2.frequency.linearRampToValueAtTime(700,t+2.4);
+  const g1=c.createGain(),g2=c.createGain();g1.gain.value=1.6;g2.gain.value=.9;
+  am.connect(f1);f1.connect(g1).connect(mix);am.connect(f2);f2.connect(g2).connect(mix);am.connect(mix);
+  // rasp: noise through a falling band
+  const nb=c.createBuffer(1,Math.ceil(sr*dur),sr),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const ns=c.createBufferSource();ns.buffer=nb;const nbp=c.createBiquadFilter();nbp.type="bandpass";nbp.Q.value=.9;
+  nbp.frequency.setValueAtTime(1800,t);nbp.frequency.exponentialRampToValueAtTime(500,t+2.2);
+  const ng=c.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.9,t+.06);ng.gain.exponentialRampToValueAtTime(.35,t+.6);ng.gain.exponentialRampToValueAtTime(.001,t+2.4);
+  ns.connect(nbp).connect(ng).connect(mix);
+  // sub rumble
+  const sub=c.createOscillator(),sg=c.createGain();sub.frequency.setValueAtTime(48,t);sub.frequency.exponentialRampToValueAtTime(30,t+2.4);
+  sg.gain.setValueAtTime(0,t);sg.gain.linearRampToValueAtTime(.6,t+.2);sg.gain.exponentialRampToValueAtTime(.001,t+2.7);sub.connect(sg).connect(mix);
+  // overall envelope: sharp attack, swell, long fade
+  const env=c.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.07);env.gain.linearRampToValueAtTime(.7,t+.5);env.gain.linearRampToValueAtTime(1,t+.9);env.gain.setValueAtTime(.85,t+1.4);env.gain.exponentialRampToValueAtTime(.001,t+2.7);
+  mix.connect(env);
+  // aggression: soft clipping
+  const ws=c.createWaveShaper(),curve=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;curve[i]=Math.tanh(x*4)}ws.curve=curve;ws.oversample="2x";
+  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;
+  const pre=c.createGain();pre.gain.value=.55;
+  env.connect(pre).connect(ws).connect(lp);
+  // a little room
+  const dl=c.createDelay(.5);dl.delayTime.value=.11;const fb=c.createGain();fb.gain.value=.28;const wet=c.createGain();wet.gain.value=.25;
+  lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet);
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=8;
+  const master=c.createGain();master.gain.value=.5;
+  lp.connect(comp);wet.connect(comp);comp.connect(master).connect(dest);
+  o.start(t);o2.start(t);ns.start(t);sub.start(t);
+  [o,o2,ns,sub].forEach(n=>n.stop(t+dur));
+}
+let roarCount=0;
 function roarSound(){try{
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;aud=aud||new A();if(aud.state==="suspended")aud.resume();
-  const t=aud.currentTime,out=aud.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.32,t+.12);out.gain.setValueAtTime(.32,t+.5);out.gain.exponentialRampToValueAtTime(.001,t+1.3);out.connect(aud.destination);
+  if(roarCount++%2===0){buildBigRoar(aud,aud.destination,aud.currentTime+.02);return}
+  smallRoar()}catch(e){}}
+function smallRoar(){try{
+    const t=aud.currentTime,out=aud.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.32,t+.12);out.gain.setValueAtTime(.32,t+.5);out.gain.exponentialRampToValueAtTime(.001,t+1.3);out.connect(aud.destination);
   const o=aud.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+1.2);
   const lfo=aud.createOscillator(),lg=aud.createGain();lfo.frequency.value=22;lg.gain.value=14;lfo.connect(lg).connect(o.frequency);
   const lp=aud.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+1.2);o.connect(lp).connect(out);
